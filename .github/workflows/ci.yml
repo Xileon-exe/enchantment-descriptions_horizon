@@ -1,0 +1,129 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # Pinned Horizon commit: Cargo.toml depends by path on crates/horizon-mod-api.
+  # Bump this together with Cargo.lock when the API changes.
+  HORIZON_COMMIT: d9ef2cbb34ae693b088267e24274caa4a9c2c2cc
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout cannot fetch this repository: it is a SHA-256 object
+      # format repository, and the action initialises a SHA-1 repository and
+      # asks the server for a raw commit SHA. A plain clone negotiates the format.
+      - name: Checkout
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            ref="refs/pull/${{ github.event.number }}/merge"
+          else
+            ref="${{ github.ref }}"
+          fi
+          git clone --quiet --no-checkout "https://github.com/${GITHUB_REPOSITORY}.git" mod
+          git -C mod fetch --quiet --depth 1 origin "$ref"
+          git -C mod checkout --quiet FETCH_HEAD
+
+      - name: Rust 1.100.0 with rustfmt
+        run: |
+          rustup toolchain install 1.100.0 --profile minimal --component rustfmt
+          rustup default 1.100.0
+
+      # The mod is built inside a Horizon checkout, so recreate that layout:
+      #   game/mods/enchdesc  ->  ../../crates/horizon-mod-api
+      # Only the sources the API generator reads are fetched (crates/ and tools/).
+      - name: Checkout Horizon sources at the pinned commit
+        run: |
+          git init game
+          git -C game remote add origin https://github.com/Xileon-exe/horizon.git
+          git -C game sparse-checkout init --cone
+          git -C game sparse-checkout set crates tools
+          git -C game fetch --depth 1 origin "$HORIZON_COMMIT"
+          git -C game checkout --quiet FETCH_HEAD
+
+      - name: Place the mod in the SDK layout
+        run: |
+          mkdir -p game/mods/enchdesc
+          tar -C mod --exclude=.git -cf - . | tar -C game/mods/enchdesc -xf -
+
+      - name: Format
+        working-directory: game/mods/enchdesc
+        run: cargo fmt --check
+
+      # 30 tests, including every_locale_defines_the_same_setting_keys.
+      - name: Tests
+        working-directory: game/mods/enchdesc
+        run: cargo test --locked
+
+      # The original language files legitimately differ in support/comment keys,
+      # so the invariant checked here is: 25 well-formed files, no duplicate keys,
+      # non-empty strings, and the four settings keys in every locale.
+      - name: Locale consistency
+        working-directory: game/mods/enchdesc
+        run: |
+          python3 - <<'PY'
+          import glob, json, os, sys
+
+          expected = {
+              "bg_bg", "de_de", "en_ca", "en_us", "es_ar", "es_cl", "es_es",
+              "es_mx", "fil_ph", "fr_fr", "it_it", "ja_jp", "ko_kr", "nl_be",
+              "nl_nl", "pl_pl", "pt_br", "ru_ru", "sv_se", "ta_in", "tr_tr",
+              "uk_ua", "vi_vn", "zh_cn", "zh_tw",
+          }
+          settings = (
+              "enchdesc.setting.enabled",
+              "enchdesc.setting.enabled.tooltip",
+              "enchdesc.setting.display_activate_text",
+              "enchdesc.setting.display_activate_text.tooltip",
+          )
+
+          def no_duplicates(pairs):
+              seen = set()
+              for key, _ in pairs:
+                  if key in seen:
+                      raise ValueError(f"duplicate key {key!r}")
+                  seen.add(key)
+              return dict(pairs)
+
+          failures = []
+          files = sorted(glob.glob("assets/ench_desc/lang/*.json"))
+          names = {os.path.basename(path)[:-5] for path in files}
+          if names != expected:
+              failures.append(f"locales: missing {sorted(expected - names)}, unexpected {sorted(names - expected)}")
+
+          for path in files:
+              locale = os.path.basename(path)[:-5]
+              try:
+                  with open(path, encoding="utf-8") as handle:
+                      data = json.load(handle, object_pairs_hook=no_duplicates)
+              except Exception as error:
+                  failures.append(f"{locale}: {error}")
+                  continue
+              if not isinstance(data, dict):
+                  failures.append(f"{locale}: not a JSON object")
+                  continue
+              for key in settings:
+                  if key not in data:
+                      failures.append(f"{locale}: missing {key}")
+                  elif not isinstance(data[key], str) or not data[key].strip():
+                      failures.append(f"{locale}: empty {key}")
+              for key, value in data.items():
+                  if not isinstance(value, str) or not value.strip():
+                      failures.append(f"{locale}: empty value for {key}")
+
+          if failures:
+              print("\n".join(failures))
+              sys.exit(1)
+          print(f"{len(files)} locales OK: valid JSON, no duplicate keys, four settings keys each")
+          PY
+
+      # Not in CI: ./build.sh and `cargo horizon-mod check`. They need the pinned
+      # Horizon wasm toolchain and the api-host-keep.patch applied to the checkout,
+      # neither of which a bare runner has; BUILD.md documents the local procedure.

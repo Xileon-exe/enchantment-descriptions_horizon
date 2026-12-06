@@ -1,0 +1,19 @@
+# The host calls this mod makes: the whole of its Horizon API surface.
+#
+# The build turns every other host call of the checkout into `unreachable!()`
+# (crates/horizon-mod-api/build.rs), which is what lets the mod load on a nearby
+# game build. That rewrite has no safety net of its own: a call this file omits
+# is answered with `unreachable!()`, so its import never reaches the wasm and the
+# mod traps at load, without a build error.
+#
+# `tools/check_imports.py` (run by `build.sh`) therefore checks both directions:
+# the calls src/ makes on `host` and `registrar` must be exactly these names, and
+# the built wasm's `horizon` imports must be exactly these names plus the
+# `host`/`host_reply` transport. Adding a host call to src/ means adding it here.
+ClientHost::translate
+ClientHost::modifiers
+ClientHost::text_string
+ClientHost::enchantments
+ClientHost::observed_screen_id
+ClientHost::setting_bool
+Registrar::register_setting
