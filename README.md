@@ -13,7 +13,7 @@ by **Darkhax**: an enchanted book's tooltip lists each enchantment with a short 
 1. Download `ench_desc-0.3.0.hmod` from the [releases](../../releases) page.
 2. Put it in Horizon's mods folder:
    - Windows: `%APPDATA%\horizon\horizon-mods\`
-   - Linux: `~/.local/share/horizon/horizon-mods\`
+   - Linux: `~/.local/share/horizon/horizon-mods/`
 3. Restart Horizon.
 
 Keep only one `ench_desc` package in that folder at a time.
