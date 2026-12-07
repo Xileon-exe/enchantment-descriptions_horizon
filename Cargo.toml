@@ -1,12 +1,12 @@
 [package]
 name = "enchdesc"
-version = "0.1.0"
+version = "0.3.1"
 edition = "2024"
 publish = false
 description = "Enchantment Descriptions ported to Horizon"
 
 [dependencies]
-horizon-mod-api = { path = "../crates/horizon-mod-api" }
+horizon-mod-api = { path = "../../crates/horizon-mod-api" }
 log = "0.4"
 
 # The game build this mod is made for.

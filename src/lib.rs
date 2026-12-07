@@ -1,10 +1,9 @@
 //! Enchantment Descriptions, ported from the Fabric mod of the same name (Darkhax, LGPL 2.1).
 //!
 //! The original mixes into `ItemEnchantments.addToTooltip` and appends a description line right
-//! after each enchantment line, and into `ItemStack.getTooltipLines` to add the "hold shift"
-//! notice. Horizon hands a mod the finished tooltip through `item_tooltip`, so this mod matches
-//! each enchantment's own line there and inserts its description after it, in the same order, with
-//! the same lookups, the same config and the same wording.
+//! after each enchantment line. Horizon hands a mod the finished tooltip through `item_tooltip`,
+//! so this mod matches each enchantment's own line there and inserts its description after it, in
+//! the same order, with the same lookups, the same config and the same wording.
 
 mod config;
 mod json;
@@ -12,8 +11,7 @@ mod logic;
 
 use config::{Config, DEFAULT_TEXT};
 use logic::{
-    Description, base_key, component_enchantments, description_key, insert_descriptions,
-    line_names, show_activation, with_activation_notice,
+    Description, base_key, component_enchantments, description_key, insert_descriptions, line_names,
 };
 use mod_api::{
     ClientHost, Config as ApiConfig, ConfigKind, ConfigLoadingEvent, ConfigReloadingEvent, Hooks,
@@ -25,15 +23,10 @@ use std::sync::{Mutex, OnceLock, RwLock};
 /// The mod's id: its config folder and its settings namespace.
 const MOD_ID: &str = "ench_desc";
 
-/// The mod's page in Options > Mods: two switches, the game keeps their values and applies them
-/// at once. `display_activate_text` is the same key as the config file's, one option with one
-/// name: the line that asks for Shift.
+/// The mod's page in Options > Mods: one switch, the game keeps its value and applies it at once.
 const ENABLED_SETTING: &str = "enabled";
 const ENABLED_LABEL: &str = "enchdesc.setting.enabled";
 const ENABLED_TOOLTIP: &str = "enchdesc.setting.enabled.tooltip";
-const DISPLAY_SETTING: &str = "display_activate_text";
-const DISPLAY_LABEL: &str = "enchdesc.setting.display_activate_text";
-const DISPLAY_TOOLTIP: &str = "enchdesc.setting.display_activate_text.tooltip";
 
 /// The enchanting table's menu type, for `only_in_enchanting_table`.
 const ENCHANTING_MENU: &str = "minecraft:enchantment";
@@ -110,14 +103,11 @@ pub struct Mod;
 
 #[mod_api::horizon_mod]
 impl Hooks for Mod {
-    /// The mod's page in Options > Mods. Both toggles start on, as their config keys do, and the
+    /// The mod's page in Options > Mods. The switch starts on, as its config key does, and the
     /// game applies a change on the next tooltip: no reload, no restart.
     fn register(&self, registrar: &mut dyn Registrar, _: &RegistrationContext) {
         let _ = registrar.register_setting(
             SettingSpec::toggle(ENABLED_SETTING, ENABLED_LABEL, true).tooltip(ENABLED_TOOLTIP),
-        );
-        let _ = registrar.register_setting(
-            SettingSpec::toggle(DISPLAY_SETTING, DISPLAY_LABEL, true).tooltip(DISPLAY_TOOLTIP),
         );
     }
 
@@ -181,18 +171,9 @@ impl Hooks for Mod {
         if config.only_in_enchanting_table && !in_enchanting_table(host) {
             return;
         }
-        // `isKeybindConditionMet`: shift, when the config asks for it. The notice that asks for
-        // it has its own switch, on the mod's page and in the config file, either one off hiding
-        // the line; the descriptions wait for shift either way.
-        if config.require_keybind && !host.modifiers().shift() {
-            let show = show_activation(
-                config.display_activate_text,
-                host.setting_bool(DISPLAY_SETTING),
-            );
-            *event.lines =
-                with_activation_notice(std::mem::take(event.lines), show, &config.activate_text);
-            return;
-        }
+        // `isKeybindConditionMet`: the original's Shift option, dropped. Horizon's `item_tooltip`
+        // is handed a finished tooltip with no key state the game acts on, so the option changed
+        // nothing in game; the descriptions always show.
         let levels: Vec<(String, u32)> = host
             .enchantments()
             .into_iter()

@@ -49,7 +49,7 @@ def main():
     worst = []
     for locale in sorted(labels):
         entry = labels[locale]
-        for key, short in (("enabled", "E"), ("display_activate_text", "S")):
+        for key, short in (("enabled", "E"),):
             text = entry[key]
             full = text + SEPARATOR.get(locale, ": ") + entry["off"]
             plain, together = width(text), width(full)

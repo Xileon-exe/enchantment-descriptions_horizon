@@ -1,9 +1,9 @@
-"""Build the label-variant package: the normal .hmod with only the two setting
-labels (and nothing else) replaced, one entry per locale from
+"""Build the label-variant package: the normal .hmod with only the setting's
+label (and nothing else) replaced, one entry per locale from
 `tools/labels-long.json`.
 
     python tools/make_labels_variant.py target/horizon-mod/ench_desc.hmod \
-        target/horizon-mod/ench_desc-0.3.0-labels.hmod
+        target/horizon-mod/ench_desc-0.3.1-labels.hmod
 
 The wasm, the manifest, every other language string and every other entry are
 copied byte for byte; the check below refuses a variant whose locale lost or
@@ -14,7 +14,7 @@ import json
 import sys
 import zipfile
 
-KEYS = ("enchdesc.setting.enabled", "enchdesc.setting.display_activate_text")
+KEYS = ("enchdesc.setting.enabled",)
 LANGS = "assets/ench_desc/lang/"
 
 
@@ -36,15 +36,13 @@ def main(source, destination, labels_file="tools/labels-long.json"):
             before = json.loads(text)
             for key in KEYS:
                 old = before[key]
-                new = labels[locale][
-                    "display_activate_text" if key.endswith("display_activate_text") else "enabled"
-                ]
+                new = labels[locale]["enabled"]
                 old_fragment = '"%s":%s' % (key, json.dumps(old, ensure_ascii=False))
                 new_fragment = '"%s":%s' % (key, json.dumps(new, ensure_ascii=False))
                 assert text.count(old_fragment) == 1, (locale, key)
                 text = text.replace(old_fragment, new_fragment)
             after = json.loads(text)
-            # Only the two label values changed: same keys, same order, same text elsewhere.
+            # Only the label's value changed: same keys, same order, same text elsewhere.
             assert list(after) == list(before), locale
             changed = [key for key in before if before[key] != after[key]]
             assert sorted(changed) == sorted(KEYS), (locale, changed)

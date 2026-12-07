@@ -11,7 +11,7 @@ cargo test                     # the pure logic: keys, level names, line matchin
 cargo horizon-mod check target/horizon-mod/ench_desc.hmod
 
 ./build.sh --check             # only the guard, on the last build
-./build.sh --labels            # normal package + target/horizon-mod/ench_desc-0.3.0-labels.hmod
+./build.sh --labels            # normal package + target/horizon-mod/ench_desc-0.3.1-labels.hmod
 ```
 
 `build.sh` reads `host-keep.txt` (one host call per line) into `HORIZON_MOD_API_HOST_KEEP`,
@@ -24,7 +24,7 @@ Both variables are the patch in `api-host-keep.patch`, applied to the checkout's
 - `HORIZON_MOD_API_HOST_KEEP` (`build.rs`): a guest built from a checkout imports every host call
   of that checkout (1518 here), and a game of another build refuses the first name it lacks. With
   the variable set, the generated guest answers `unreachable!()` for every call not listed, so the
-  wasm imports only what this mod uses; the list is `host-keep.txt`, the seven names above. Every
+  wasm imports only what this mod uses; the list is `host-keep.txt`, the six names above. Every
   host call the mod makes must be on it: `Registrar::register_setting` carries the Options > Mods
   switch, and a list without it answered that call with `unreachable!()`, so the mod trapped at
   load, not one call later. A call pruned this way leaves no import behind, so the build cannot
@@ -47,10 +47,10 @@ Building elsewhere: copy the project next to a Horizon checkout and point the de
 `cargo horizon-mod new --template wasm --horizon <build sha>` and move `src/`, `assets/`, `icon.png`
 and the manifest fields into it.
 
-The shipped `.hmod` (version 0.3.0, mod id `ench_desc`) was built this way against the checkout at `2e7d2c6` with Rust
+The shipped `.hmod` (version 0.3.1, mod id `ench_desc`) was built this way against the checkout at `2e7d2c6` with Rust
 `1.99.1`. Horizon links wasm imports by name, so a mod built for one build only loads on a game
 carrying the calls it names; the reduced surface here is what lets it load on a nearby build
-(`f1bb66f`, Nightly 2026-11-22) whose API still has those seven calls and the seven hooks the mod
+(`f1bb66f`, Nightly 2026-11-22) whose API still has those six calls and the seven hooks the mod
 implements, but no longer has hooks the checkout gained since (for example
 `entity_enter_love_mode_pre`, which the mod never answers).
 
@@ -68,14 +68,13 @@ ENCHDESC_SETTING_LABELS=long ./build.sh     # the same switch, from the environm
 ```
 
 The variant is packaging only: `tools/make_labels_variant.py` copies the normal `.hmod` and
-replaces exactly two values per language file — `enchdesc.setting.enabled` and
-`enchdesc.setting.display_activate_text` — with the strings in `tools/labels-long.json`. The
-wasm, the manifest (same id `ench_desc`, so it replaces the normal install) and the other entries
-are byte-identical, so both packages carry the same wasm sha512.
+replaces exactly one value per language file — `enchdesc.setting.enabled` — with the string in
+`tools/labels-long.json`. The wasm, the manifest (same id `ench_desc`, so it replaces the normal
+install) and the other entries are byte-identical, so both packages carry the same wasm sha512.
 
-To test: remove or rename `ench_desc-0.3.0.hmod` in `horizon-mods/`, put
-`ench_desc-0.3.0-labels.hmod` there, restart the game. The id is the same, so the config file and
-the saved setting values are kept. To go back, restore `ench_desc-0.3.0.hmod` and remove the
+To test: remove or rename `ench_desc-0.3.1.hmod` in `horizon-mods/`, put
+`ench_desc-0.3.1-labels.hmod` there, restart the game. The id is the same, so the config file and
+the saved setting values are kept. To go back, restore `ench_desc-0.3.1.hmod` and remove the
 variant: never leave both in `horizon-mods/`, they are one mod.
 
 `python tools/label_widths.py` prints each merged label's character count and its estimated width
@@ -87,13 +86,14 @@ player reported. At 170 px no merged label with a four-word explanation fits: th
 
 ## Installing
 
-1. Build (or take the shipped `ench_desc-0.3.0.hmod`).
+1. Build (or take the shipped `ench_desc-0.3.1.hmod`).
 2. Put it in the instance's `horizon-mods/` folder.
 3. Restart the whole game (mods are read at start).
 4. The config file appears at `config/ench_desc.json` on first run (the file is named after the
    mod id, as Horizon requires). Its options are the original's:
-   `enabled`, `only_on_books`, `only_in_enchanting_table`, `require_keybind`, `activate_text`,
-   `display_activate_text` (also a switch on the mod's page), `prefix`, `suffix`, `style`.
+   `enabled` (also a switch on the mod's page), `only_on_books`, `only_in_enchanting_table`,
+   `prefix`, `suffix`, `style`. The original's `require_keybind`, `activate_text` and
+   `display_activate_text` are gone; a file that still has them reads fine, they are ignored.
 
 ## Layout
 
@@ -107,9 +107,9 @@ player reported. At 170 px no merged label with a four-word explanation fits: th
 | `build.sh` | the build and the import guard |
 | `tools/check_imports.py` | the guard: the calls in `src/`, `host-keep.txt` and the wasm imports must agree |
 | `tools/labels-long.json` | the merged labels of the test package, per locale |
-| `tools/make_labels_variant.py` | writes the test package: the normal `.hmod` with only those two labels replaced |
+| `tools/make_labels_variant.py` | writes the test package: the normal `.hmod` with only that label replaced |
 | `tools/label_widths.py` | the label measurements: characters and estimated pixels, against 170 and 295 px |
-| `assets/ench_desc/lang/` | the original's 25 language files, plus the French `lunge` description, and both switches' two labels in every locale (a test keeps the set of setting keys equal in all 25) |
+| `assets/ench_desc/lang/` | the original's 25 language files, plus the French `lunge` description, and the switch's two labels in every locale (a test keeps the set of setting keys equal in all 25) |
 | `icon.png` | the original's logo |
 | `NOTICE.md` | licence and credit |
 | `PARITY.md` | the parity ledger: every original behaviour and how it was ported |

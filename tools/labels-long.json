@@ -1,127 +1,102 @@
 {
   "bg_bg": {
     "enabled": "Омагьосвания — описание под името",
-    "display_activate_text": "Подсказка за Shift — ред за Shift",
     "off": "Изкл."
   },
   "de_de": {
     "enabled": "Verzauberungen — Beschreibung unter Namen",
-    "display_activate_text": "Shift-Hinweis — Shift-Zeile anzeigen",
     "off": "Aus"
   },
   "en_ca": {
     "enabled": "Enchantments — description under the name",
-    "display_activate_text": "Shift hint — show the hold-shift line",
     "off": "Off"
   },
   "en_us": {
     "enabled": "Enchantments — description under the name",
-    "display_activate_text": "Shift hint — show the hold-shift line",
     "off": "Off"
   },
   "es_ar": {
     "enabled": "Encantamientos — descripción bajo nombre",
-    "display_activate_text": "Aviso de Shift — mostrar la línea Shift",
     "off": "Desactivado"
   },
   "es_cl": {
     "enabled": "Encantamientos — descripción bajo nombre",
-    "display_activate_text": "Aviso de Shift — mostrar la línea Shift",
     "off": "Desactivado"
   },
   "es_es": {
     "enabled": "Encantamientos — descripción bajo nombre",
-    "display_activate_text": "Aviso de Shift — mostrar la línea Shift",
     "off": "Desactivado"
   },
   "es_mx": {
     "enabled": "Encantamientos — descripción bajo nombre",
-    "display_activate_text": "Aviso de Shift — mostrar la línea Shift",
     "off": "Desactivado"
   },
   "fil_ph": {
     "enabled": "Mga gayuma — paglalarawan sa pangalan",
-    "display_activate_text": "Paalala ng Shift — ipakita ang linya",
     "off": "Naka-off"
   },
   "fr_fr": {
     "enabled": "Enchantements — description sous le nom",
-    "display_activate_text": "Indication Shift — afficher la ligne",
     "off": "Désactivé"
   },
   "it_it": {
     "enabled": "Incantesimi — descrizione sotto il nome",
-    "display_activate_text": "Indicazione Shift — mostra la riga Shift",
     "off": "Disattivato"
   },
   "ja_jp": {
     "enabled": "エンチャント — 名前の下に説明",
-    "display_activate_text": "Shift のヒント — Shift 行を表示",
     "off": "オフ"
   },
   "ko_kr": {
     "enabled": "마법 부여 — 이름 아래에 설명",
-    "display_activate_text": "Shift 안내 — Shift 줄 표시",
     "off": "꺼짐"
   },
   "nl_be": {
     "enabled": "Betoveringen — beschrijving per naam",
-    "display_activate_text": "Shift-hint — de Shift-regel tonen",
     "off": "Uit"
   },
   "nl_nl": {
     "enabled": "Betoveringen — beschrijving per naam",
-    "display_activate_text": "Shift-hint — de Shift-regel tonen",
     "off": "Uit"
   },
   "pl_pl": {
     "enabled": "Zaklęcia — opis pod każdą nazwą",
-    "display_activate_text": "Wskazówka Shift — pokaż wiersz Shift",
     "off": "Wył."
   },
   "pt_br": {
     "enabled": "Encantamentos — descrição sob o nome",
-    "display_activate_text": "Aviso de Shift — mostrar a linha",
     "off": "Desativado"
   },
   "ru_ru": {
     "enabled": "Чары — описание под его названием",
-    "display_activate_text": "Подсказка Shift — показывать строку",
     "off": "Выкл."
   },
   "sv_se": {
     "enabled": "Förtrollningar — beskrivning per namn",
-    "display_activate_text": "Shift-tips — visa Shift-raden",
     "off": "Av"
   },
   "ta_in": {
     "enabled": "மந்திரம் — பெயரில் விவரணை",
-    "display_activate_text": "Shift குறிப்பு — வரியைக் காட்டு",
     "off": "அணை"
   },
   "tr_tr": {
     "enabled": "Büyüler — açıklama her adın altında",
-    "display_activate_text": "Shift ipucu — Shift satırını göster",
     "off": "Kapalı"
   },
   "uk_ua": {
     "enabled": "Зачарування — опис під назвою",
-    "display_activate_text": "Підказка Shift — показувати рядок",
     "off": "Вимк."
   },
   "vi_vn": {
     "enabled": "Phù phép — mô tả dưới mỗi tên",
-    "display_activate_text": "Gợi ý Shift — hiện dòng Shift",
     "off": "Tắt"
   },
   "zh_cn": {
     "enabled": "魔咒 — 名称下方显示描述",
-    "display_activate_text": "Shift 提示 — 显示 Shift 提示行",
     "off": "关"
   },
   "zh_tw": {
     "enabled": "附魔 — 名稱下方顯示描述",
-    "display_activate_text": "Shift 提示 — 顯示 Shift 提示行",
     "off": "關"
   }
 }

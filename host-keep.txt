@@ -11,7 +11,6 @@
 # the built wasm's `horizon` imports must be exactly these names plus the
 # `host`/`host_reply` transport. Adding a host call to src/ means adding it here.
 ClientHost::translate
-ClientHost::modifiers
 ClientHost::text_string
 ClientHost::enchantments
 ClientHost::observed_screen_id

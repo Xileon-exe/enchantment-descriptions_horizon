@@ -11,9 +11,6 @@ use mod_api::text::TextStyle;
 /// The keys whose presence a description is looked up under, in this order (`KEY_TYPES`).
 pub const KEY_TYPES: [&str; 3] = ["desc", "description", "info"];
 
-/// The activation text's key, in the mod's own language files.
-pub const ACTIVATE_KEY: &str = "enchdesc.activate.message";
-
 /// `ChatFormatting.DARK_GRAY`, the default style's colour.
 pub const DARK_GRAY: &str = "dark_gray";
 
@@ -58,9 +55,6 @@ pub struct Config {
     pub enabled: bool,
     pub only_on_books: bool,
     pub only_in_enchanting_table: bool,
-    pub require_keybind: bool,
-    pub activate_text: Text,
-    pub display_activate_text: bool,
     pub prefix: Text,
     pub suffix: Text,
     pub style: Style,
@@ -72,12 +66,6 @@ impl Default for Config {
             enabled: true,
             only_on_books: false,
             only_in_enchanting_table: false,
-            require_keybind: false,
-            activate_text: styled(
-                Text::translate(ACTIVATE_KEY, Vec::new()),
-                &Style::dark_gray(),
-            ),
-            display_activate_text: true,
             prefix: Text::literal(""),
             suffix: Text::literal(""),
             style: Style::dark_gray(),
@@ -106,27 +94,6 @@ pub const DEFAULT_TEXT: &str = r#"{
     "//": "When enabled, descriptions will only be displayed when inside the enchanting table GUI.",
     "//default": false,
     "value": false
-  },
-  "require_keybind": {
-    "//": "When enabled, descriptions will only be displayed when the user holds the shift key.",
-    "//default": false,
-    "value": false
-  },
-  "activate_text": {
-    "//": "This text will be displayed when the require_keybind option is enabled and the user has not held the keybind.",
-    "//default": {
-      "translate": "enchdesc.activate.message",
-      "color": "dark_gray"
-    },
-    "value": {
-      "translate": "enchdesc.activate.message",
-      "color": "dark_gray"
-    }
-  },
-  "display_activate_text": {
-    "//": "Show the \"hold shift\" hint line at the end of item tooltips while descriptions wait for the Shift key.",
-    "//default": true,
-    "value": true
   },
   "prefix": {
     "//": "Text that will be added to the start of each description. This can be used to add indents and other decorators.",
@@ -174,15 +141,6 @@ pub fn parse(text: &str) -> Config {
         value("only_in_enchanting_table").and_then(Json::as_bool)
     {
         config.only_in_enchanting_table = only_in_enchanting_table;
-    }
-    if let Some(require_keybind) = value("require_keybind").and_then(Json::as_bool) {
-        config.require_keybind = require_keybind;
-    }
-    if let Some(activate_text) = value("activate_text") {
-        config.activate_text = text_from_json(activate_text);
-    }
-    if let Some(display_activate_text) = value("display_activate_text").and_then(Json::as_bool) {
-        config.display_activate_text = display_activate_text;
     }
     if let Some(prefix) = value("prefix") {
         config.prefix = text_from_json(prefix);
@@ -338,9 +296,9 @@ mod tests {
 
     #[test]
     fn a_value_wins_over_the_default() {
-        let config = parse(r#"{"require_keybind": {"//default": false, "value": true}}"#);
-        assert!(config.require_keybind);
-        assert!(config.display_activate_text);
+        let config = parse(r#"{"only_on_books": {"//default": false, "value": true}}"#);
+        assert!(config.only_on_books);
+        assert!(config.enabled);
     }
 
     #[test]
@@ -348,12 +306,19 @@ mod tests {
         assert_eq!(parse("{ nope"), Config::default());
     }
 
+    /// A file written by 0.3.0 carries the removed Shift option: `require_keybind`,
+    /// `activate_text` and `display_activate_text`. Reading it back must not fail or move a
+    /// setting; the keys are simply not read.
     #[test]
-    fn the_activation_line_switch_reads_from_the_file() {
-        let config = parse(r#"{"display_activate_text": {"//default": true, "value": false}}"#);
-        assert!(!config.display_activate_text);
-        let config = parse(r#"{"display_activate_text": {"//default": true, "value": true}}"#);
-        assert!(config.display_activate_text);
+    fn a_file_with_the_removed_shift_option_reads_as_the_defaults() {
+        let old = r#"{
+          "enabled": {"//default": true, "value": true},
+          "require_keybind": {"//default": false, "value": true},
+          "activate_text": {"//default": {"translate": "enchdesc.activate.message", "color": "dark_gray"},
+                            "value": {"translate": "enchdesc.activate.message", "color": "dark_gray"}},
+          "display_activate_text": {"//default": true, "value": false}
+        }"#;
+        assert_eq!(parse(old), Config::default());
     }
 
     /// The 25 language files, by locale id, as the game loads them.
@@ -398,12 +363,10 @@ mod tests {
 
     /// Every locale names every setting the mod registers, and nothing else. The game falls back
     /// to `en_us` for a key a language file lacks, so a hole here is an Options > Mods page that
-    /// reads English in that language. The four keys are the two toggles `register` declares.
+    /// reads English in that language. The two keys are the one toggle `register` declares.
     #[test]
     fn every_locale_defines_the_same_setting_keys() {
         let expected = [
-            "enchdesc.setting.display_activate_text",
-            "enchdesc.setting.display_activate_text.tooltip",
             "enchdesc.setting.enabled",
             "enchdesc.setting.enabled.tooltip",
         ]
@@ -412,24 +375,7 @@ mod tests {
             assert_eq!(
                 setting_keys(&text),
                 expected,
-                "{locale} defines exactly the four setting keys"
-            );
-        }
-    }
-
-    #[test]
-    fn a_missing_or_invalid_activation_line_switch_takes_the_default() {
-        // The key is absent (an older file), the file is empty, the value is not a boolean, or
-        // the enclosing shape is not an object: the default, on, applies.
-        for text in [
-            r#"{"enabled": {"value": false}}"#,
-            "",
-            r#"{"display_activate_text": {"value": "no"}}"#,
-            r#"[]"#,
-        ] {
-            assert!(
-                parse(text).display_activate_text,
-                "{text:?} keeps the default"
+                "{locale} defines exactly the two setting keys"
             );
         }
     }

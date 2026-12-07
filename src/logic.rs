@@ -125,7 +125,7 @@ pub struct Description {
 /// `plain` is the rendered text of `lines`, in the same order. A description is used once, on the
 /// first line whose text is one of its candidates that no earlier description took, so two
 /// enchantments sharing a name keep their own order. The lines keep their order and their levels;
-/// a description is added with `u32::MAX` as its level, like the activation notice.
+/// a description is added with `u32::MAX` as its level, which keeps the text's own colour.
 pub fn insert_descriptions(
     lines: Vec<(Text, u32)>,
     plain: &[String],
@@ -147,29 +147,6 @@ pub fn insert_descriptions(
         }
     }
     out
-}
-
-/// Whether the activation notice is shown: the config file's `display_activate_text` and the
-/// mod's switch in Options > Mods, either one off hiding it. A missing switch (`None`) is its
-/// default, on, so a config file alone still decides.
-pub fn show_activation(config: bool, setting: Option<bool>) -> bool {
-    config && setting != Some(false)
-}
-
-/// `MixinItemStack.afterEnchantmentTooltips`: while the keybind is required and not held, the
-/// notice asking for it ends the tooltip, after every other line, and no description is added.
-/// With the notice switched off the tooltip is left as it is; the descriptions stay behind the
-/// keybind.
-pub fn with_activation_notice(
-    lines: Vec<(Text, u32)>,
-    show: bool,
-    text: &Text,
-) -> Vec<(Text, u32)> {
-    let mut lines = lines;
-    if show {
-        lines.push((text.clone(), u32::MAX));
-    }
-    lines
 }
 
 #[cfg(test)]
@@ -304,7 +281,7 @@ mod tests {
     }
 
     #[test]
-    fn with_shift_held_every_line_gets_its_description_and_no_notice() {
+    fn every_enchantment_line_gets_its_own_description() {
         let lines = vec![line("Sharpness III"), line("Unbreaking II")];
         let names = plain(&["Sharpness III", "Unbreaking II"]);
         let out = insert_descriptions(
@@ -362,15 +339,6 @@ mod tests {
     }
 
     #[test]
-    fn the_activation_line_stays_last_when_shift_is_not_held() {
-        let notice = "Hold <Shift> for details";
-        let lines = vec![line("Sharpness III"), line(notice)];
-        let names = plain(&["Sharpness III", notice]);
-        let out = insert_descriptions(lines, &names, &[description("sharp", &["Sharpness III"])]);
-        assert_eq!(out, [line("Sharpness III"), line("sharp"), line(notice)]);
-    }
-
-    #[test]
     fn a_level_suffix_that_reads_numeric_leaves_one_candidate() {
         let translate = |key: &str| match key {
             "enchantment.minecraft.sharpness" => Some("Sharpness".to_owned()),
@@ -381,37 +349,6 @@ mod tests {
             line_names("minecraft:sharpness", 3, 5, translate),
             ["Sharpness 3"]
         );
-    }
-
-    #[test]
-    fn the_activation_line_ends_the_tooltip_when_it_is_shown() {
-        let notice = Text::literal("Hold shift to view enchantment descriptions.");
-        let out = with_activation_notice(
-            vec![line("Diamond Sword"), line("Sharpness III")],
-            true,
-            &notice,
-        );
-        assert_eq!(out.len(), 3);
-        assert_eq!(out[0], line("Diamond Sword"));
-        assert_eq!(out[1], line("Sharpness III"));
-        assert_eq!(out.last(), Some(&(notice, u32::MAX)));
-    }
-
-    #[test]
-    fn switching_the_activation_line_off_leaves_every_line_as_it_is() {
-        let notice = Text::literal("Hold shift to view enchantment descriptions.");
-        let lines = vec![line("Diamond Sword"), line("Sharpness III")];
-        assert_eq!(with_activation_notice(lines.clone(), false, &notice), lines);
-        assert!(with_activation_notice(Vec::new(), false, &notice).is_empty());
-    }
-
-    #[test]
-    fn the_two_switches_both_have_to_be_on_and_a_missing_switch_is_on() {
-        assert!(show_activation(true, None));
-        assert!(show_activation(true, Some(true)));
-        assert!(!show_activation(true, Some(false)));
-        assert!(!show_activation(false, None));
-        assert!(!show_activation(false, Some(true)));
     }
 
     #[test]

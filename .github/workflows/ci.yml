@@ -57,14 +57,14 @@ jobs:
         working-directory: game/mods/enchdesc
         run: cargo fmt --check
 
-      # 30 tests, including every_locale_defines_the_same_setting_keys.
+      # The unit tests, including every_locale_defines_the_same_setting_keys.
       - name: Tests
         working-directory: game/mods/enchdesc
         run: cargo test --locked
 
       # The original language files legitimately differ in support/comment keys,
       # so the invariant checked here is: 25 well-formed files, no duplicate keys,
-      # non-empty strings, and the four settings keys in every locale.
+      # non-empty strings, and the two settings keys in every locale.
       - name: Locale consistency
         working-directory: game/mods/enchdesc
         run: |
@@ -80,8 +80,6 @@ jobs:
           settings = (
               "enchdesc.setting.enabled",
               "enchdesc.setting.enabled.tooltip",
-              "enchdesc.setting.display_activate_text",
-              "enchdesc.setting.display_activate_text.tooltip",
           )
 
           def no_duplicates(pairs):
@@ -121,7 +119,7 @@ jobs:
           if failures:
               print("\n".join(failures))
               sys.exit(1)
-          print(f"{len(files)} locales OK: valid JSON, no duplicate keys, four settings keys each")
+          print(f"{len(files)} locales OK: valid JSON, no duplicate keys, two settings keys each")
           PY
 
       # Not in CI: ./build.sh and `cargo horizon-mod check`. They need the pinned

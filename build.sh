@@ -4,12 +4,12 @@
 #
 #   ./build.sh                  # normal package, short setting labels
 #   ./build.sh --check          # only check the last build
-#   ./build.sh --labels         # normal build + ench_desc-0.3.0-labels.hmod
+#   ./build.sh --labels         # normal build + ench_desc-0.3.1-labels.hmod
 #
 # The label variant is a packaging switch, not a code switch: `ENCHDESC_SETTING_LABELS`
 # is `short` by default, and `--labels` (or ENCHDESC_SETTING_LABELS=long) writes a second
-# package whose two setting labels are replaced from `tools/labels-long.json`. The wasm,
-# the manifest and every other entry are the normal package's, byte for byte.
+# package whose setting label is replaced from `tools/labels-long.json`. The wasm, the
+# manifest and every other entry are the normal package's, byte for byte.
 #
 # The host-call list lives in host-keep.txt: this script reads it into
 # HORIZON_MOD_API_HOST_KEEP, so the build and the guard cannot drift apart.
@@ -51,6 +51,6 @@ fi
 if [ "$labels" = "long" ] && [ "$mode" != "--check" ]; then
     "$python" tools/make_labels_variant.py \
         target/horizon-mod/ench_desc.hmod \
-        target/horizon-mod/ench_desc-0.3.0-labels.hmod
-    "$python" tools/check_imports.py target/horizon-mod/ench_desc-0.3.0-labels.hmod
+        target/horizon-mod/ench_desc-0.3.1-labels.hmod
+    "$python" tools/check_imports.py target/horizon-mod/ench_desc-0.3.1-labels.hmod
 fi

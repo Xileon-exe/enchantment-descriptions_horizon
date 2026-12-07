@@ -13,9 +13,9 @@ Status: **ported** (behaves as the original), **approximated** (same intent, a s
 | 3 | `config.enabled` | `Config.enabled` | same key, same default `true`, and a live switch on the mod's page in Options > Mods (`Registrar::register_setting`, read with `setting_bool`): either off turns the descriptions off | ported, with a superset: the switch applies on the next tooltip, no restart |
 | 4 | `only_on_books`: only when the stack is an enchanted book | `canDisplayDescription`, `Items.ENCHANTED_BOOK` | the enchantments are the stack's `stored_enchantments`, which only an enchanted book carries | equivalent for vanilla, and it costs no host call; a modded item carrying `stored_enchantments` would count as a book |
 | 5 | `only_in_enchanting_table`: only while the enchanting table screen is open | `canDisplayDescription`, `instanceof EnchantmentScreen` | `screen_opening` and `screen_init_post` record the open screen's menu type; the check is that it is `minecraft:enchantment`, while a screen is open | approximated: Horizon reports every container screen as `inventory`, so the menu type is used instead of the screen class |
-| 6 | `require_keybind`: descriptions only while shift is held | `isKeybindConditionMet`, `hasShiftDown` | `host.modifiers().shift()` | ported |
-| 7 | `activate_text`, default translatable `enchdesc.activate.message` in dark gray | `Config.activate_text` | same text, same default, same colour | ported |
-| 8 | `display_activate_text`: the activation line is added when the keybind is required and not held | `MixinItemStack.afterEnchantmentTooltips` at `RETURN` | pushed at the end of `event.lines` under the same conditions, with a switch of its own on the mod's page (`display_activate_text`, default on) as well as the config file's key: either one off hides the line, the descriptions still wait for shift | ported, with a superset: the switch applies on the next tooltip, no restart |
+| 6 | `require_keybind`: descriptions only while shift is held | `isKeybindConditionMet`, `hasShiftDown` | removed in 0.3.1 with the option's two keys and its notice | removed: it was ported as `host.modifiers().shift()`, and it had no visible effect in game — Horizon's `item_tooltip` hands a mod a finished tooltip with no key state the game acts on; the author asked for the option to go, so the descriptions always show |
+| 7 | `activate_text`, default translatable `enchdesc.activate.message` in dark gray | `Config.activate_text` | removed in 0.3.1 along with its key, its default and the `enchdesc.activate.message` strings | removed with the option it served (row 6) |
+| 8 | `display_activate_text`: the activation line is added when the keybind is required and not held | `MixinItemStack.afterEnchantmentTooltips` at `RETURN` | removed in 0.3.1 with its config key and its switch on the mod's page | removed with the option it served (row 6) |
 | 9 | `prefix` / `suffix`: empty components wrapped around each description | `insertDescriptions` | `prefix.copy() + description + suffix`, same order | ported |
 | 10 | `style`, default `Style.EMPTY.withColor(DARK_GRAY)`, merged into the description only | `insertDescriptions`, `ComponentUtils.mergeStyles` | applied to the description's root only; prefix/suffix keep their own styles | ported |
 | 11 | Description keys: for each of `desc`, `description`, `info`, try `enchantment.<ns>.<path>.<type>` then `…<type>.<level>`; first one the language has wins | `KEY_TYPES`, `getDescription(String, int)` | `logic::description_key`, same order, `host.translate(key).is_some()` is `Language.has` | ported |
@@ -25,14 +25,14 @@ Status: **ported** (behaves as the original), **approximated** (same intent, a s
 | 15 | Config values may be Components and Styles (the three text fields, `style`) | `@Value public Component …`, `public Style style` | component objects (`text`, `translate`, `with`, `extra`, style fields) and legacy `§` strings are read | ported |
 | 16 | The config is read once at startup | `ConfigManager.load` in a static initialiser | `config_loading` reads it; `config_reloading` also takes edits made while the game runs | ported (a superset: the original needs a restart) |
 | 17 | A malformed config keeps the defaults | `ConfigManager` falls back to the schema's defaults | `config::parse` keeps every default when the file does not parse | ported |
-| 18 | 25 language files, all description keys | `assets/enchdesc/lang/*.json` | shipped under `assets/ench_desc/lang/`, the original's keys and wording, plus every description the original's files lack: the four recent enchantments (`breach`, `density`, `wind_burst`, `lunge`), the last vanilla lines (`soul_speed` and `swift_sneak` in `de_de` and `es_ar`, `swift_sneak` in `bg_bg`, `es_cl`, `it_it`, `pl_pl`, `ta_in`) and thirteen keys in `es_es` (nine vanilla descriptions and the mod's four texts, the Spanish taken from the original's `es_mx` wording) — the port's own translations, since vanilla ships no description text at all — and both switches' two labels in all 25 | ported: every locale now carries all 43 vanilla descriptions; only `en_ca` keeps the original's few-string override, by design |
+| 18 | 25 language files, all description keys | `assets/enchdesc/lang/*.json` | shipped under `assets/ench_desc/lang/`, the original's keys and wording, plus every description the original's files lack: the four recent enchantments (`breach`, `density`, `wind_burst`, `lunge`), the last vanilla lines (`soul_speed` and `swift_sneak` in `de_de` and `es_ar`, `swift_sneak` in `bg_bg`, `es_cl`, `it_it`, `pl_pl`, `ta_in`) and thirteen keys in `es_es` (nine vanilla descriptions and the mod's four texts, the Spanish taken from the original's `es_mx` wording) — the port's own translations, since vanilla ships no description text at all — and the switch's two labels in all 25 | ported: every locale now carries all 43 vanilla descriptions; only `en_ca` keeps the original's few-string override, by design |
 | 19 | Mod icon | `logo_enchdesc.png` | `icon.png` (80×80) | ported |
-| 20 | `enchdesc.activate.message` wording | `en_us.json` | same, all locales | ported |
+| 20 | `enchdesc.activate.message` wording | `en_us.json` | shipped in every locale in 0.3.0, removed in 0.3.1 with the option it served | removed (row 6) |
 | 21 | JEI "Compatible Items" page title (`enchdesc.jei.compatible_items.title`) | lang key only; the JEI plugin is not in this jar | not implemented | out of scope: JEI is a Java mod and does not exist on Horizon. The key stays in the language files, unused |
 | 22 | Mod Menu links (`fabric.mod.json` `custom.modmenu`) | metadata only | manifest `homepage` / `issues` (the port's repository) / `license` fill the Mods screen | ported |
 | 23 | Entry points (`EnchantmentDescriptionsFabric`, `…FabricClient`) | no behaviour beyond a debug log | replaced by the Horizon `Hooks` impl | ported |
 | 24 | `AccessorAbstractContainerScreen.hoveredSlot` | declared, never used by the mod's code | nothing to port | out of scope (dead code in the original) |
-| 25 | Live on/off switches outside the config file | none in the jar | the mod's page in Options > Mods holds two toggles (`enabled`, `display_activate_text`), kept by the game and read on every tooltip | new, Horizon-only |
+| 25 | Live on/off switches outside the config file | none in the jar | the mod's page in Options > Mods holds one toggle (`enabled`), kept by the game and read on every tooltip | new, Horizon-only |
 | 26 | A description in the enchanting table's offer preview | none in the jar (the request asks for one) | not possible on this API: the clue line is built and drawn inside the client's station screen, no hook receives that tooltip, and a mod can read neither the offered enchantment ids and levels (no menu data slots) nor draw into the tooltip | blocked by the platform |
 
 ## Known differences, stated exactly
@@ -53,8 +53,8 @@ Status: **ported** (behaves as the original), **approximated** (same intent, a s
    implements. A game of another build refuses the first import or export it lacks — the first build
    of this port was refused over `Hooks::entity_enter_love_mode_pre`, a hook the checkout has, the
    game does not, and the mod never implemented. This port cuts both: `HORIZON_MOD_API_HOST_KEEP`
-   keeps the seven calls it makes (`translate`, `modifiers`, `text_string`, `enchantments`,
-   `observed_screen_id`, `setting_bool`, `register_setting`) plus the transport, and
+   keeps the six calls it makes (`translate`, `text_string`, `enchantments`, `observed_screen_id`,
+   `setting_bool`, `register_setting`) plus the transport, and
    `HORIZON_MOD_API_OWN_EXPORTS` answers `CALLS` with
    only the hooks of the mod's own `Hooks` impl; `BUILD.md` has both variables and the patch.
 5. **The enchanting table preview (row 26).** Horizon draws the offer clue
@@ -68,33 +68,32 @@ Status: **ported** (behaves as the original), **approximated** (same intent, a s
 
 Run, with the results:
 
-- `cargo test` — 24 unit tests pass: key lookup order, level names and line forms, reading
+- `cargo test` — 25 unit tests pass: key lookup order, level names and line forms, reading
   enchantment components, the default config file round-tripping to the defaults, a broken file
-  keeping them, component and legacy-code parsing, JSON reading, and the tooltip insertion — a
-  description right after its own line, a name no line reads, two enchantments sharing a name,
-  the activation line staying last when shift is not held, every line described when it is, a
-  numeric level suffix giving one candidate, and a stack's stored enchantments read before its
-  plain ones.
+  keeping them, a 0.3.0 file still carrying the removed Shift option reading as the defaults,
+  component and legacy-code parsing, JSON reading, the tooltip insertion — a description right
+  after its own line, a name no line reads, two enchantments sharing a name, every line described,
+  a numeric level suffix giving one candidate, a stack's stored enchantments read before its plain
+  ones — and the two setting keys in all 25 locales.
 - `./build.sh` (the `cargo horizon-mod build --wasm` above, with `HORIZON_MOD_API_HOST_KEEP` read
   from `host-keep.txt`, then the import guard) — built against the game checkout at `2e7d2c6` with
-  Rust `1.99.1`, producing `ench_desc.hmod` (2,790,319 bytes packed, id `ench_desc`, version 0.3.0,
-  `mod.wasm` 11,057,483 bytes).
+  Rust `1.99.1`, producing `ench_desc.hmod` (2,802,890 bytes packed, id `ench_desc`, version 0.3.1,
+  `mod.wasm` 11,053,950 bytes).
 - The import guard passes on that build: the calls `src/` makes on `host` and `registrar` are
-  exactly the seven `host-keep.txt` names, and the wasm imports exactly those seven plus the
-  `host`/`host_reply` transport — nine `horizon` names. The built `mod.wasm` has 201 imports in
-  all: 9 `horizon`, 163 `env` (158 functions, one memory, one table, three globals) and 29 `GOT`
+  exactly the six `host-keep.txt` names, and the wasm imports exactly those six plus the
+  `host`/`host_reply` transport — eight `horizon` names. The built `mod.wasm` has 200 imports in
+  all: 8 `horizon`, 163 `env` (158 functions, one memory, one table, three globals) and 29 `GOT`
   globals (25 `GOT.func`, 4 `GOT.mem`). The full surface of the checkout would be 1518 names, and
   that is what a game one build older refuses.
 - The guard catches the load trap that started this port: with `Registrar::register_setting`
-  removed from `host-keep.txt`, the build succeeds and its `mod.wasm` has 200 imports, 8 of them
+  removed from `host-keep.txt`, the build succeeds and its `mod.wasm` has 199 imports, 7 of them
   `horizon` — the call is answered with `unreachable!()` and leaves no import behind — and
   `build.sh` fails with `src calls Registrar::register_setting (src/lib.rs) but host-keep.txt does
   not name it`. Restoring the name rebuilds the same wasm (sha512 unchanged).
-- `cargo horizon-mod check target/horizon-mod/ench_desc.hmod` — exit 0: `ench_desc 0.3.0 (mod, API
-  0.2, client)`, 2,790,319 bytes, unsigned. The package it read holds 35 entries — `mod.wasm`, 25
-  language files under `assets/ench_desc/lang/`, `icon.png`, the manifest, `Cargo.toml`,
-  `Cargo.lock`, `NOTICE.md` and the four `src/*.rs` files — the same entries as the previous
-  delivery.
+- `cargo horizon-mod check target/horizon-mod/ench_desc.hmod` — exit 0: `ench_desc 0.3.1 (mod, API
+  0.2, client)`, 2,802,890 bytes, unsigned. The package it read holds 37 entries — `mod.wasm`, 25
+  language files under `assets/ench_desc/lang/`, `icon.png`, the manifest, `LICENSE`, `Cargo.toml`,
+  `Cargo.lock`, `README.md`, `NOTICE.md` and the four `src/*.rs` files.
 - The hook names the mod answers (`register`, `item_tooltip`, `screen_opening`, `screen_init_post`,
   `register_configs`, `config_loading`, `config_reloading`) are present in the built `mod.wasm`.
 - The seven hooks exist in the game build this has to load on (`nightly-2026-11-22 · f1bb66f`): all
@@ -107,7 +106,7 @@ Run, with the results:
   `0a875da9` and `5ef7734f`: hook contracts hold across those builds.
 - Every import is one of the three std modules or the transport: 163 `env` entries (158
   functions, one memory, one table, three globals), 29 `GOT` globals (25 `GOT.func`, 4 `GOT.mem`)
-  and 9 `horizon` functions (the transport and the seven calls above). No other module appears.
+  and 8 `horizon` functions (the transport and the six calls above). No other module appears.
 - The new call is the one this build links: the wasm's `ClientHost::setting_bool#2fa32581056a8165`
   is byte for byte the import `zoom.hmod`, `Appleskin-1.1.0.hmod` and `TotemCounter-0.2.0.hmod`
   carry and f1bb66f loads, and `Hooks::register` is a hook `zoom.hmod` answers on that build.

@@ -10,7 +10,7 @@ by **Darkhax**: an enchanted book's tooltip lists each enchantment with a short 
 
 ## Install
 
-1. Download `ench_desc-0.3.0.hmod` from the [releases](../../releases) page.
+1. Download `ench_desc-0.3.1.hmod` from the [releases](../../releases) page.
 2. Put it in Horizon's mods folder:
    - Windows: `%APPDATA%\horizon\horizon-mods\`
    - Linux: `~/.local/share/horizon/horizon-mods/`
@@ -25,9 +25,14 @@ Keep only one `ench_desc` package in that folder at a time.
 | Setting | Default | Effect |
 | --- | --- | --- |
 | Enchantment descriptions | on | Master switch for the descriptions |
-| Shift hint | on | Shows "Hold shift to view enchantment descriptions." while the lines wait for Shift |
 
-Hold **Shift** over an enchanted book to read the descriptions.
+## Known limitations
+
+- An enchantment the enchanting table offers shows no description: the clue on its three offer
+  buttons (`Sharpness . . . ?`) is a plain-text tooltip the client draws inside its station screen,
+  no hook hands that tooltip to a mod to add a line to, and a mod can read neither the offered
+  enchantment ids and levels nor draw into it. The items in the table's slots are ordinary item
+  tooltips and do get the descriptions.
 
 ## Build and CI
 
