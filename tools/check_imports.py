@@ -4,7 +4,7 @@
 Three things must agree:
 
   1. the calls `src/` makes on its host handles (`host`, `registrar`),
-  2. `host-keep.txt`, the list `build.sh` hands to `HORIZON_MOD_API_HOST_KEEP`,
+  2. `tools/host-keep.txt`, the list `build.sh` hands to `HORIZON_MOD_API_HOST_KEEP`,
   3. the `horizon` names the built wasm imports (plus the `host`/`host_reply`
      transport, which the API always carries).
 
@@ -23,8 +23,9 @@ import sys
 import zipfile
 from collections import Counter
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-KEEP_FILE = os.path.join(ROOT, "host-keep.txt")
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+KEEP_FILE = os.path.join(HERE, "host-keep.txt")
 SRC_DIR = os.path.join(ROOT, "src")
 DEFAULT_ARTIFACT = os.path.join(ROOT, "target", "horizon-mod", "ench_desc.hmod")
 

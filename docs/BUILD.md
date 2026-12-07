@@ -2,6 +2,7 @@
 
 The project builds against a Horizon game checkout: `horizon-mod-api` is a path dependency on
 `crates/horizon-mod-api`, so `cargo horizon-mod` uses that checkout's API and no downloaded SDK.
+Every path below is from the mod's root.
 
 ```sh
 # From the Horizon game checkout, with this project at mods/enchdesc:
@@ -14,27 +15,27 @@ cargo horizon-mod check target/horizon-mod/ench_desc.hmod
 ./build.sh --labels            # normal package + target/horizon-mod/ench_desc-0.3.1-labels.hmod
 ```
 
-`build.sh` reads `host-keep.txt` (one host call per line) into `HORIZON_MOD_API_HOST_KEEP`,
+`build.sh` reads `tools/host-keep.txt` (one host call per line) into `HORIZON_MOD_API_HOST_KEEP`,
 builds with `HORIZON_MOD_API_OWN_EXPORTS=1`, and runs `tools/check_imports.py` on the `.hmod` it
 produced.
 
-Both variables are the patch in `api-host-keep.patch`, applied to the checkout's
+Both variables are the patch in `tools/api-host-keep.patch`, applied once to a fresh checkout's
 `crates/horizon-mod-api`:
 
 - `HORIZON_MOD_API_HOST_KEEP` (`build.rs`): a guest built from a checkout imports every host call
   of that checkout (1518 here), and a game of another build refuses the first name it lacks. With
   the variable set, the generated guest answers `unreachable!()` for every call not listed, so the
-  wasm imports only what this mod uses; the list is `host-keep.txt`, the six names above. Every
+  wasm imports only what this mod uses; the list is `tools/host-keep.txt`, the six names above. Every
   host call the mod makes must be on it: `Registrar::register_setting` carries the Options > Mods
   switch, and a list without it answered that call with `unreachable!()`, so the mod trapped at
   load, not one call later. A call pruned this way leaves no import behind, so the build cannot
   notice a name missing from the list; `tools/check_imports.py` does. It reads the calls `src/`
-  makes on `host` and `registrar`, requires `host-keep.txt` to name exactly those, and requires
+  makes on `host` and `registrar`, requires `tools/host-keep.txt` to name exactly those, and requires
   the wasm's `horizon` imports to be exactly those plus the `host`/`host_reply` transport. The
   build itself still fails when the rewrite cannot keep its promises: a listed call sharing its
   method with a pruned one (the whole body goes, and the mod would trap where it called it), or a
   call the list does not name that survives the rewrite.
-- `HORIZON_MOD_API_OWN_EXPORTS` (`build.rs` and `src/wire/wire_guest.rs`): the guest answers the
+- `HORIZON_MOD_API_OWN_EXPORTS` (that crate's `build.rs` and `src/wire/wire_guest.rs`): the guest answers the
   loader's `CALLS` question with the checkout's whole call table, which marks every hook of the
   checkout as one the mod implements. A game build without one of those hooks then refuses the mod
   over that name, even though the mod never implements it. With the variable set, the answer keeps
@@ -103,13 +104,15 @@ player reported. At 170 px no merged label with a four-word explanation fits: th
 | `src/config.rs` | the settings, the Prickle default file and its reader, text/legacy parsing |
 | `src/logic.rs` | description-key lookup, level names, tooltip-line matching and insertion, reading enchantment components |
 | `src/json.rs` | a small JSON reader (a wasm mod keeps its dependencies to the API) |
-| `host-keep.txt` | the host calls the mod makes; `build.sh` passes them to the build |
+| `tools/host-keep.txt` | the host calls the mod makes; `build.sh` passes them to the build |
 | `build.sh` | the build and the import guard |
-| `tools/check_imports.py` | the guard: the calls in `src/`, `host-keep.txt` and the wasm imports must agree |
+| `tools/api-host-keep.patch` | the two build variables above, added to a checkout once |
+| `tools/check_imports.py` | the guard: the calls in `src/`, `tools/host-keep.txt` and the wasm imports must agree |
 | `tools/labels-long.json` | the merged labels of the test package, per locale |
 | `tools/make_labels_variant.py` | writes the test package: the normal `.hmod` with only that label replaced |
 | `tools/label_widths.py` | the label measurements: characters and estimated pixels, against 170 and 295 px |
 | `assets/ench_desc/lang/` | the original's 25 language files, plus the French `lunge` description, and the switch's two labels in every locale (a test keeps the set of setting keys equal in all 25) |
 | `icon.png` | the original's logo |
 | `NOTICE.md` | licence and credit |
-| `PARITY.md` | the parity ledger: every original behaviour and how it was ported |
+| `docs/BUILD.md` | this file: the build, its two variables and the label variant |
+| `docs/PARITY.md` | the parity ledger: every original behaviour and how it was ported |

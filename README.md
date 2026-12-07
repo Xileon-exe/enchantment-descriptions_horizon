@@ -37,13 +37,14 @@ Keep only one `ench_desc` package in that folder at a time.
 ## Build and CI
 
 The crate builds inside a Horizon checkout, because `horizon-mod-api` is a path dependency on
-`crates/horizon-mod-api`; see [BUILD.md](BUILD.md).
+`crates/horizon-mod-api`; see [docs/BUILD.md](docs/BUILD.md).
 
 CI (`.github/workflows/ci.yml`) runs what a bare GitHub runner can run: `cargo fmt --check`,
 `cargo test --locked` (including the guard that all 25 locales define the same settings keys) and a
 locale consistency check. The workflow checks out the Horizon sources at a pinned commit so the
 path dependency resolves. `./build.sh` and `cargo horizon-mod check` are **not** run in CI: they
-need the pinned Horizon wasm toolchain and the host-import patch described in BUILD.md.
+need the pinned Horizon wasm toolchain and the host-import patch described in
+[docs/BUILD.md](docs/BUILD.md).
 
 ## Credits and license
 

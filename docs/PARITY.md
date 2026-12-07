@@ -56,7 +56,7 @@ Status: **ported** (behaves as the original), **approximated** (same intent, a s
    keeps the six calls it makes (`translate`, `text_string`, `enchantments`, `observed_screen_id`,
    `setting_bool`, `register_setting`) plus the transport, and
    `HORIZON_MOD_API_OWN_EXPORTS` answers `CALLS` with
-   only the hooks of the mod's own `Hooks` impl; `BUILD.md` has both variables and the patch.
+   only the hooks of the mod's own `Hooks` impl; `BUILD.md` has both variables, and `tools/api-host-keep.patch` carries the rewrite.
 5. **The enchanting table preview (row 26).** Horizon draws the offer clue
    (`container.enchant.clue`, `%s . . . ?`) itself, in the station screen, after building the lines
    with the enchantment's full name; no hook sees that tooltip, `screen_tooltip` fires only for a
@@ -76,24 +76,25 @@ Run, with the results:
   a numeric level suffix giving one candidate, a stack's stored enchantments read before its plain
   ones — and the two setting keys in all 25 locales.
 - `./build.sh` (the `cargo horizon-mod build --wasm` above, with `HORIZON_MOD_API_HOST_KEEP` read
-  from `host-keep.txt`, then the import guard) — built against the game checkout at `2e7d2c6` with
-  Rust `1.99.1`, producing `ench_desc.hmod` (2,802,890 bytes packed, id `ench_desc`, version 0.3.1,
+  from `tools/host-keep.txt`, then the import guard) — built against the game checkout at `2e7d2c6` with
+  Rust `1.99.1`, producing `ench_desc.hmod` (2,802,919 bytes packed, id `ench_desc`, version 0.3.1,
   `mod.wasm` 11,053,950 bytes).
 - The import guard passes on that build: the calls `src/` makes on `host` and `registrar` are
-  exactly the six `host-keep.txt` names, and the wasm imports exactly those six plus the
+  exactly the six `tools/host-keep.txt` names, and the wasm imports exactly those six plus the
   `host`/`host_reply` transport — eight `horizon` names. The built `mod.wasm` has 200 imports in
   all: 8 `horizon`, 163 `env` (158 functions, one memory, one table, three globals) and 29 `GOT`
   globals (25 `GOT.func`, 4 `GOT.mem`). The full surface of the checkout would be 1518 names, and
   that is what a game one build older refuses.
 - The guard catches the load trap that started this port: with `Registrar::register_setting`
-  removed from `host-keep.txt`, the build succeeds and its `mod.wasm` has 199 imports, 7 of them
+  removed from `tools/host-keep.txt`, the build succeeds and its `mod.wasm` has 199 imports, 7 of them
   `horizon` — the call is answered with `unreachable!()` and leaves no import behind — and
   `build.sh` fails with `src calls Registrar::register_setting (src/lib.rs) but host-keep.txt does
   not name it`. Restoring the name rebuilds the same wasm (sha512 unchanged).
 - `cargo horizon-mod check target/horizon-mod/ench_desc.hmod` — exit 0: `ench_desc 0.3.1 (mod, API
-  0.2, client)`, 2,802,890 bytes, unsigned. The package it read holds 37 entries — `mod.wasm`, 25
+  0.2, client)`, 2,802,919 bytes, unsigned. The package it read holds 37 entries — `mod.wasm`, 25
   language files under `assets/ench_desc/lang/`, `icon.png`, the manifest, `LICENSE`, `Cargo.toml`,
-  `Cargo.lock`, `README.md`, `NOTICE.md` and the four `src/*.rs` files.
+  `Cargo.lock`, `README.md`, `NOTICE.md` and the four `src/*.rs` files; `docs/` and `tools/` stay
+  out of it, as the packer takes a fixed list.
 - The hook names the mod answers (`register`, `item_tooltip`, `screen_opening`, `screen_init_post`,
   `register_configs`, `config_loading`, `config_reloading`) are present in the built `mod.wasm`.
 - The seven hooks exist in the game build this has to load on (`nightly-2026-11-22 · f1bb66f`): all

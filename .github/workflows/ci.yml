@@ -123,5 +123,5 @@ jobs:
           PY
 
       # Not in CI: ./build.sh and `cargo horizon-mod check`. They need the pinned
-      # Horizon wasm toolchain and the api-host-keep.patch applied to the checkout,
-      # neither of which a bare runner has; BUILD.md documents the local procedure.
+      # Horizon wasm toolchain and the tools/api-host-keep.patch applied to the checkout,
+      # neither of which a bare runner has; docs/BUILD.md documents the local procedure.

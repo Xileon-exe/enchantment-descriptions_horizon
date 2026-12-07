@@ -11,7 +11,7 @@
 # package whose setting label is replaced from `tools/labels-long.json`. The wasm, the
 # manifest and every other entry are the normal package's, byte for byte.
 #
-# The host-call list lives in host-keep.txt: this script reads it into
+# The host-call list lives in tools/host-keep.txt: this script reads it into
 # HORIZON_MOD_API_HOST_KEEP, so the build and the guard cannot drift apart.
 set -eu
 
@@ -40,7 +40,7 @@ if [ "$mode" != "--check" ]; then
         /^[[:space:]]*#/ { next }
         { gsub(/^[[:space:]]+|[[:space:]]+$/, "") }
         NF { printf "%s%s", (seen++ ? "," : ""), $0 }
-    ' host-keep.txt)
+    ' tools/host-keep.txt)
     echo "host-keep: $keep"
     HORIZON_MOD_API_HOST_KEEP="$keep" HORIZON_MOD_API_OWN_EXPORTS=1 \
         cargo horizon-mod build --wasm
