@@ -10,8 +10,9 @@ permissions:
 
 env:
   # Pinned Horizon commit: Cargo.toml depends by path on crates/horizon-mod-api.
-  # Bump this together with Cargo.lock when the API changes.
-  HORIZON_COMMIT: d9ef2cbb34ae693b088267e24274caa4a9c2c2cc
+  # It is the same commit prepare-sdk.sh fetches; bump the two together, and
+  # Cargo.lock with them.
+  HORIZON_COMMIT: 2e7d2c6bb6f533224df1c4dfaf67548b9bd2c7c9
 
 jobs:
   check:
@@ -31,10 +32,13 @@ jobs:
           git -C mod fetch --quiet --depth 1 origin "$ref"
           git -C mod checkout --quiet FETCH_HEAD
 
-      - name: Rust 1.100.0 with rustfmt
+      # The toolchain rust-toolchain.toml pins, with the formatter it does not
+      # list (a component in that file would make rustup fetch it on every
+      # machine, offline included).
+      - name: Rust 1.99.1 with rustfmt
         run: |
-          rustup toolchain install 1.100.0 --profile minimal --component rustfmt
-          rustup default 1.100.0
+          rustup toolchain install 1.99.1 --profile minimal --component rustfmt
+          rustup default 1.99.1
 
       # The mod is built inside a Horizon checkout, so recreate that layout:
       #   game/mods/enchdesc  ->  ../../crates/horizon-mod-api
@@ -62,66 +66,13 @@ jobs:
         working-directory: game/mods/enchdesc
         run: cargo test --locked
 
-      # The original language files legitimately differ in support/comment keys,
-      # so the invariant checked here is: 25 well-formed files, no duplicate keys,
-      # non-empty strings, and the two settings keys in every locale.
-      - name: Locale consistency
+      # 25 well-formed files, no duplicate keys, non-empty strings, the vanilla
+      # count each locale is meant to have, and the two settings keys everywhere.
+      - name: Locale parity
         working-directory: game/mods/enchdesc
-        run: |
-          python3 - <<'PY'
-          import glob, json, os, sys
+        run: python3 tools/check_locales.py
 
-          expected = {
-              "bg_bg", "de_de", "en_ca", "en_us", "es_ar", "es_cl", "es_es",
-              "es_mx", "fil_ph", "fr_fr", "it_it", "ja_jp", "ko_kr", "nl_be",
-              "nl_nl", "pl_pl", "pt_br", "ru_ru", "sv_se", "ta_in", "tr_tr",
-              "uk_ua", "vi_vn", "zh_cn", "zh_tw",
-          }
-          settings = (
-              "enchdesc.setting.enabled",
-              "enchdesc.setting.enabled.tooltip",
-          )
-
-          def no_duplicates(pairs):
-              seen = set()
-              for key, _ in pairs:
-                  if key in seen:
-                      raise ValueError(f"duplicate key {key!r}")
-                  seen.add(key)
-              return dict(pairs)
-
-          failures = []
-          files = sorted(glob.glob("assets/ench_desc/lang/*.json"))
-          names = {os.path.basename(path)[:-5] for path in files}
-          if names != expected:
-              failures.append(f"locales: missing {sorted(expected - names)}, unexpected {sorted(names - expected)}")
-
-          for path in files:
-              locale = os.path.basename(path)[:-5]
-              try:
-                  with open(path, encoding="utf-8") as handle:
-                      data = json.load(handle, object_pairs_hook=no_duplicates)
-              except Exception as error:
-                  failures.append(f"{locale}: {error}")
-                  continue
-              if not isinstance(data, dict):
-                  failures.append(f"{locale}: not a JSON object")
-                  continue
-              for key in settings:
-                  if key not in data:
-                      failures.append(f"{locale}: missing {key}")
-                  elif not isinstance(data[key], str) or not data[key].strip():
-                      failures.append(f"{locale}: empty {key}")
-              for key, value in data.items():
-                  if not isinstance(value, str) or not value.strip():
-                      failures.append(f"{locale}: empty value for {key}")
-
-          if failures:
-              print("\n".join(failures))
-              sys.exit(1)
-          print(f"{len(files)} locales OK: valid JSON, no duplicate keys, two settings keys each")
-          PY
-
-      # Not in CI: ./build.sh and `cargo horizon-mod check`. They need the pinned
-      # Horizon wasm toolchain and the tools/api-host-keep.patch applied to the checkout,
-      # neither of which a bare runner has; docs/BUILD.md documents the local procedure.
+      # Not in CI: ./build.sh, cargo horizon-mod check and tools/check-build.py.
+      # They need the pinned Horizon wasm toolchain, the patch in
+      # tools/api-host-keep.patch applied to the checkout, and a horizon-client
+      # binary of the target build; docs/BUILD.md documents the local procedure.
