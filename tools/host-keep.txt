@@ -10,9 +10,14 @@
 # the calls src/ makes on `host` and `registrar` must be exactly these names, and
 # the built wasm's `horizon` imports must be exactly these names plus the
 # `host`/`host_reply` transport. Adding a host call to src/ means adding it here.
+# The `keys` area's registry reads are answered by `Host` itself, so their import
+# keeps that owner's name (`Host::item_key`), not `ClientHost`'s: the guard
+# compares host calls by method name for exactly this reason, and the wasm by
+# full name.
 ClientHost::translate
 ClientHost::text_string
 ClientHost::enchantments
 ClientHost::observed_screen_id
 ClientHost::setting_bool
+Host::item_key
 Registrar::register_setting

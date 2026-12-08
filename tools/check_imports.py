@@ -8,6 +8,12 @@ Three things must agree:
   3. the `horizon` names the built wasm imports (plus the `host`/`host_reply`
      transport, which the API always carries).
 
+(1) and (2) are compared by method name rather than by owner: a call made on the
+`host` handle imports under the owner of its area, which is `ClientHost` for most
+reads but `Backend` for the `keys` area's id reads (`Backend::item_key_id`). The
+wasm check below still compares full names, so the owner a kept call really
+imports under has to be the one written in `host-keep.txt`.
+
 (1) is checked because the build cannot: an unlisted call is answered with
 `unreachable!()` and its import disappears (`crates/horizon-mod-api/build.rs`),
 so a name missing from the list leaves no trace in the wasm and the mod traps
@@ -68,7 +74,7 @@ def strip_comments(text):
 
 
 def source_calls():
-    """{host call: {files}} for every call src/ makes on a host handle."""
+    """{method: {files}} for every call src/ makes on a host handle."""
     calls = {}
     for directory, _, files in os.walk(SRC_DIR):
         for file in sorted(files):
@@ -77,10 +83,16 @@ def source_calls():
             path = os.path.join(directory, file)
             with open(path, encoding="utf-8") as handle:
                 text = strip_comments(handle.read())
-            for handle_name, method in CALL.findall(text):
-                name = f"{HANDLES[handle_name]}::{method}"
-                calls.setdefault(name, set()).add(os.path.relpath(path, ROOT).replace(os.sep, "/"))
+            for _handle_name, method in CALL.findall(text):
+                calls.setdefault(method, set()).add(
+                    os.path.relpath(path, ROOT).replace(os.sep, "/")
+                )
     return calls
+
+
+def method_of(name):
+    """The method a kept or imported call names, without its owner."""
+    return name.rsplit("::", 1)[-1]
 
 
 def read_wasm(path):
@@ -166,16 +178,17 @@ def main(argv):
     keep, problems = read_keep()
     calls = source_calls()
 
-    for name in sorted(set(calls) - set(keep)):
-        where = ", ".join(sorted(calls[name]))
+    kept_methods = {method_of(name): name for name in keep}
+    for method in sorted(set(calls) - set(kept_methods)):
+        where = ", ".join(sorted(calls[method]))
         problems.append(
-            f"src calls {name} ({where}) but host-keep.txt does not name it:\n"
+            f"src calls {method} ({where}) but host-keep.txt does not name it:\n"
             "         the build answers an unlisted call with `unreachable!()`, the\n"
             "         wasm loses the import, and the mod traps at load"
         )
-    for name in sorted(set(keep) - set(calls)):
+    for method in sorted(set(kept_methods) - set(calls)):
         problems.append(
-            f"host-keep.txt names {name} but no file in src/ calls it:\n"
+            f"host-keep.txt names {kept_methods[method]} but no file in src/ calls it:\n"
             "         a listed call the mod never makes would be kept in the wasm unused"
         )
 

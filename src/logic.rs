@@ -78,18 +78,15 @@ pub fn line_names(
 }
 
 /// The enchantments a stack's component patch holds, `stored_enchantments` before
-/// `enchantments` as the game lists an enchanted book's own enchantments, and whether the stored
-/// ones are among them (an item only an enchanted book carries).
-pub fn component_enchantments(patch: &Compound) -> (Vec<(String, u32)>, bool) {
+/// `enchantments` as the game lists an enchanted book's own enchantments.
+pub fn component_enchantments(patch: &Compound) -> Vec<(String, u32)> {
     let mut found = Vec::new();
-    let mut stored = false;
     for wanted in ["minecraft:stored_enchantments", "minecraft:enchantments"] {
         if let Some((_, tag)) = patch.iter().find(|(id, _)| id.to_string_lossy() == wanted) {
             found.extend(enchantments(tag));
-            stored |= wanted == "minecraft:stored_enchantments";
         }
     }
-    (found, stored)
+    found
 }
 
 /// The enchantments a `minecraft:enchantments` or `minecraft:stored_enchantments` component holds,
@@ -352,7 +349,7 @@ mod tests {
     }
 
     #[test]
-    fn a_plain_item_has_enchantments_but_no_stored_ones() {
+    fn a_plain_item_has_enchantments() {
         let mut patch = Compound::new();
         patch.insert(
             "minecraft:enchantments".into(),
@@ -360,7 +357,7 @@ mod tests {
         );
         assert_eq!(
             component_enchantments(&patch),
-            (vec![("minecraft:sharpness".to_owned(), 3)], false)
+            vec![("minecraft:sharpness".to_owned(), 3)]
         );
     }
 
@@ -377,22 +374,16 @@ mod tests {
         );
         assert_eq!(
             component_enchantments(&patch),
-            (
-                vec![
-                    ("minecraft:mending".to_owned(), 1),
-                    ("minecraft:sharpness".to_owned(), 3),
-                ],
-                true
-            )
+            vec![
+                ("minecraft:mending".to_owned(), 1),
+                ("minecraft:sharpness".to_owned(), 3),
+            ]
         );
     }
 
     #[test]
     fn a_patch_without_those_components_has_no_enchantments() {
-        assert_eq!(
-            component_enchantments(&Compound::new()),
-            (Vec::new(), false)
-        );
+        assert_eq!(component_enchantments(&Compound::new()), Vec::new());
     }
 
     #[test]

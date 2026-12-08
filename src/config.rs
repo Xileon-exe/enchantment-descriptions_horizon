@@ -116,15 +116,16 @@ pub const DEFAULT_TEXT: &str = r#"{
   }
 }"#;
 
-/// Read a config file. A file that does not parse as a Prickle object keeps every default, as the
-/// original keeps its defaults when Gson refuses the file.
-pub fn parse(text: &str) -> Config {
+/// Read a config file.
+///
+/// The error is returned rather than swallowed so the caller can log it: a file that does not
+/// parse as a Prickle object still keeps every default, as the original keeps its defaults when
+/// Gson refuses the file, but a silent fallback makes a broken edit impossible to diagnose.
+pub fn parse(text: &str) -> Result<Config, String> {
     let mut config = Config::default();
-    let Ok(root) = json::parse(text) else {
-        return config;
-    };
+    let root = json::parse(text)?;
     if root.as_obj().is_none() {
-        return config;
+        return Err("the file is not a JSON object".to_owned());
     }
     let value = |key: &str| -> Option<&Json> {
         let entry = root.get(key)?;
@@ -151,7 +152,7 @@ pub fn parse(text: &str) -> Config {
     if let Some(style) = value("style") {
         config.style = style_from_json(style);
     }
-    config
+    Ok(config)
 }
 
 /// A component as JSON: a string (legacy codes), or an object with `text`/`translate` and `extra`.
@@ -291,19 +292,25 @@ mod tests {
 
     #[test]
     fn the_default_file_reads_back_as_the_defaults() {
-        assert_eq!(parse(DEFAULT_TEXT), Config::default());
+        assert_eq!(parse(DEFAULT_TEXT).unwrap(), Config::default());
     }
 
     #[test]
     fn a_value_wins_over_the_default() {
-        let config = parse(r#"{"only_on_books": {"//default": false, "value": true}}"#);
+        let config = parse(r#"{"only_on_books": {"//default": false, "value": true}}"#).unwrap();
         assert!(config.only_on_books);
         assert!(config.enabled);
     }
 
+    /// A file the reader refuses keeps the defaults at the call site, and says why so the fallback
+    /// is not silent.
     #[test]
-    fn a_broken_file_keeps_the_defaults() {
-        assert_eq!(parse("{ nope"), Config::default());
+    fn a_broken_file_is_an_error_the_caller_logs() {
+        assert!(parse("{ nope").is_err());
+        assert_eq!(
+            parse("[]").unwrap_err(),
+            "the file is not a JSON object".to_owned()
+        );
     }
 
     /// A file written by 0.3.0 carries the removed Shift option: `require_keybind`,
@@ -318,7 +325,7 @@ mod tests {
                             "value": {"translate": "enchdesc.activate.message", "color": "dark_gray"}},
           "display_activate_text": {"//default": true, "value": false}
         }"#;
-        assert_eq!(parse(old), Config::default());
+        assert_eq!(parse(old).unwrap(), Config::default());
     }
 
     /// The 25 language files, by locale id, as the game loads them.

@@ -31,6 +31,9 @@ const ENABLED_TOOLTIP: &str = "enchdesc.setting.enabled.tooltip";
 /// The enchanting table's menu type, for `only_in_enchanting_table`.
 const ENCHANTING_MENU: &str = "minecraft:enchantment";
 
+/// `Items.ENCHANTED_BOOK`, the one item `only_on_books` accepts.
+const ENCHANTED_BOOK: &str = "minecraft:enchanted_book";
+
 /// The settings, kept where every hook can read them.
 fn settings() -> &'static RwLock<Config> {
     static SETTINGS: OnceLock<RwLock<Config>> = OnceLock::new();
@@ -44,8 +47,19 @@ fn current() -> Config {
         .clone()
 }
 
+/// Parses the config file into the live settings. A file the reader refuses keeps the defaults,
+/// as the original keeps its own when Gson refuses the file, and says so in the log: a silent
+/// fallback makes a broken edit impossible to diagnose.
 fn store(text: &str) {
-    let parsed = config::parse(text);
+    let parsed = match config::parse(text) {
+        Ok(parsed) => parsed,
+        Err(error) => {
+            log::warn!(
+                "ench_desc: config/ench_desc.json does not parse ({error}); keeping the defaults"
+            );
+            Config::default()
+        }
+    };
     *settings()
         .write()
         .unwrap_or_else(std::sync::PoisonError::into_inner) = parsed;
@@ -75,27 +89,48 @@ fn in_enchanting_table(host: &dyn ClientHost) -> bool {
         == Some(ENCHANTING_MENU)
 }
 
-/// Logs a missing description once per key, as the original does.
-fn warn_missing(base: &str) {
+/// Logs `message` once per key, up to 1024 keys, as the original logs each missing description
+/// once. A wasm mod writes to the game log through the `log` crate; a tooltip is shown every frame
+/// the cursor rests, so the cap is what keeps a broken enchantment from flooding it.
+fn warn_once(key: &str, message: impl FnOnce() -> String) {
     static SEEN: OnceLock<Mutex<Vec<String>>> = OnceLock::new();
     let seen = SEEN.get_or_init(|| Mutex::new(Vec::new()));
     let mut seen = seen
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
-    if seen.len() >= 1024 || seen.iter().any(|key| key == base) {
+    if seen.len() >= 1024 || seen.iter().any(|seen| seen == key) {
         return;
     }
-    seen.push(base.to_owned());
-    log::warn!("Enchantment {base} does not have a description!");
+    seen.push(key.to_owned());
+    log::warn!("{}", message());
 }
 
-/// The enchantments of a stack, both the ones it carries and an enchanted book's stored ones,
-/// and whether they are the stored ones (what only an enchanted book carries).
-fn stack_enchantments(stack: &mod_api::ItemStack) -> (Vec<(String, u32)>, bool) {
-    stack.components().map_or_else(
-        || (Vec::new(), false),
-        |components| component_enchantments(components.as_nbt()),
-    )
+/// Logs a missing description once per key, with the original's wording.
+fn warn_missing(base: &str) {
+    warn_once(base, || {
+        format!("Enchantment {base} does not have a description!")
+    });
+}
+
+/// The enchantments of a stack: the ones it carries and an enchanted book's stored ones.
+fn stack_enchantments(stack: &mod_api::ItemStack) -> Vec<(String, u32)> {
+    stack.components().map_or_else(Vec::new, |components| {
+        component_enchantments(components.as_nbt())
+    })
+}
+
+/// Whether the stack is an enchanted book, as `canDisplayDescription` asks with
+/// `Items.ENCHANTED_BOOK`: the stack's own item key against the registry's key for the book, not
+/// a component some other item might carry.
+///
+/// The API's id read for an item key (`item_key_id`) is on the area backend, which the API marks
+/// hidden for mods; resolving the one id this mod cares about gives the same comparison through
+/// the documented handle call.
+fn is_enchanted_book(host: &dyn ClientHost, stack: &mod_api::ItemStack) -> bool {
+    mod_api::Identifier::parse(ENCHANTED_BOOK)
+        .ok()
+        .and_then(|id| host.item_key(&id))
+        .is_some_and(|key| key == stack.item())
 }
 
 #[derive(Default)]
@@ -106,8 +141,11 @@ impl Hooks for Mod {
     /// The mod's page in Options > Mods. The switch starts on, as its config key does, and the
     /// game applies a change on the next tooltip: no reload, no restart.
     fn register(&self, registrar: &mut dyn Registrar, _: &RegistrationContext) {
+        // The switch starts at `enabled`'s value, not at a literal: a file that says `false` is
+        // meant to show off here too.
         let _ = registrar.register_setting(
-            SettingSpec::toggle(ENABLED_SETTING, ENABLED_LABEL, true).tooltip(ENABLED_TOOLTIP),
+            SettingSpec::toggle(ENABLED_SETTING, ENABLED_LABEL, current().enabled)
+                .tooltip(ENABLED_TOOLTIP),
         );
     }
 
@@ -159,13 +197,12 @@ impl Hooks for Mod {
         if event.lines.is_empty() {
             return;
         }
-        let (enchantments, stored) = stack_enchantments(event.stack);
+        let enchantments = stack_enchantments(event.stack);
         if enchantments.is_empty() {
             return;
         }
-        // `canDisplayDescription`: the two filters of the original. An enchanted book's own
-        // enchantments are its `stored_enchantments`, an item no other stack carries.
-        if config.only_on_books && !stored {
+        // `canDisplayDescription`: the two filters of the original.
+        if config.only_on_books && !is_enchanted_book(host, event.stack) {
             return;
         }
         if config.only_in_enchanting_table && !in_enchanting_table(host) {
@@ -180,6 +217,7 @@ impl Hooks for Mod {
             .map(|info| (info.id, info.max_level))
             .collect();
         let mut descriptions = Vec::with_capacity(enchantments.len());
+        let mut described = Vec::with_capacity(enchantments.len());
         for (id, level) in &enchantments {
             let base = base_key(id);
             let Some(key) = description_key(&base, *level, |key| host.translate(key).is_some())
@@ -202,6 +240,7 @@ impl Hooks for Mod {
                 candidates,
                 text: line,
             });
+            described.push(id.clone());
         }
         if descriptions.is_empty() {
             return;
@@ -211,6 +250,24 @@ impl Hooks for Mod {
             .iter()
             .map(|(text, _)| host.text_string(text).unwrap_or_default())
             .collect();
+        // A description lands only on a line that reads its own name. When no line does, the
+        // enchantment is named something this port cannot predict (a custom `description`
+        // component key, the gap behind row 12), and a log line is what makes that diagnosable
+        // instead of a tooltip quietly missing one.
+        for (id, description) in described.iter().zip(&descriptions) {
+            if !description
+                .candidates
+                .iter()
+                .any(|name| plain.iter().any(|line| line == name))
+            {
+                warn_once(id, || {
+                    format!(
+                        "ench_desc: no tooltip line reads {id} ({}); its description is not placed",
+                        description.candidates.join(" / ")
+                    )
+                });
+            }
+        }
         *event.lines = insert_descriptions(std::mem::take(event.lines), &plain, &descriptions);
     }
 }
