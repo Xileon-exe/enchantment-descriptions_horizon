@@ -17,7 +17,11 @@ four recent enchantments (`breach`, `density`, `wind_burst`, `lunge`), filled in
 lacked them, and the remaining vanilla lines (`soul_speed` and `swift_sneak`, plus thirteen keys in
 `es_es`). Those sentences are the port's own translations, worded after each file's own phrasing and,
 in Spanish, after the original's `es_mx` file, since vanilla ships no description text at all. The
-two labels of the port's switch in Options > Mods are added in `en_us`, `fr_fr` and `es_es`.
+two labels of the port's switch in Options > Mods are in every locale: the port's own wording,
+translated per file.
+
+The licence text travels with the package: `LICENSE` is one of its entries, so a copy of this mod
+carries the LGPL 2.1 it is released under.
 
 The description text in `assets/ench_desc/lang/` comes from the original jar, including the
 descriptions the original ships for other mods (Go Fish, Shields+, Grapple Mod, Hunter's Return,

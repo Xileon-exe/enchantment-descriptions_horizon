@@ -2,57 +2,45 @@
 
 A client-side [Horizon](https://github.com/Xileon-exe/horizon) port of
 [Enchantment Descriptions](https://github.com/Darkhax-Minecraft/Enchantment-Descriptions)
-by **Darkhax**: an enchanted book's tooltip lists each enchantment with a short description.
+by **Darkhax**: an enchanted book's tooltip lists each enchantment with a short
+description.
 
-- 25 languages, taken from the original mod
-- Every vanilla enchantment, plus the modded ones the original describes
-- Client-side only: nothing is sent to the server
+## Download
+
+`Enchantment-Descriptions-0.3.2.hmod` from the [releases](../../releases) page. The
+release notes carry its sha256; this file is inside the package, so it cannot carry
+the digest of the package that holds it.
 
 ## Install
 
-1. Download `ench_desc-0.3.1.hmod` from the [releases](../../releases) page.
-2. Put it in Horizon's mods folder:
-   - Windows: `%APPDATA%\horizon\horizon-mods\`
-   - Linux: `~/.local/share/horizon/horizon-mods/`
-3. Restart Horizon.
-
-Keep only one `ench_desc` package in that folder at a time.
+1. Put the `.hmod` in Horizon's mods folder — Windows `%APPDATA%\horizon\horizon-mods\`,
+   Linux `~/.local/share/horizon/horizon-mods/` — with no other `ench_desc` package
+   beside it.
+2. Restart Horizon.
 
 ## Settings
 
-**Options > Mods > Enchantment Descriptions**
-
-| Setting | Default | Effect |
-| --- | --- | --- |
-| Enchantment descriptions | on | Master switch for the descriptions |
+**Options > Mods > Enchantment Descriptions** holds one switch for the descriptions.
+`config/ench_desc.json` in the game folder holds the rest (`only_on_books`,
+`only_in_enchanting_table`, `prefix`, `suffix`, `style`); an edited file is picked up
+while the game runs.
 
 ## Known limitations
 
-- An enchantment the enchanting table offers shows no description: the clue on its three offer
-  buttons (`Sharpness . . . ?`) is a plain-text tooltip the client draws inside its station screen,
-  no hook hands that tooltip to a mod to add a line to, and a mod can read neither the offered
-  enchantment ids and levels nor draw into it. The items in the table's slots are ordinary item
-  tooltips and do get the descriptions.
+- An enchantment the enchanting table offers shows no description: the clue on its
+  three offer buttons is drawn by the client inside the station screen, and no hook
+  hands that tooltip to a mod.
+- An enchantment whose name is not the conventional `enchantment.<namespace>.<path>`
+  key cannot be matched to its tooltip line, so it gets no description. The log says
+  which one, once.
 
-## Build and CI
+## Build
 
-The crate builds inside a Horizon checkout, because `horizon-mod-api` is a path dependency on
-`crates/horizon-mod-api`; see [docs/BUILD.md](docs/BUILD.md).
+`./prepare-sdk.sh` then `./build.sh`; [docs/BUILD.md](docs/BUILD.md) has the whole
+procedure, and [docs/PARITY.md](docs/PARITY.md) the behaviour-by-behaviour ledger.
 
-CI (`.github/workflows/ci.yml`) runs what a bare GitHub runner can run: `cargo fmt --check`,
-`cargo test --locked` (including the guard that all 25 locales define the same settings keys) and a
-locale consistency check. The workflow checks out the Horizon sources at a pinned commit so the
-path dependency resolves. `./build.sh` and `cargo horizon-mod check` are **not** run in CI: they
-need the pinned Horizon wasm toolchain and the host-import patch described in
-[docs/BUILD.md](docs/BUILD.md).
+## Licence and credits
 
-## Credits and license
-
-Original mod: **Enchantment Descriptions** by **Darkhax**
-([source](https://github.com/Darkhax-Minecraft/Enchantment-Descriptions),
-[CurseForge](https://www.curseforge.com/minecraft/mc-mods/enchantment-descriptions),
-[Modrinth](https://modrinth.com/mod/enchantment-descriptions)).
-
-The language files and the logo are the original's and are redistributed under the LGPL 2.1.
-The port is by **Xileon-exe** and is released under the **GNU Lesser General Public License 2.1**;
-see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
+Original mod by **Darkhax** (LGPL 2.1). The language files and the logo are the
+original's and are redistributed under that licence; the port is by **Léo
+(Xileon-exe)**, also LGPL 2.1. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).

@@ -4,7 +4,7 @@
 #
 #   ./build.sh                  # normal package, short setting labels
 #   ./build.sh --check          # only check the last build
-#   ./build.sh --labels         # normal build + ench_desc-0.3.1-labels.hmod
+#   ./build.sh --labels         # normal build + <id>-<version>-labels.hmod
 #
 # The label variant is a packaging switch, not a code switch: `ENCHDESC_SETTING_LABELS`
 # is `short` by default, and `--labels` (or ENCHDESC_SETTING_LABELS=long) writes a second
@@ -30,6 +30,23 @@ case "$mode" in
         ;;
 esac
 
+# The toolchain the package records. `cargo horizon-mod` packs by a fixed file list, so
+# `rust-toolchain.toml` cannot be inside the package; the pin reaches the build as an
+# environment variable instead, read from that file when it is here.
+if [ -f rust-toolchain.toml ]; then
+    toolchain=$(sed -n 's/^channel *= *"\(.*\)"$/\1/p' rust-toolchain.toml | head -1)
+    if [ -n "${toolchain:-}" ]; then
+        RUSTUP_TOOLCHAIN=$toolchain
+        export RUSTUP_TOOLCHAIN
+        echo "toolchain: $RUSTUP_TOOLCHAIN"
+    fi
+fi
+
+# The package's own name and version, so a version bump is one edit.
+id=$(sed -n 's/^id *= *"\(.*\)"$/\1/p' horizon-mod.toml | head -1)
+version=$(sed -n 's/^version *= *"\(.*\)"$/\1/p' horizon-mod.toml | head -1)
+package="target/horizon-mod/$id.hmod"
+
 labels=short
 if [ "$mode" = "--labels" ] || [ "${ENCHDESC_SETTING_LABELS:-short}" = "long" ]; then
     labels=long
@@ -46,11 +63,13 @@ if [ "$mode" != "--check" ]; then
         cargo horizon-mod build --wasm
 fi
 
-"$python" tools/check_imports.py target/horizon-mod/ench_desc.hmod
+# The guard does not need the toolchain, and must run on the package just written.
+unset RUSTUP_TOOLCHAIN
+"$python" tools/check_imports.py "$package"
 
 if [ "$labels" = "long" ] && [ "$mode" != "--check" ]; then
     "$python" tools/make_labels_variant.py \
-        target/horizon-mod/ench_desc.hmod \
-        target/horizon-mod/ench_desc-0.3.1-labels.hmod
-    "$python" tools/check_imports.py target/horizon-mod/ench_desc-0.3.1-labels.hmod
+        "$package" \
+        "target/horizon-mod/$id-$version-labels.hmod"
+    "$python" tools/check_imports.py "target/horizon-mod/$id-$version-labels.hmod"
 fi

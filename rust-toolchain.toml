@@ -1,0 +1,9 @@
+# The toolchain this package was built with, and the one its manifest records
+# (`[wasm] toolchain`). A different rustc produces a different wasm, so this pin
+# is what lets a rebuild reproduce the published sha512.
+#
+# `components` is left out on purpose: naming one here makes rustup fetch it on
+# the first cargo call, which fails when the machine is offline.
+[toolchain]
+channel = "1.99.1"
+profile = "minimal"
