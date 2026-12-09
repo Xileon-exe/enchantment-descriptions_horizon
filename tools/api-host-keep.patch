@@ -1,8 +1,8 @@
 diff --git a/crates/horizon-mod-api/build.rs b/crates/horizon-mod-api/build.rs
-index eb46140..520fc5c 100644
+index eb46140..442901b 100644
 --- a/crates/horizon-mod-api/build.rs
 +++ b/crates/horizon-mod-api/build.rs
-@@ -24,4 +24,119 @@ fn main() {
+@@ -24,4 +24,118 @@ fn main() {
      }
      horizon_mod_api_gen::generate(&root, &out_dir, horizon_mod_api_gen::Target::Api)
          .expect("generating the mod API");
@@ -110,7 +110,6 @@ index eb46140..520fc5c 100644
 +        }
 +        if out != text {
 +            std::fs::write(&path, out).expect("writing the pruned guest");
-+            println!("cargo:warning=kept {keep:?}");
 +        }
 +    }
 +    // `HORIZON_MOD_API_OWN_EXPORTS` makes the guest answer `CALLS` with only the hooks this mod

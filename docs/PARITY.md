@@ -77,7 +77,7 @@ Status: **ported** (behaves as the original), **approximated** (same intent, a s
 
 ## Verification
 
-Measured on the shipped package (0.3.2), from the repository as it stands. A line that
+Measured on the shipped package (1.0.0), from the repository as it stands. A line that
 was recorded in an earlier session and not re-run here says so.
 
 - `cargo test` — 25 unit tests pass: the base key and the lookup order (`desc`,
@@ -112,17 +112,17 @@ was recorded in an earlier session and not re-run here says so.
   `GOT.func`, 4 `GOT.mem`). No other module appears. *(Recorded earlier, not re-run:
   the untouched surface of that checkout is 1518 imports, which is what a game one
   build older refuses.)*
-- The package: `ench_desc.hmod`, **2,805,621 bytes**, id `ench_desc`, version `0.3.2`,
+- The package: `ench_desc.hmod`, **2,805,914 bytes**, id `ench_desc`, version `1.0.0`,
   `api = "0.2"`, `side = "client"`; its `mod.wasm` is **11,061,093 bytes** with sha512
-  `584820bdfefb98148d1593604822bad38fb5a4d6b38b4c75c8478a9fe21e22dba3629e9b854e964ef92ef5edc4e69f36b838fbf71621281c73e60f8edd4f0df5`,
+  `b7173fb8c234cd7af44f58b1ae702a14ab1662f908fd4911a849fa958c06ee277aa454b46aa515fc5a2a1e6f44e4f4391460d108081218685c96fc55073a06ce`,
   and the manifest's `[wasm] sha512` is that same digest. The archive is a valid zip
   (`testzip()` reports no bad entry) holding 37 entries: the manifest, `mod.wasm`,
   `icon.png`, 25 language files under `assets/ench_desc/lang/`, `Cargo.toml`,
   `Cargo.lock`, `README.md`, `NOTICE.md`, `LICENSE` and the four `src/*.rs` files.
   `docs/` and `tools/` stay out of it, as the packer's layout has no room for them.
-- `cargo horizon-mod check` — exit 0: `ench_desc 0.3.2 (mod, API 0.2, client)`,
-  2,805,621 bytes, SHA-256
-  `5070f56aa9c4c9c55f61fc0cb040564238489fd8f90b2f78286691b3d1b62cf4`, unsigned.
+- `cargo horizon-mod check target/horizon-mod/ench_desc.hmod` — exit 0:
+  `ench_desc 1.0.0 (mod, API 0.2, client)`, 2,805,914 bytes, SHA-256
+  `ab43f4b1f76c8740888337e801eafa2b926521cf658069f7f342a78a7c6dcf1c`, unsigned.
 - `LICENSE` is inside that archive, not only in the repository: the same GNU LGPL 2.1
   text the original ships as `license_enchdesc.txt` (the FSF's own wrapping rather than
   the jar's reflowed copy; compared line by line, the wording is identical). That is

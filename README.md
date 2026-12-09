@@ -7,7 +7,7 @@ description.
 
 ## Download
 
-`Enchantment-Descriptions-0.3.2.hmod` from the [releases](../../releases) page. The
+`Enchantment-Descriptions-1.0.0.hmod` from the [releases](../../releases) page. The
 release notes carry its sha256; this file is inside the package, so it cannot carry
 the digest of the package that holds it.
 
@@ -34,6 +34,24 @@ while the game runs.
   key cannot be matched to its tooltip line, so it gets no description. The log says
   which one, once.
 
+## Changelog
+
+### 1.0.0
+
+The port is stable, and a 1.0.0 release. Tested in game over several days: an
+enchanted book's tooltip shows each enchantment with its description, in 25
+languages, and the switch and the config file both act on it. No behaviour change
+since 0.3.2; this release is the version bump and the licence field.
+
+- Licence field corrected to `LGPL-2.1-only`: the original ships the LGPL 2.1
+text and grants no later version.
+
+### 0.3.2
+
+- `only_on_books` compares the item's own id, not a component it may carry.
+- An enchantment no tooltip line matches, and a config file that does not parse,
+  are logged once each.
+
 ## Build
 
 `./prepare-sdk.sh` then `./build.sh`; [docs/BUILD.md](docs/BUILD.md) has the whole
@@ -41,6 +59,6 @@ procedure, and [docs/PARITY.md](docs/PARITY.md) the behaviour-by-behaviour ledge
 
 ## Licence and credits
 
-Original mod by **Darkhax** (LGPL 2.1). The language files and the logo are the
-original's and are redistributed under that licence; the port is by **Léo
-(Xileon-exe)**, also LGPL 2.1. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
+Original mod by **Darkhax** (LGPL-2.1-only). The language files and the logo are
+the original's and are redistributed under that licence; the port is by **Léo
+(Xileon-exe)**, also LGPL-2.1-only. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).

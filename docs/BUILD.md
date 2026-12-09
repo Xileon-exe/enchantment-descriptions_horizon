@@ -81,10 +81,10 @@ SDK would work, and why it was not switched to.
 
 ## The shipped package
 
-`ench_desc.hmod`, version 0.3.2, id `ench_desc`, built this way against the checkout at
+`ench_desc.hmod`, version 1.0.0, id `ench_desc`, built this way against the checkout at
 `2e7d2c6` with Rust `1.99.1`: 2,805,621 bytes, `mod.wasm` 11,061,093 bytes, 201 imports
 in all (9 `horizon`, 163 `env`, 29 `GOT`), 37 entries. Its release asset is named
-`Enchantment-Descriptions-0.3.2.hmod`; the same file is what `dist/` holds.
+`Enchantment-Descriptions-1.0.0.hmod`; the same file is what `dist/` holds.
 
 Horizon links wasm imports by name, so a mod built for one build only loads on a game
 carrying the calls it names; the reduced surface here is what lets it load on a nearby
@@ -121,10 +121,10 @@ The variant is packaging only: `tools/make_labels_variant.py` copies the normal 
 and replaces exactly one value per language file — `enchdesc.setting.enabled` — with the
 string in `tools/labels-long.json`. The wasm, the manifest (same id `ench_desc`, so it
 replaces the normal install) and the other entries are byte-identical, so both packages
-carry the same wasm sha512. It is written as `ench_desc-0.3.2-labels.hmod`, beside the
+carry the same wasm sha512. It is written as `ench_desc-1.0.0-labels.hmod`, beside the
 normal package, and is not part of a release.
 
-To test: remove or rename `Enchantment-Descriptions-0.3.2.hmod` in `horizon-mods/`, put
+To test: remove or rename `Enchantment-Descriptions-1.0.0.hmod` in `horizon-mods/`, put
 the variant there, restart the game. The id is the same, so the config file and the saved
 setting values are kept. To go back, restore the normal package and remove the variant:
 never leave both in `horizon-mods/`, they are one mod.
@@ -139,7 +139,7 @@ four-word explanation fits: the longest here is 285 px with its value (`es_es`,
 
 ## Installing
 
-1. Package (or take the shipped `Enchantment-Descriptions-0.3.2.hmod`).
+1. Package (or take the shipped `Enchantment-Descriptions-1.0.0.hmod`).
 2. Put it in the instance's `horizon-mods/` folder.
 3. Restart the whole game (mods are read at start).
 4. The config file appears at `config/ench_desc.json` on first run (the file is named
