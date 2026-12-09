@@ -3,6 +3,7 @@ name = "enchdesc"
 version = "0.3.2"
 edition = "2024"
 publish = false
+license = "LGPL-2.1"
 description = "Enchantment Descriptions ported to Horizon"
 
 [dependencies]
