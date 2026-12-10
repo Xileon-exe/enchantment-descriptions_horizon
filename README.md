@@ -7,13 +7,14 @@ description.
 
 ## Download
 
-`Enchantment-Descriptions-1.0.0.hmod` from the [releases](../../releases) page. The
-release notes carry its sha256; this file is inside the package, so it cannot carry
+Published version: **1.0.0**. `enchantment_descriptions.hmod` from the
+[`v1.0.0` release](https://github.com/Xileon-exe/enchantment-descriptions_horizon/releases/tag/v1.0.0).
+The release notes carry its sha256; this file is inside the package, so it cannot carry
 the digest of the package that holds it.
 
 ## Install
 
-1. Put the `.hmod` in Horizon's mods folder — Windows `%APPDATA%\horizon\horizon-mods\`,
+1. Install it from the launcher's **Mods** page, or put the `.hmod` in Horizon's mods folder — Windows `%APPDATA%\horizon\horizon-mods\`,
    Linux `~/.local/share/horizon/horizon-mods/` — with no other `ench_desc` package
    beside it.
 2. Restart Horizon.
