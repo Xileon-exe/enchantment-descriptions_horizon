@@ -1,9 +1,9 @@
 id = "ench_desc"
 name = "Enchantment Descriptions"
-version = "1.0.1"
+version = "1.0.2"
 description = "Enchantment Descriptions is a light weight client-side mod that adds descriptions of enchantments to the tool tip of enchanted books. This mod supports all vanilla enchantments in 27 languages, and every language file is complete. Most modded enchantments are also supported. This is a port for Horizon."
 authors = ["Léo (Xileon-exe)"]
-credits = "Ported from Enchantment Descriptions by Darkhax (LGPL-2.1-only), https://github.com/Darkhax-Minecraft/Enchantment-Descriptions, for Horizon build f1bb66f."
+credits = "Ported from Enchantment Descriptions by Darkhax (LGPL-2.1-only), https://github.com/Darkhax-Minecraft/Enchantment-Descriptions, for Horizon build 11cd443."
 license = "LGPL-2.1-only"
 license_url = "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html"
 homepage = "https://github.com/Xileon-exe/enchantment-descriptions_horizon"
@@ -13,5 +13,5 @@ side = "client"
 capabilities = ["registries"]
 
 [wasm]
-sha512 = "bc04aa61258dc73b7f971c55c263a11fa6e4dc1027c312752c072017099e05ec9d049b5afdb90223367cfe852b125f91f8631a8e6c120d86d4a1bba56071eb5c"
+sha512 = "f4ccf189561a88f72383dcca9a268cc05e3531afb00a165582741a4738472af5249f9098810f98bc10b98524fbe48f57f640d38904675387c11f8d0077d678ae"
 toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"

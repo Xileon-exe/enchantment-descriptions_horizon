@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Every language file is a full translation of `en_us`.
 
-`en_us` is the reference: its 184 keys, in its order. For every locale file,
+`en_us` is the reference: its 185 keys, in its order. For every locale file,
 this checks that
 
   * the file set is exactly the 27 locales, all present, nothing else,
   * it is valid UTF-8 and valid JSON with no duplicate key,
-  * it holds exactly the 184 keys of `en_us`, in the same order, none extra,
+  * it holds exactly the 185 keys of `en_us`, in the same order, none extra,
   * no value is empty, a placeholder left behind (`TODO`, `%s` copied by
     mistake in the wrong count) or a copy of the English line,
   * `en_ud` carries the same keys with flipped text, and `en_gb` is not a copy
@@ -22,6 +22,7 @@ Run: python tools/check_lang.py
 import glob
 import json
 import os
+import re
 import sys
 import unicodedata
 
@@ -35,7 +36,9 @@ LOCALES = [
     "pt_br", "ru_ru", "sv_se", "ta_in", "tr_tr", "uk_ua", "vi_vn", "zh_cn", "zh_tw",
 ]
 
-# Placeholder tokens a line may carry; the count must match the English line.
+# Placeholder tokens a line may carry; the count must match the English line, and the
+# en_ud line keeps them in place.
+PLACEHOLDER = re.compile(r"%(?:\d+\$)?[sd]|%%")
 PLACEHOLDERS = ("%s", "%d")
 
 # Lines that are allowed to read the same in another language: a name, an
@@ -45,26 +48,38 @@ ALLOWED_SAME = {
 }
 
 # Text of a key in `en_ud` is the `en_us` line upside down; this is the map the
-# game's own `en_ud` uses.
+# game's own `en_ud` uses, read off the game's en_us/en_ud pair.
 FLIP = {
-    "a": "\u0250", "b": "q", "c": "\u0254", "d": "p", "e": "\u01dd", "f": "\u025f",
-    "g": "\u0183", "h": "\u0265", "i": "\u1d09", "j": "\u027e", "k": "\u029e", "l": "l",
-    "m": "\u026f", "n": "u", "o": "o", "p": "d", "q": "b", "r": "\u0279", "s": "s",
-    "t": "\u0287", "u": "n", "v": "\u028c", "w": "\u028d", "x": "x", "y": "\u028e",
-    "z": "z", "A": "\u2200", "B": "\U00010412", "C": "\u0186", "D": "\u15e1", "E": "\u018e",
-    "F": "\u2132", "G": "\u2141", "H": "H", "I": "I", "J": "\u017f", "K": "\u029e",
-    "L": "\u02e5", "M": "W", "N": "N", "O": "O", "P": "\u0500", "Q": "\u038c",
-    "R": "\u1d1a", "S": "S", "T": "\u22a5", "U": "\u2229", "V": "\u039b", "W": "M",
-    "X": "X", "Y": "\u2144", "Z": "Z", "0": "0", "1": "\u0196", "2": "\u1105",
-    "3": "\u0190", "4": "\u3123", "5": "\u03db", "6": "9", "7": "\u3125", "8": "8",
-    "9": "6", ".": "\u02d9", ",": "'", "!": "\u00a1", "?": "\u00bf", "'": ",",
-    '"': "\u201e", "(": ")", ")": "(", "[": "]", "]": "[", "{": "}", "}": "{",
-    ":": ":", ";": "\u061b", "-": "-", "_": "_", "/": "\\", "\\": "/",
+    "\n": "\n",     " ": " ",     "!": "\u00a1",     "#": "#",     "&": "\u214b",     "'": ",",
+    "(": ")",     ")": "(",     "*": "*",     "+": "+",     ",": "'",     "-": "-",
+    ".": "\u02d9",     "/": "/",     "0": "0",     "1": "\u295d",     "2": "\u1614",     "3": "\u0190",
+    "4": "\u07c8",     "5": "\u03db",     "6": "9",     "7": "\u3125",     "8": "8",     "9": "6",
+    ":": ":",     ";": "\u2e35",     "<": ">",     "=": "=",     ">": "<",     "?": "\u00bf",
+    "@": "@",     "A": "\u2c6f",     "B": "\u15fa",     "C": "\u0186",     "D": "\u15e1",     "E": "\u018e",
+    "F": "\u2132",     "G": "\u2141",     "H": "H",     "I": "I",     "J": "\u0550",     "K": "\ua7b0",
+    "L": "\ua780",     "M": "W",     "N": "N",     "O": "O",     "P": "\u0500",     "Q": "\ua779",
+    "R": "\u1d1a",     "S": "S",     "T": "\u27d8",     "U": "\u2229",     "V": "\u0245",     "W": "M",
+    "X": "X",     "Y": "\u2144",     "Z": "Z",     "[": "]",     "\\": "\\",     "]": "[",
+    "^": "^",     "_": "_",     "`": "`",     "a": "\u0250",     "b": "q",     "c": "\u0254",
+    "d": "p",     "e": "\u01dd",     "f": "\u025f",     "g": "\u1d77",     "h": "\u0265",     "i": "\u1d09",
+    "j": "\u027e",     "k": "\u029e",     "l": "\ua781",     "m": "\u026f",     "n": "u",     "o": "o",
+    "p": "d",     "q": "b",     "r": "\u0279",     "s": "s",     "t": "\u0287",     "u": "n",
+    "v": "\u028c",     "w": "\u028d",     "x": "x",     "y": "\u028e",     "z": "z",     "{": "}",
+    "|": "|",     "}": "{",     "\u00b1": "\u00b1",     "\u00c5": "\u2c6f",     "\u00e1": "\u00e1",     "\u00e4": "\u00e4",
+    "\u00e8": "\u00e8",     "\u2014": "\u2014",     "\u2022": "\u2022",     "\u2190": "\u2192",     "\u2191": "\u2191",     "\u2192": "\u2190",
+    "\u2193": "\u2193",     "\u221e": "\u221e",
 }
 
-
 def flipped(text):
-    return "".join(FLIP.get(char, char) for char in reversed(text))
+    """The en_us line upside down, its placeholders kept in place, as the game writes it."""
+    parts = PLACEHOLDER.split(text)
+    tokens = PLACEHOLDER.findall(text)
+    out = []
+    for index, part in enumerate(reversed(parts)):
+        out.append("".join(FLIP.get(char, char) for char in part[::-1]))
+        if index < len(tokens):
+            out.append(tokens[len(tokens) - 1 - index])
+    return "".join(out)
 
 
 def no_duplicates(pairs):

@@ -2,7 +2,13 @@
 
 The project builds against a Horizon game checkout: `horizon-mod-api` is a path
 dependency on `crates/horizon-mod-api`, so `cargo horizon-mod` uses that checkout's API
-and no downloaded SDK. Every path below is from the mod's root.
+and no downloaded SDK. From 1.0.2 on, the tree builds against the game's own build: `Cargo.toml` pins SDK
+`11cd443`, and `cargo horizon-mod build --wasm` is the whole build. Neither
+`prepare-sdk.sh` nor `tools/api-host-keep.patch` is needed any more, because the
+game this package is for carries every call the checkout generates; the sections
+below describe the 1.0.0/1.0.1 route and stay as the record of it.
+
+Every path below is from the mod's root.
 
 ## A fresh clone
 

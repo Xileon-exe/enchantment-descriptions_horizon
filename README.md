@@ -9,6 +9,7 @@ description.
 
 Published version: **1.0.1**. `enchantment_descriptions.hmod` from the
 [`v1.0.1` release](https://github.com/Xileon-exe/enchantment-descriptions_horizon/releases/tag/v1.0.1).
+The tree is at **1.0.2**, which is not released yet; its changelog entry is below.
 The release notes carry its sha256; this file is inside the package, so it cannot carry
 the digest of the package that holds it.
 
@@ -36,6 +37,23 @@ while the game runs.
   which one, once.
 
 ## Changelog
+
+### 1.0.2
+
+`enchdesc.activate.message` is in the 27 language files again: a config file
+written by an older version still names that key, and no locale had a line for
+it. The option that displayed the line was removed in 0.3.1, so nothing changes
+on screen; the key is there so the name resolves everywhere.
+
+- The 27 files carry 185 keys each, in `en_us` order.
+- The package is built against the game's own SDK, `11cd443`; the host-keep patch
+  and the `f1bb66f` target of 1.0.1 are gone from the build (`docs/BUILD.md`).
+- `en_ud` is rebuilt with the game's own glyph table, and
+  `tools/check_lang.py` now uses that table: the old one wrote `B` as
+  `\U00010412`, which is outside the BMP, so the game had no glyph for it in
+  any `en_ud` line.
+- `tr_tr` translates `enchdesc.jei.compatible_items.title`, which still read
+  "Compatible Items".
 
 ### 1.0.1
 
