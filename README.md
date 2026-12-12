@@ -7,8 +7,8 @@ description.
 
 ## Download
 
-Published version: **1.0.0**. `enchantment_descriptions.hmod` from the
-[`v1.0.0` release](https://github.com/Xileon-exe/enchantment-descriptions_horizon/releases/tag/v1.0.0).
+Published version: **1.0.1**. `enchantment_descriptions.hmod` from the
+[`v1.0.1` release](https://github.com/Xileon-exe/enchantment-descriptions_horizon/releases/tag/v1.0.1).
 The release notes carry its sha256; this file is inside the package, so it cannot carry
 the digest of the package that holds it.
 
@@ -36,6 +36,18 @@ while the game runs.
   which one, once.
 
 ## Changelog
+
+### 1.0.1
+
+Every language file is complete. All 27 locales carry the same 184 keys as
+`en_us`, in the same order: the 43 vanilla descriptions, the supported modded
+enchantments and the switch labels. No behaviour change.
+
+- `en_gb` (British English) and `en_ud` (the upside-down convention) are new.
+- The 23 partial files are filled in, each key translated in its own language.
+- `es_es` no longer carries 82 lines that describe other mods' enchantments.
+- `tools/check_lang.py` checks the 27 files, the keys, their order and the
+  placeholders.
 
 ### 1.0.0
 

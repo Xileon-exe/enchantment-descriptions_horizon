@@ -81,10 +81,10 @@ SDK would work, and why it was not switched to.
 
 ## The shipped package
 
-`ench_desc.hmod`, version 1.0.0, id `ench_desc`, built this way against the checkout at
-`2e7d2c6` with Rust `1.99.1`: 2,805,621 bytes, `mod.wasm` 11,061,093 bytes, 201 imports
-in all (9 `horizon`, 163 `env`, 29 `GOT`), 37 entries. Its release asset is named
-`Enchantment-Descriptions-1.0.0.hmod`; the same file is what `dist/` holds.
+`ench_desc.hmod`, version 1.0.1, id `ench_desc`, built this way against the checkout at
+`2e7d2c6` with Rust `1.99.1`: 2,884,256 bytes, `mod.wasm` 11,061,515 bytes, 201 imports
+in all (9 `horizon`, 163 `env`, 29 `GOT`), 39 entries. Its release asset is named
+`Enchantment-Descriptions-1.0.1.hmod`; the same file is what `dist/` holds.
 
 Horizon links wasm imports by name, so a mod built for one build only loads on a game
 carrying the calls it names; the reduced surface here is what lets it load on a nearby
@@ -167,11 +167,11 @@ says when something cannot be placed.
 | `tools/api-host-keep.patch` | the two build variables above, added to a checkout once |
 | `tools/check_imports.py` | the guard: the calls in `src/`, `tools/host-keep.txt` and the wasm imports must agree |
 | `tools/check-build.py` | the game binary must carry the calls and hooks the package names |
-| `tools/check_locales.py` | the 25 language files: valid JSON, no duplicate key, 43 vanilla keys in 24 and 6 in `en_ca`, both setting keys everywhere (CI runs it) |
+| `tools/check_lang.py` | the 27 language files: valid JSON, no duplicate key, the 184 keys of `en_us` in its order, placeholders, `en_ud` flipped and `en_gb` not a copy (CI runs it) |
 | `tools/labels-long.json` | the merged labels of the test package, per locale |
 | `tools/make_labels_variant.py` | writes the test package: the normal `.hmod` with only that label replaced |
 | `tools/label_widths.py` | the label measurements: characters and estimated pixels, against 170 and 295 px |
-| `assets/ench_desc/lang/` | the original's 25 language files, plus the descriptions and switch labels the port added |
+| `assets/ench_desc/lang/` | the original's language files, complete in 27 locales, plus the descriptions and switch labels the port added |
 | `icon.png` | the original's logo |
 | `LICENSE`, `NOTICE.md` | licence and credit, both inside the package |
 | `docs/BUILD.md` | this file: the build, its two variables and the label variant |

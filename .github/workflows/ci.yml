@@ -66,11 +66,11 @@ jobs:
         working-directory: game/mods/enchdesc
         run: cargo test --locked
 
-      # 25 well-formed files, no duplicate keys, non-empty strings, the vanilla
-      # count each locale is meant to have, and the two settings keys everywhere.
-      - name: Locale parity
+      # 27 well-formed files, each one complete: the 184 keys of en_us, in its
+      # order, no duplicate key, no empty or English line left behind.
+      - name: Language files
         working-directory: game/mods/enchdesc
-        run: python3 tools/check_locales.py
+        run: python3 tools/check_lang.py
 
       # Not in CI: ./build.sh, cargo horizon-mod check and tools/check-build.py.
       # They need the pinned Horizon wasm toolchain, the patch in

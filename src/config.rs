@@ -328,7 +328,7 @@ mod tests {
         assert_eq!(parse(old).unwrap(), Config::default());
     }
 
-    /// The 25 language files, by locale id, as the game loads them.
+    /// The 27 language files, by locale id, as the game loads them.
     fn language_files() -> Vec<(String, String)> {
         let folder = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("assets")
@@ -351,7 +351,7 @@ mod tests {
             ));
         }
         found.sort();
-        assert_eq!(found.len(), 25, "one language file per locale");
+        assert_eq!(found.len(), 27, "one language file per locale");
         found
     }
 

@@ -25,7 +25,7 @@ Status: **ported** (behaves as the original), **approximated** (same intent, a s
 | 15 | Config values may be Components and Styles (the three text fields, `style`) | `@Value public Component …`, `public Style style` | component objects (`text`, `translate`, `with`, `extra`, style fields) and legacy `§` strings are read | ported |
 | 16 | The config is read once at startup | `ConfigManager.load` in a static initialiser | `config_loading` reads it; `config_reloading` also takes edits made while the game runs | ported (a superset: the original needs a restart) |
 | 17 | A malformed config keeps the defaults | `ConfigManager` falls back to the schema's defaults | `config::parse` returns the reason and the caller keeps every default, logging one warning | ported, and the fallback is no longer silent |
-| 18 | 25 language files, all description keys | `assets/enchdesc/lang/*.json` | shipped under `assets/ench_desc/lang/`, the original's keys and wording, plus every description the original's files lack: the four recent enchantments (`breach`, `density`, `wind_burst`, `lunge`), the last vanilla lines (`soul_speed` and `swift_sneak` in `de_de` and `es_ar`, `swift_sneak` in `bg_bg`, `es_cl`, `it_it`, `pl_pl`, `ta_in`) and thirteen keys in `es_es` (nine vanilla descriptions and the mod's four texts, the Spanish taken from the original's `es_mx` wording) — the port's own translations, since vanilla ships no description text at all — and the switch's two labels in all 25 | ported: every locale now carries all 43 vanilla descriptions; only `en_ca` keeps the original's few-string override, by design |
+| 18 | 25 language files, all description keys | `assets/enchdesc/lang/*.json` | shipped under `assets/ench_desc/lang/`, now 27 files and complete in every one: the 184 keys of `en_us` in its order, which are the 43 vanilla descriptions, the supported modded enchantments (Shields+, Dungeons Enchantments, Improved EXP and the rest), the JEI key the port does not use, and the switch's two labels. The original's files stop at 46–129 keys, so most of the lines are the port's own translations, written in each language. `en_gb` and `en_ud` are new; `en_ca` no longer keeps the original's 6-line override; `es_es` lost 82 lines that describe other mods' enchantments | ported: every locale carries every key |
 | 19 | Mod icon | `logo_enchdesc.png` | `icon.png` (80×80) | ported |
 | 20 | `enchdesc.activate.message` wording | `en_us.json` | shipped in every locale in 0.3.0, removed in 0.3.1 with the option it served | removed (row 6) |
 | 21 | JEI "Compatible Items" page title (`enchdesc.jei.compatible_items.title`) | lang key only; the JEI plugin is not in this jar | not implemented | out of scope: JEI is a Java mod and does not exist on Horizon. The key stays in the language files, unused |
@@ -88,7 +88,7 @@ was recorded in an earlier session and not re-run here says so.
   candidate), the config reader (the default file round-tripping to the defaults, a
   value winning over its default, a broken file reported as an error, a 0.3.0 file
   still carrying the removed Shift option reading as the defaults, components and
-  legacy `§` codes), the JSON reader, and the two setting keys in all 25 locales.
+  legacy `§` codes), the JSON reader, and the two setting keys in all 27 locales.
 - `cargo +stable fmt --check` — clean.
 - `./build.sh`, from the checkout `prepare-sdk.sh` prepares at `2e7d2c6` with Rust
   `1.99.1` (`rust-toolchain.toml`, passed to the build as `RUSTUP_TOOLCHAIN`):
@@ -112,23 +112,24 @@ was recorded in an earlier session and not re-run here says so.
   `GOT.func`, 4 `GOT.mem`). No other module appears. *(Recorded earlier, not re-run:
   the untouched surface of that checkout is 1518 imports, which is what a game one
   build older refuses.)*
-- The package: `ench_desc.hmod`, **2,805,914 bytes**, id `ench_desc`, version `1.0.0`,
-  `api = "0.2"`, `side = "client"`; its `mod.wasm` is **11,061,093 bytes** with sha512
-  `b7173fb8c234cd7af44f58b1ae702a14ab1662f908fd4911a849fa958c06ee277aa454b46aa515fc5a2a1e6f44e4f4391460d108081218685c96fc55073a06ce`,
+- The package: `ench_desc.hmod`, **2,884,256 bytes**, id `ench_desc`, version `1.0.1`,
+  `api = "0.2"`, `side = "client"`; its `mod.wasm` is **11,061,515 bytes** with sha512
+  `bc04aa61258dc73b7f971c55c263a11fa6e4dc1027c312752c072017099e05ec9d049b5afdb90223367cfe852b125f91f8631a8e6c120d86d4a1bba56071eb5c`,
   and the manifest's `[wasm] sha512` is that same digest. The archive is a valid zip
-  (`testzip()` reports no bad entry) holding 37 entries: the manifest, `mod.wasm`,
-  `icon.png`, 25 language files under `assets/ench_desc/lang/`, `Cargo.toml`,
+  (`testzip()` reports no bad entry) holding 39 entries: the manifest, `mod.wasm`,
+  `icon.png`, 27 language files under `assets/ench_desc/lang/`, `Cargo.toml`,
   `Cargo.lock`, `README.md`, `NOTICE.md`, `LICENSE` and the four `src/*.rs` files.
   `docs/` and `tools/` stay out of it, as the packer's layout has no room for them.
 - `cargo horizon-mod check target/horizon-mod/ench_desc.hmod` — exit 0:
-  `ench_desc 1.0.0 (mod, API 0.2, client)`, 2,805,914 bytes, SHA-256
-  `ab43f4b1f76c8740888337e801eafa2b926521cf658069f7f342a78a7c6dcf1c`, unsigned.
+  `ench_desc 1.0.1 (mod, API 0.2, client)`, 2,884,256 bytes, SHA-256
+  `3bd67b7e923647be97984d8255f99515b84ccaa0d16afca168aee2f93eb2f09c`, unsigned.
 - `LICENSE` is inside that archive, not only in the repository: the same GNU LGPL 2.1
   text the original ships as `license_enchdesc.txt` (the FSF's own wrapping rather than
   the jar's reflowed copy; compared line by line, the wording is identical). That is
   the redistribution obligation, met where the redistributed bytes are.
-- `tools/check_locales.py` — `25 locales OK: valid JSON, no duplicate keys, 43 vanilla
-  descriptions in 24 and en_ca 6, both setting keys everywhere`.
+- `tools/check_lang.py` — `27 locales OK: 184 keys each, in en_us order, no extras`:
+  valid JSON, no duplicate key, no empty line, no English line left in a translated
+  file, the same placeholders, `en_ud` flipped from `en_us` and `en_gb` not a copy.
 - The import guard still catches the trap it was written for, in both directions: with
   `Registrar::register_setting` deleted from `tools/host-keep.txt`, the guard exits 1 on
   the package that was built and prints both — `src calls register_setting (src/lib.rs)
