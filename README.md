@@ -91,5 +91,5 @@ procedure, and [docs/PARITY.md](docs/PARITY.md) the behaviour-by-behaviour ledge
 ## Licence and credits
 
 Original mod by **Darkhax** (LGPL-2.1-only). The language files and the logo are
-the original's and are redistributed under that licence; the port is by **Léo
+the original's and are redistributed under that licence; the port is by **Xileon-exe
 (Xileon-exe)**, also LGPL-2.1-only. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
