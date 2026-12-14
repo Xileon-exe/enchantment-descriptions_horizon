@@ -1,95 +1,118 @@
-# Enchantment Descriptions for Horizon
+<div align="center">
 
-A client-side [Horizon](https://github.com/Xileon-exe/horizon) port of
-[Enchantment Descriptions](https://github.com/Darkhax-Minecraft/Enchantment-Descriptions)
-by **Darkhax**: an enchanted book's tooltip lists each enchantment with a short
-description.
+<img src="icon.png" width="96" alt="Enchantment Descriptions icon">
 
-## Download
+# Enchantment Descriptions
 
-Published version: **1.0.1**. `enchantment_descriptions.hmod` from the
-[`v1.0.1` release](https://github.com/Xileon-exe/enchantment-descriptions_horizon/releases/tag/v1.0.1).
-The tree is at **1.0.2**, which is not released yet; its changelog entry is below.
-The release notes carry its sha256; this file is inside the package, so it cannot carry
-the digest of the package that holds it.
+[![Horizon](https://img.shields.io/badge/Horizon-26.3-2cc4d6?style=flat-square)](https://github.com/horizon-rust/horizon)
+[![Minecraft](https://img.shields.io/badge/Minecraft-Java%2026.3-62b47a?style=flat-square)](https://www.minecraft.net)
+[![Nightly](https://img.shields.io/badge/nightly-2026--12--13%207ec3f5b-8957e5?style=flat-square)](#install)
+[![Version](https://img.shields.io/badge/version-1.0.3-2cc4d6?style=flat-square)](https://github.com/Xileon-exe/enchantment-descriptions_horizon/releases)
+[![Licence](https://img.shields.io/badge/licence-LGPL--2.1--only-blue?style=flat-square)](LICENSE)
+
+**Lists what each enchantment does on an enchanted book's tooltip.**
+[What it is](#what-it-is) | [What it does](#what-it-does) | [Why this port](#why-this-port) | [Install](#install) | [Settings](#settings) | [Development](#development) | [Contributors](#contributors) | [Credits](#credits) | [Licence](#licence)
+
+</div>
+
+## What it is
+
+Enchantment Descriptions is a client mod for Horizon, the Minecraft: Java Edition 26.3 client written in Rust. The game names an enchantment but says nothing about what it does: Sharpness V tells you nothing if you do not know the mod. The mod adds one short line under each enchantment in an item's tooltip, in the language of the game, and covers the vanilla enchantments and the ones that content mods add.
+
+## What it does
+
+### In tooltips
+
+An item with enchantments shows each one with its description under the name. The lines follow the item's own tooltip, so they scroll and wrap with it. The description text comes from the original's language files, in the player's own language: 27 language files ship in the package, and English is the fallback for the others.
+
+### Enchantments from content mods
+
+An enchantment added by another mod gets a description when the original has a line for it. The port ships those lines for Go Fish, Shields+, Grapple Mod, Hunter's Return, Better Archeology, Deeper Darker, Endless Biomes, Stalwart Dungeons, Dungeons Enchantments, Create Stuff Additions and Improved EXP.
+
+### The switch and the config file
+
+The mod's page in **Options → Mods** has one switch: **Enchantment descriptions**. The file `config/ench_desc.json` holds the rest, with a comment and a default beside each value:
+
+- `enabled` (default `true`): the mod and its features.
+- `only_on_books` (default `false`): descriptions only when the item is an enchanted book.
+- `only_in_enchanting_table` (default `false`): descriptions only while the enchanting table's screen is open.
+- `prefix`, `suffix` (default empty): text placed before and after each description.
+- `style` (default empty): the description's style.
+
+An edited file is read while the game runs, so the change applies on the next tooltip without a restart.
+
+## Why this port
+
+- **The description is a tooltip line, not a screen.** The port appends to the lines the game is about to draw, so the tooltip keeps its own layout, colours and scrolling.
+- **The original's files and words.** The port ships the original's language files and keeps its keys, so every description is the one the original's own users see, translated the same way.
+- **The config file is the original's.** Same names, same defaults, same comments, and the switch on the mod's page writes the same `enabled` value the file holds, so the two cannot disagree.
+- **One read per tooltip.** The config is parsed when it changes, not per frame, and the tooltip path only picks the lines it needs.
+- **27 languages, 25 unit tests.** The tests cover the config parsing, the prefix and suffix, the book-only and table-only filters and the tooltip payload; they need no game.
+
+Two limits are known and stay: an enchantment the enchanting table offers shows no description, because no hook gives that tooltip to a mod, and an enchantment whose name does not use the usual `enchantment.<namespace>.<path>` key gets none.
 
 ## Install
 
-1. Install it from the launcher's **Mods** page, or put the `.hmod` in Horizon's mods folder — Windows `%APPDATA%\horizon\horizon-mods\`,
-   Linux `~/.local/share/horizon/horizon-mods/` — with no other `ench_desc` package
-   beside it.
-2. Restart Horizon.
+1. Download `enchantment_descriptions.hmod` from the [releases page](https://github.com/Xileon-exe/enchantment-descriptions_horizon/releases).
+2. Put it in `%APPDATA%\horizon\horizon-mods\`.
+3. Enable **Enchantment Descriptions** in **Options → Mods** if it is not already on.
+4. Press **Play**.
+
+The package is compiled against the pinned Nightly, Horizon build `7ec3f5b` (Nightly 2026-12-13). A package built for another build is refused at load time: install the version that names the build you play.
 
 ## Settings
 
-**Options > Mods > Enchantment Descriptions** holds one switch for the descriptions.
-`config/ench_desc.json` in the game folder holds the rest (`only_on_books`,
-`only_in_enchanting_table`, `prefix`, `suffix`, `style`); an edited file is picked up
-while the game runs.
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Enchantment descriptions | On | Shows each enchantment's description under its name in item tooltips. |
 
-## Known limitations
+The rest is in `config/ench_desc.json`, which the game reads while it runs:
 
-- An enchantment the enchanting table offers shows no description: the clue on its
-  three offer buttons is drawn by the client inside the station screen, and no hook
-  hands that tooltip to a mod.
-- An enchantment whose name is not the conventional `enchantment.<namespace>.<path>`
-  key cannot be matched to its tooltip line, so it gets no description. The log says
-  which one, once.
+| Key | Default | What it does |
+| --- | --- | --- |
+| `enabled` | `true` | Turns the mod and its features on or off. |
+| `only_on_books` | `false` | Shows descriptions only when the item is an enchanted book. |
+| `only_in_enchanting_table` | `false` | Shows descriptions only while the enchanting table's screen is open. |
+| `prefix` | empty | Text placed before each description. |
+| `suffix` | empty | Text placed after each description. |
+| `style` | empty | The style the description is drawn with. |
 
-## Changelog
+## Development
 
-### 1.0.2
+```sh
+cargo horizon-mod build --wasm
+```
 
-`enchdesc.activate.message` is in the 27 language files again: a config file
-written by an older version still names that key, and no locale had a line for
-it. The option that displayed the line was removed in 0.3.1, so nothing changes
-on screen; the key is there so the name resolves everywhere.
+This writes `target/horizon-mod/ench_desc.hmod`. The repository's `build.sh` wraps the same command and adds its import guard.
 
-- The 27 files carry 185 keys each, in `en_us` order.
-- The package is built against the game's own SDK, `11cd443`; the host-keep patch
-  and the `f1bb66f` target of 1.0.1 are gone from the build (`docs/BUILD.md`).
-- `en_ud` is rebuilt with the game's own glyph table, and
-  `tools/check_lang.py` now uses that table: the old one wrote `B` as
-  `\U00010412`, which is outside the BMP, so the game had no glyph for it in
-  any `en_ud` line.
-- `tr_tr` translates `enchdesc.jei.compatible_items.title`, which still read
-  "Compatible Items".
+`cargo horizon-mod check` builds it for the host and for `wasm32` and reports what it uses of the API. `cargo test` runs the 25 unit tests; they need no game and no host.
 
-### 1.0.1
+The build is pinned to Horizon `7ec3f5b`. To follow a newer Nightly, update the SDK pin in `Cargo.toml` (`[package.metadata.horizon]`) and the `sha512` in `horizon-mod.toml` after the rebuild, then run `cargo horizon-mod check` again.
 
-Every language file is complete. All 27 locales carry the same 184 keys as
-`en_us`, in the same order: the 43 vanilla descriptions, the supported modded
-enchantments and the switch labels. No behaviour change.
+### Project layout
 
-- `en_gb` (British English) and `en_ud` (the upside-down convention) are new.
-- The 23 partial files are filled in, each key translated in its own language.
-- `es_es` no longer carries 82 lines that describe other mods' enchantments.
-- `tools/check_lang.py` checks the 27 files, the keys, their order and the
-  placeholders.
+```text
+src/lib.rs     the hook: item tooltips, the switch and the config file
+src/config.rs  the config file, its defaults and its parser
+assets/ench_desc/lang/  the descriptions and the settings text (27 files)
+tools/         the import guard and the label generator the build script uses
+horizon-mod.toml        mod manifest and the package pin
+Cargo.toml              Rust crate and pinned SDK build
+```
 
-### 1.0.0
+## Contributors
 
-The port is stable, and a 1.0.0 release. Tested in game over several days: an
-enchanted book's tooltip shows each enchantment with its description, in 25
-languages, and the switch and the config file both act on it. No behaviour change
-since 0.3.2; this release is the version bump and the licence field.
+- **[Xileon-exe](https://github.com/Xileon-exe)**: the Horizon port and its documentation.
+- **[Darkhax](https://github.com/Darkhax)**: the original Enchantment Descriptions, and the language files the port ships.
 
-- Licence field corrected to `LGPL-2.1-only`: the original ships the LGPL 2.1
-text and grants no later version.
+## Credits
 
-### 0.3.2
+- **Original mod:** Enchantment Descriptions by [Darkhax](https://github.com/Darkhax), [Darkhax-Minecraft/Enchantment-Descriptions](https://github.com/Darkhax-Minecraft/Enchantment-Descriptions), released under the **GNU Lesser General Public License 2.1 only**. The port ships the original's language files and logo under that licence, keeps its copyright and licence notices in `LICENSE` and `NOTICE.md` inside the package, and is itself released under the LGPL 2.1 only.
 
-- `only_on_books` compares the item's own id, not a component it may carry.
-- An enchantment no tooltip line matches, and a config file that does not parse,
-  are logged once each.
+See [`NOTICE.md`](NOTICE.md) for the full attribution.
 
-## Build
+## Licence
 
-`./prepare-sdk.sh` then `./build.sh`; [docs/BUILD.md](docs/BUILD.md) has the whole
-procedure, and [docs/PARITY.md](docs/PARITY.md) the behaviour-by-behaviour ledger.
+**LGPL-2.1-only**. See [`LICENSE`](LICENSE).
 
-## Licence and credits
-
-Original mod by **Darkhax** (LGPL-2.1-only). The language files and the logo are
-the original's and are redistributed under that licence; the port is by **Xileon-exe
-(Xileon-exe)**, also LGPL-2.1-only. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
+Not affiliated with or endorsed by Mojang Studios, Microsoft, Darkhax or the Horizon team.
