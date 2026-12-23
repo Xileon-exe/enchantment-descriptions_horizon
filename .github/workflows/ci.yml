@@ -9,10 +9,9 @@ permissions:
   contents: read
 
 env:
-  # Pinned Horizon commit: Cargo.toml depends by path on crates/horizon-mod-api.
-  # It is the same commit prepare-sdk.sh fetches; bump the two together, and
-  # Cargo.lock with them.
-  HORIZON_COMMIT: 2e7d2c6bb6f533224df1c4dfaf67548b9bd2c7c9
+  # Pinned Horizon commit: it matches [package.metadata.horizon] sdk in Cargo.toml,
+  # whose crates provide horizon-mod-api and the API generator it builds with.
+  HORIZON_COMMIT: c666da0ce8ba97d5542e9d321d40f9df10455e29
 
 jobs:
   check:
@@ -40,22 +39,26 @@ jobs:
           rustup toolchain install 1.99.1 --profile minimal --component rustfmt
           rustup default 1.99.1
 
-      # The mod is built inside a Horizon checkout, so recreate that layout:
-      #   game/mods/enchdesc  ->  ../../crates/horizon-mod-api
-      # Only the sources the API generator reads are fetched (crates/ and tools/).
+      # The mod depends by path on .horizon/sdk/api/crates/horizon-mod-api, the
+      # pinned SDK workspace that `cargo horizon-mod` fetches into a project.
+      # Recreate that layout from the Horizon sources: crates/ and tools/ for the
+      # crates, docs/ because docs/modding/examples is a workspace member.
       - name: Checkout Horizon sources at the pinned commit
         run: |
           git init game
           git -C game remote add origin https://github.com/Xileon-exe/horizon.git
           git -C game sparse-checkout init --cone
-          git -C game sparse-checkout set crates tools
+          git -C game sparse-checkout set crates tools docs
           git -C game fetch --depth 1 origin "$HORIZON_COMMIT"
           git -C game checkout --quiet FETCH_HEAD
 
-      - name: Place the mod in the SDK layout
+      - name: Place the mod and its SDK in the .horizon/sdk layout
         run: |
           mkdir -p game/mods/enchdesc
           tar -C mod --exclude=.git -cf - . | tar -C game/mods/enchdesc -xf -
+          mkdir -p game/mods/enchdesc/.horizon/sdk/api
+          tar -C game --exclude=./.git --exclude=./mods --exclude=./target -cf - . \
+            | tar -C game/mods/enchdesc/.horizon/sdk/api -xf -
 
       - name: Format
         working-directory: game/mods/enchdesc

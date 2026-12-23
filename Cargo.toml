@@ -15,4 +15,6 @@ log = "0.4"
 sdk = "c666da0ce8ba97d5542e9d321d40f9df10455e29"
 
 # A mod is its own project, not a member of the game's workspace.
+# `.horizon` holds the fetched SDK, which is its own Cargo workspace.
 [workspace]
+exclude = [".horizon"]
