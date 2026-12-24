@@ -1,6 +1,6 @@
 id = "ench_desc"
 name = "Enchantment Descriptions"
-version = "1.0.4"
+version = "1.0.5"
 description = "Enchantment Descriptions is a light weight client-side mod that adds descriptions of enchantments to the tool tip of enchanted books. This mod supports all vanilla enchantments in 27 languages, and every language file is complete. Most modded enchantments are also supported. This is a port for Horizon."
 authors = ["Xileon-exe", "Darkhax"]
 credits = "Ported from Enchantment Descriptions by Darkhax (LGPL-2.1-only), https://github.com/Darkhax-Minecraft/Enchantment-Descriptions, for Horizon build 11cd443."
@@ -13,5 +13,5 @@ side = "client"
 capabilities = ["registries"]
 
 [wasm]
-sha512 = "5686b1dfe9579d416be0558749ed4c17c44409b78ad03af7625bcfa811a5732f6b043a968d364601f144620b9e66c68a027f445ffcf13e2c5ac94f00cec4d4ac"
+sha512 = "2563fb481288ab1a976746cd9a592724b5379e1ffcd90e851246c2d72945353694b274b411bcce25670e03c17f3dcaa259f398566959ec741c701856a0244387"
 toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
