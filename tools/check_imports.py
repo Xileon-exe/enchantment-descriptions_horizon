@@ -1,23 +1,28 @@
 #!/usr/bin/env python3
-"""Post-build guard: the wasm imports exactly the host calls this mod makes.
+"""Post-build guard: the host calls this mod makes are kept and imported.
 
-Three things must agree:
+The official Horizon SDK is built for the game build the package targets, and its
+guest imports every host call the SDK generates. The game carries them all, so the
+wasm's `horizon` import list is longer than the calls this mod makes. Two things
+are checked:
 
-  1. the calls `src/` makes on its host handles (`host`, `registrar`),
-  2. `tools/host-keep.txt`, the list `build.sh` hands to `HORIZON_MOD_API_HOST_KEEP`,
-  3. the `horizon` names the built wasm imports (plus the `host`/`host_reply`
-     transport, which the API always carries).
+  1. the calls `src/` makes on its host handles (`host`, `registrar`) are exactly the
+     methods named in `tools/host-keep.txt`, the list `build.sh` hands to
+     `HORIZON_MOD_API_HOST_KEEP`,
+  2. every name in `tools/host-keep.txt` and the `host`/`host_reply` transport, which
+     the API always carries, is among the `horizon` names the built wasm imports.
 
-(1) and (2) are compared by method name rather than by owner: a call made on the
-`host` handle imports under the owner of its area, which is `ClientHost` for most
-reads but `Backend` for the `keys` area's id reads (`Backend::item_key_id`). The
-wasm check below still compares full names, so the owner a kept call really
-imports under has to be the one written in `host-keep.txt`.
+`src/` and `host-keep.txt` are compared by method name rather than by owner: a call
+made on the `host` handle imports under the owner of its area, which is `ClientHost`
+for most reads but `Backend` for the `keys` area's id reads (`Backend::item_key_id`).
+The wasm check below still compares full names, so the owner a kept call really
+imports under has to be the one written in `host-keep.txt`. Other `horizon` imports
+are the rest of the SDK surface and are accepted.
 
-(1) is checked because the build cannot: an unlisted call is answered with
-`unreachable!()` and its import disappears (`crates/horizon-mod-api/build.rs`),
-so a name missing from the list leaves no trace in the wasm and the mod traps
-at load. The wasm check alone would accept that build.
+(1) is checked because the build cannot catch a missing entry in the list: the list
+is what `build.sh` hands to the API generator (`HORIZON_MOD_API_HOST_KEEP`), so it
+must name every host call `src/` makes. (2) confirms the built wasm kept each listed
+call and the transport.
 
 Usage: python tools/check_imports.py [mod.wasm | ench_desc.hmod]
        (default: target/horizon-mod/ench_desc.hmod)
@@ -207,10 +212,6 @@ def main(argv):
         if found is not None:
             actual = {field.split("#", 1)[0] for module, field, _ in found if module == "horizon"}
             expected = set(keep) | set(TRANSPORT)
-            for name in sorted(actual - expected):
-                problems.append(
-                    f"the wasm imports {name} but neither host-keep.txt nor the transport names it"
-                )
             for name in sorted(expected - actual):
                 problems.append(
                     f"the wasm does not import {name}, which host-keep.txt lists:\n"
@@ -221,9 +222,8 @@ def main(argv):
             print(f"  imports: {len(found)} total - " + ", ".join(
                 f"{module} {count}" for module, count in sorted(modules.items())
             ))
-            print(f"  horizon: {len(actual)} names - " + ", ".join(sorted(actual)))
-            calls_only = len(keep)
-            print(f"  expected: {calls_only} host calls from host-keep.txt + "
+            print(f"  horizon: {len(actual)} names, including the "
+                  f"{len(keep)} host calls of host-keep.txt + "
                   f"{len(TRANSPORT)} transport names")
 
     if problems:
@@ -233,7 +233,7 @@ def main(argv):
 
     print(f"host-keep.txt: {len(keep)} host calls, all of them called by src/")
     print(
-        f"ok: the wasm imports exactly those {len(keep)} calls and the "
+        f"ok: the wasm imports those {len(keep)} calls and the "
         f"{len(TRANSPORT)} transport names"
     )
     return 0
