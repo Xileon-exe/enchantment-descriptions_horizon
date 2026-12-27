@@ -12,7 +12,7 @@ log = "0.4"
 
 # The game build this mod is made for.
 [package.metadata.horizon]
-sdk = "4d72ee15124290ff73153c4e6ae696e730b69484"
+sdk = "050b30414bdb49c022cc73e0bcdee6af25f6ea6a"
 
 # A mod is its own project, not a member of the game's workspace.
 # `.horizon` holds the fetched SDK, which is its own Cargo workspace.
