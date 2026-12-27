@@ -1,5 +1,9 @@
 # Release notes
 
+## 1.0.6 — rebuilt for Horizon Nightly 2026-12-27
+
+Rebuilt for Horizon Nightly 2026-12-27 (`050b304`, Minecraft 26.4.1). No behaviour, config or translation change since 1.0.5.
+
 ## 1.0.1
 
 Every language file is now complete. The 27 locales each carry the 184 keys of
