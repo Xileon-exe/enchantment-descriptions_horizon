@@ -1,0 +1,411 @@
+{
+  "schema": 1,
+  "build": {
+    "commit": "050b30414bdb49c022cc73e0bcdee6af25f6ea6a",
+    "game": "26.4.1",
+    "date": "2026-12-27"
+  },
+  "package_format": 6,
+  "toolchain": {
+    "rust": "1.99.1"
+  },
+  "content_api": "0.2",
+  "surface": {
+    "hash": "b86972aaa7a8105941b71b0cc04f000a",
+    "previous": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+    "source": "breaking",
+    "changes": [
+      "type:BlockProviderOf",
+      "type:EntityProviderOf",
+      "type:ItemProviderOf",
+      "type:PanelEvent",
+      "type:SettingKind",
+      "type:SettingSpec",
+      "type:SettingValue",
+      "call:BackendMut::player_hold_up",
+      "call:ClientHost::client_reset_block",
+      "call:ClientHost::client_set_block",
+      "call:ClientHost::http_get_with_limit",
+      "call:ClientHost::local_advancement_ids",
+      "call:ClientHost::local_fall_distance",
+      "call:ClientHost::reset_local_fall_distance",
+      "call:ClientHost::set_sign_editor_lines",
+      "call:ClientHost::setting_text",
+      "call:ClientHost::setting_text_list",
+      "call:Host::registry_entry_key_slot",
+      "call:ItemCapabilityProvider<dyn ItemStorage>::provide",
+      "capability:horizon:item_storage",
+      "handle:GuiTexturedVertex::new",
+      "handle:PlayerRef::hold_up",
+      "handle:SettingSpec::read_text",
+      "handle:SettingSpec::read_text_list",
+      "handle:SettingSpec::store_texts",
+      "handle:SettingSpec::text",
+      "handle:SettingSpec::text_list",
+      "handle:SettingSpecBuilder::text",
+      "handle:SettingSpecBuilder::text_list",
+      "hook:drawn_text",
+      "hook:local_player_moved",
+      "hook:nausea_distortion_pre",
+      "hook:powder_snow_walkable",
+      "hook:render_entity_flames_pre",
+      "hook:whisper_recipient",
+      "method:DrawContext::sprite_triangles",
+      "method:Hooks::drawn_text",
+      "method:Hooks::local_player_moved",
+      "method:Hooks::nausea_distortion_pre",
+      "method:Hooks::powder_snow_walkable",
+      "method:Hooks::render_entity_flames_pre",
+      "method:Hooks::whisper_recipient",
+      "method:prelude::ClientMotionClientHost::local_fall_distance",
+      "method:prelude::ClientMotionClientHost::reset_local_fall_distance",
+      "method:prelude::ConfigClientHost::setting_text",
+      "method:prelude::ConfigClientHost::setting_text_list",
+      "method:prelude::HttpClientHost::http_get_with_limit",
+      "method:prelude::PlayersClientHost::local_advancement_ids",
+      "method:prelude::ScreensClientHost::set_sign_editor_lines",
+      "trait:ClientHost",
+      "trait:prelude::ClientBlocksClientHost",
+      "type:DrawnTextEvent",
+      "type:DrawnTextKind",
+      "type:GuiTexturedVertex",
+      "type:LocalPlayerMovedEvent",
+      "type:NauseaDistortion",
+      "type:NauseaDistortionPreEvent",
+      "type:PanelEvent.KeyOverFluid",
+      "type:PowderSnowWalkableEvent",
+      "type:RenderEntityFlamesPreEvent",
+      "type:SettingKind.TextLine",
+      "type:SettingKind.TextList",
+      "type:SettingValue.TextLine",
+      "type:WhisperRecipientEvent"
+    ],
+    "notes": [
+      {
+        "ids": [
+          "type:ItemProviderOf"
+        ],
+        "why": "Additive (#28540): ITEM_STORAGE (horizon:item_storage) is the by-kind ItemStorage view of an item place, beside block STORAGE. The game answers it for every item ITEM_ITEMS reaches (shulker box, bundle, declared item_container, a mod's slot provider), wrapping those slots; a mod's bulk store item answers it with a provider of its own, before_game when the item also has slots. Registering the new handler's providers changes the compiled layouts of the CapabilityProviders and Registrar item provider calls and the wire core (the ItemProviderOf enum gains an ItemStorage case, marked since revision 6 so older SDKs pass it over as an own provider; the block ItemStorage case is unmoved; and all three provider enums, BlockProviderOf, EntityProviderOf and ItemProviderOf, become non_exhaustive, so a future case on any of them is not another break). STORAGE, ITEM_ITEMS, ItemStorage and the transfer helpers keep their signatures.",
+        "migrate": "Additive apart from provider-enum matches. Existing STORAGE and ITEM_ITEMS mods are unaffected, except a mod matching BlockProviderOf, EntityProviderOf or ItemProviderOf in full adds a wildcard arm. A bulk store item implements ItemStorage and registers it on ITEM_STORAGE; consumers move between an item place and a block, or two item places, with the existing transfer helpers."
+      },
+      {
+        "ids": [
+          "type:PanelEvent",
+          "type:PanelEvent.KeyOverFluid"
+        ],
+        "why": "Fluids on a mod's recipe panel now answer the player (#28538). Before, clicking a plain fluid well or pressing a key over any fluid did nothing, and a controller could not select a plain fluid well. Now the mod is told: a click on a plain fluid well is PanelEvent::SlotClicked with no stack, at an index after the slots, results and extra wells, and a key over a plain fluid well or a fluid-icon extra well is the new PanelEvent::KeyOverFluid. What then happens, such as opening the fluid's recipes, is up to the mod. Existing slot indices do not move.",
+        "migrate": "Wasm mods built with an earlier SDK keep loading and never get KeyOverFluid, but every panel mod that shows plain fluid wells now gets SlotClicked for them: look the slot up with a bounds check and accept a stack of None. To open a fluid's recipes or uses, handle those fluid indices and KeyOverFluid."
+      },
+      {
+        "ids": [
+          "handle:GuiTexturedVertex::new",
+          "method:DrawContext::sprite_triangles",
+          "type:GuiTexturedVertex"
+        ],
+        "why": "Mods can draw rotated or arbitrarily clipped sprites and dynamic textures (e.g. rotated or circular minimaps and maps) on the GPU via DrawContext::sprite_triangles using GuiTexturedVertex corners with sprite-pixel UVs and per-vertex ARGB tints."
+      },
+      {
+        "ids": [
+          "handle:PlayerRef::hold_up",
+          "hook:local_player_moved",
+          "method:prelude::ClientMotionClientHost::local_fall_distance",
+          "method:prelude::ClientMotionClientHost::reset_local_fall_distance"
+        ],
+        "why": "For mods that carry a player on something the game doesn't know as a block or an entity (#27915). PlayerRef::hold_up (server) counts the player as standing through the next tick: no floating kick, the anticheat's ground check takes their ground claim, and the fall distance is reset. The client hook local_player_moved(player) runs after the local player's own move and before its position report, where move_local_player_by and set_local_player_on_ground reach this tick's report. local_fall_distance and reset_local_fall_distance read and clear the local player's fall distance on a client.",
+        "migrate": "Additive. A mod that corrected the player in player_tick_post, whose report has gone out by then, can move that work to local_player_moved."
+      },
+      {
+        "ids": [
+          "hook:drawn_text",
+          "type:DrawnTextEvent",
+          "type:DrawnTextKind"
+        ],
+        "why": "Adds the client drawn_text hook so client mods can replace the text drawn in the Tab list, the scoreboard sidebar and text displays. Additive: nothing changes without a listener."
+      },
+      {
+        "ids": [
+          "hook:nausea_distortion_pre",
+          "type:NauseaDistortion",
+          "type:NauseaDistortionPreEvent"
+        ],
+        "why": "Adds a client hook asked about Nausea's view spin and green swirl each frame (#28544), so a mod can fade or cancel either without changing the player's Distortion Effects option or the status effect. The portal's spin is not part of it.",
+        "migrate": "Additive. Register nausea_distortion_pre(part, strength, canceled) and lower strength or cancel. With no listener nothing changes."
+      },
+      {
+        "ids": [
+          "hook:render_entity_flames_pre",
+          "type:RenderEntityFlamesPreEvent"
+        ],
+        "why": "Adds a client hook asked before the flames on a burning entity are drawn (#28845), so a mod can leave them out per entity. Cancelling render_living_pre or render_player_pre keeps the flames, as NeoForge's events do.",
+        "migrate": "Additive. Register render_entity_flames_pre(id, kind, canceled) and cancel for the entities whose flames you hide. With no listener nothing changes."
+      },
+      {
+        "ids": [
+          "method:prelude::HttpClientHost::http_get_with_limit"
+        ],
+        "why": "Additive client host method http_get_with_limit(url, token, max_body_kib) -> Result<HttpTicket, HttpRefusal>: http_get with a response body limit of the mod's choosing, up to the existing 8 MiB maximum, so a client mod can read a public feed larger than 1 MiB (#28522).",
+        "migrate": "Additive. http_get keeps its 1 MiB limit; call ClientHost::http_get_with_limit(url, token, max_body_kib) for a larger response. The limit is brought into 1 to 8192, and the public-address rule and the 10 second deadline are http_get's."
+      },
+      {
+        "ids": [
+          "method:prelude::PlayersClientHost::local_advancement_ids"
+        ],
+        "why": "Client mods can list the ids of the advancements this client holds, in tree order: the same set local_advancement_progress answers Some for, None outside a logged-in client world, and an empty list when logged in before the tree arrives.",
+        "migrate": "Additive. No change needed."
+      },
+      {
+        "ids": [
+          "method:prelude::ScreensClientHost::set_sign_editor_lines"
+        ],
+        "why": "Additive: ScreensClientHost::set_sign_editor_lines(lines) replaces the four lines of the open sign editor under the limits of typing them (line width and allowed characters). It returns false when no sign editor is open or something covers it."
+      },
+      {
+        "ids": [
+          "trait:prelude::ClientBlocksClientHost"
+        ],
+        "why": "Additive client host methods client_set_block(pos, state) -> bool (a ghost block: drawn in place of the server's block on this client only, while collision, raycasts, block reads, block entities and light keep the server's; ended by the next change at the position, the column being sent again or unloaded, or a level change) and client_reset_block(pos) -> bool (draws the server's block again) (#27477)."
+      }
+    ]
+  },
+  "mixins": {
+    "rev": "4b21053b491513f3991272cca1898e39889de06c",
+    "patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "assets": {
+    "api-aarch64-apple-darwin.tar.xz": {
+      "sha256": "03a2728c5584d1e6184d26f15b6597bec0133b9dc3d49367e81a031963a1ad19",
+      "size": 25198444,
+      "kind": "api",
+      "codec": "xz",
+      "target": "aarch64-apple-darwin",
+      "side": "client"
+    },
+    "api-source.tar.xz": {
+      "sha256": "e4f7b7e034c2f93c6de30e742de31bdc993c2c47ccaf5657cbee2d7d2aef1746",
+      "size": 2355932,
+      "kind": "api-source",
+      "codec": "xz"
+    },
+    "api-x86_64-apple-darwin.tar.xz": {
+      "sha256": "27bab1924899a5b9bc3a4c6b57936401a257a81828d057ad64675214e6250bdb",
+      "size": 25377280,
+      "kind": "api",
+      "codec": "xz",
+      "target": "x86_64-apple-darwin",
+      "side": "client"
+    },
+    "api-x86_64-pc-windows-gnu-server.tar.xz": {
+      "sha256": "c03be45bbeba9b87f720cf2e4ff35c49a9f6f8be4f5a010257aefe7fc2713261",
+      "size": 28471960,
+      "kind": "api",
+      "codec": "xz",
+      "target": "x86_64-pc-windows-gnu",
+      "side": "server"
+    },
+    "api-x86_64-pc-windows-gnu.tar.xz": {
+      "sha256": "207aeb1def7c0c68d802ed6e257738c0bf43860147d55eebcc39410d9615eea1",
+      "size": 28916368,
+      "kind": "api",
+      "codec": "xz",
+      "target": "x86_64-pc-windows-gnu",
+      "side": "client"
+    },
+    "api-x86_64-unknown-linux-gnu-server.tar.xz": {
+      "sha256": "971a4d2fccb46a8584bd51be2129cf3b182647d101e22f96f5941ba08983838e",
+      "size": 28566304,
+      "kind": "api",
+      "codec": "xz",
+      "target": "x86_64-unknown-linux-gnu",
+      "side": "server"
+    },
+    "api-x86_64-unknown-linux-gnu.tar.xz": {
+      "sha256": "9e8b9d3f2ceea7254ab6d888716e4d2aead4fefd153d2758741003bfc577acf9",
+      "size": 28517000,
+      "kind": "api",
+      "codec": "xz",
+      "target": "x86_64-unknown-linux-gnu",
+      "side": "client"
+    },
+    "build-data.tar.xz": {
+      "sha256": "67bd258795d5a7a57871c37daf7a3673190f00c367b0b64ce2ad6275f637ecdb",
+      "size": 2781692,
+      "kind": "build-data",
+      "codec": "xz"
+    },
+    "calls.json": {
+      "sha256": "5978adcc9a5bb66bdde54ebbe552b40bab7cc45711d825f727bf5c08438b6e47",
+      "size": 1247222,
+      "kind": "calls",
+      "codec": "none"
+    },
+    "engine-aarch64-apple-darwin.tar.xz": {
+      "sha256": "2ccbd75b3b1c0ea39f9f4b949dc080f87345220f741ae32d9a8131b52e19e083",
+      "size": 180210644,
+      "kind": "engine",
+      "codec": "xz",
+      "target": "aarch64-apple-darwin",
+      "side": "client"
+    },
+    "engine-x86_64-apple-darwin.tar.xz": {
+      "sha256": "7ffa9f18635772e80ee325c4f0cbbdf7a9a8c9caead0218d9df3accc07ea40b0",
+      "size": 183498220,
+      "kind": "engine",
+      "codec": "xz",
+      "target": "x86_64-apple-darwin",
+      "side": "client"
+    },
+    "engine-x86_64-pc-windows-gnu-server.tar.xz": {
+      "sha256": "157b1f9e700d3a4ae73710c7fbf8f633ac558fbeb46f7f1f3efa98afd4042780",
+      "size": 197897108,
+      "kind": "engine",
+      "codec": "xz",
+      "target": "x86_64-pc-windows-gnu",
+      "side": "server"
+    },
+    "engine-x86_64-pc-windows-gnu.tar.xz": {
+      "sha256": "0bde16bf0a72095f83dd21b12efec037893da288b0f233fdbfdcfa4a910d9923",
+      "size": 211813944,
+      "kind": "engine",
+      "codec": "xz",
+      "target": "x86_64-pc-windows-gnu",
+      "side": "client"
+    },
+    "engine-x86_64-unknown-linux-gnu-server.tar.xz": {
+      "sha256": "99b5a4db60d36ddc5e322a383be63bfdca24cc02a7de75bcaf476da82026b73a",
+      "size": 191795356,
+      "kind": "engine",
+      "codec": "xz",
+      "target": "x86_64-unknown-linux-gnu",
+      "side": "server"
+    },
+    "engine-x86_64-unknown-linux-gnu.tar.xz": {
+      "sha256": "c1152adf54ea5792918e44b453a326d6fb691a95cd79c41e2278f92fd3c10145",
+      "size": 197383900,
+      "kind": "engine",
+      "codec": "xz",
+      "target": "x86_64-unknown-linux-gnu",
+      "side": "client"
+    },
+    "runtime-aarch64-apple-darwin.tar.xz": {
+      "sha256": "cc9d8bea801cac5e6b33087c493de17421e99f41b44bde3f90219f8ad2cbfdc3",
+      "size": 64982376,
+      "kind": "runtime",
+      "codec": "xz",
+      "target": "aarch64-apple-darwin",
+      "side": "client"
+    },
+    "runtime-x86_64-apple-darwin.tar.xz": {
+      "sha256": "e3b9df13b5cff7c95997230bfd1a198e9578dc3bc2292914ff4a905df8e1fa86",
+      "size": 71693692,
+      "kind": "runtime",
+      "codec": "xz",
+      "target": "x86_64-apple-darwin",
+      "side": "client"
+    },
+    "runtime-x86_64-pc-windows-gnu-server.tar.xz": {
+      "sha256": "e2ed46e8b08dfff733fbccee4dbce5c40f611170de2d260db5502ef2d39cadea",
+      "size": 73861200,
+      "kind": "runtime",
+      "codec": "xz",
+      "target": "x86_64-pc-windows-gnu",
+      "side": "server"
+    },
+    "runtime-x86_64-pc-windows-gnu.tar.xz": {
+      "sha256": "bee3897c5492d40c12f1118ca442be954f7ae05cdc7afd621a8636d4b3998b07",
+      "size": 76887600,
+      "kind": "runtime",
+      "codec": "xz",
+      "target": "x86_64-pc-windows-gnu",
+      "side": "client"
+    },
+    "runtime-x86_64-unknown-linux-gnu-server.tar.xz": {
+      "sha256": "2b67bc3676a4d3b9eeba7654add7f03ecf8f997eb2cd41b8154943090e84dc87",
+      "size": 75538560,
+      "kind": "runtime",
+      "codec": "xz",
+      "target": "x86_64-unknown-linux-gnu",
+      "side": "server"
+    },
+    "runtime-x86_64-unknown-linux-gnu.tar.xz": {
+      "sha256": "e9ae86a6f7a553f225d7127a0bbd490a1daa0d8437f768138eb5abae369b56f9",
+      "size": 77518684,
+      "kind": "runtime",
+      "codec": "xz",
+      "target": "x86_64-unknown-linux-gnu",
+      "side": "client"
+    },
+    "surface.json": {
+      "sha256": "5a61c737323544931a2731e0fa8421450273a200ba4e5373a14dd7bdb2f743f3",
+      "size": 9881471,
+      "kind": "surface",
+      "codec": "none"
+    }
+  },
+  "inputs": {
+    "routes": {
+      "api": {
+        "sdk": [
+          "runtime",
+          "api"
+        ]
+      },
+      "engine": {
+        "sdk": [
+          "runtime",
+          "api",
+          "engine"
+        ]
+      },
+      "package": {
+        "program": [
+          "horizon-ctl",
+          "horizon-prepare",
+          "horizon-server",
+          "horizon-wasm-std.wasm"
+        ],
+        "checkout": [
+          "exporters/manifest.json"
+        ]
+      },
+      "package-server": {
+        "program": [
+          "horizon-prepare",
+          "horizon-server",
+          "horizon-wasm-std.wasm"
+        ],
+        "checkout": [
+          "exporters/manifest.json"
+        ]
+      }
+    },
+    "how": {
+      "api": "the SDK release of the game's exact commit",
+      "engine": "the SDK release of the game's exact commit",
+      "exporters/manifest.json": "horizon-prepare compile-exporters --root CHECKOUT, then copy its server, client and manifest.json into CHECKOUT/exporters/",
+      "horizon-ctl": "cargo build PROFILE -p horizon-ctl --bin horizon-ctl",
+      "horizon-prepare": "cargo build PROFILE -p horizon-prepare",
+      "horizon-server": "cargo build PROFILE -p horizon-server",
+      "horizon-wasm-std.wasm": "cargo run --locked -p cargo-horizon-mod -- wasm-std PROGRAM_FOLDER/horizon-wasm-std.wasm",
+      "runtime": "the SDK release of the game's exact commit"
+    },
+    "members": {
+      "api": [
+        "native_mod_entry.rs.template",
+        "points.json",
+        "internals.json",
+        "loops.json",
+        "deps/@rmeta:mod_api",
+        "deps/@rmeta:mod_points"
+      ],
+      "runtime": [
+        "horizon-prebuilt.json",
+        "bin/@program:horizon-client",
+        "deps/@dylib:horizon_mod_host",
+        "deps/@dylib:horizon_mod_wasm",
+        "deps/@dylib:mod_api",
+        "deps/@dylib:mod_vocab",
+        "deps/@dylib:mod_points"
+      ]
+    }
+  }
+}
