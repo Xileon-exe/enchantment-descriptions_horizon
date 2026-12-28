@@ -371,6 +371,7 @@ pub use skin_processors :: { SkinProcessor , SkinProcessorRegistry , SkinProcess
 pub use client :: skull_models :: SkullModel ;
 pub use world :: snapshots :: { LootContext , LootStack , PlacementContext , PlacementSource } ;
 pub use client :: special_model_renderers :: { ItemModelLayer , ItemModelTransform , MAX_NESTED_STACK_PARTS , MAX_SPECIAL_MODEL_PARTS , ReplacedSpecialModelRenderer , SpecialModelContext , SpecialModelPart , SpecialModelRenderer , SpecialModelRendererRegistry , SpecialModelRenderers , SpecialPartContent , } ;
+pub use client :: special_model_renderers :: { MAX_SPECIAL_MODEL_QUADS , SpecialModelQuad } ;
 pub use crate :: client :: spectator_shader :: EntitySpectatorShader ;
 # [path = "{horizon-api-source-root}/crates/horizon-mod-vocab/src/sprite_source.rs"] mod sprite_source ;
 pub use sprite_source :: { ResourceReader , SpriteSourceOutput } ;

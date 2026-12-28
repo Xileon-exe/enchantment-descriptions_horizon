@@ -525,6 +525,7 @@ CustomSpawnerTick,
 CustomizeBossEventProgress,
 CustomizeChatOverlay,
 DamageItem,
+DarknessScale,
 DataMapsUpdated,
 DebugEntryLines,
 DebugRendererDraw,
@@ -563,6 +564,7 @@ EntityInvulnerabilityCheck,
 EntityMobGriefing,
 EntityMove,
 EntityOutline,
+EntityOutlineRadius,
 EntityPlace,
 EntitySize,
 EntityStruckByLightning,
@@ -1497,6 +1499,7 @@ pub const custom_spawner_tick: Option<super::HookId> = Some(super::HookId::Custo
 pub const customize_boss_event_progress: Option<super::HookId> = Some(super::HookId::CustomizeBossEventProgress);
 pub const customize_chat_overlay: Option<super::HookId> = Some(super::HookId::CustomizeChatOverlay);
 pub const damage_item: Option<super::HookId> = Some(super::HookId::DamageItem);
+pub const darkness_scale: Option<super::HookId> = Some(super::HookId::DarknessScale);
 pub const data_maps_updated: Option<super::HookId> = Some(super::HookId::DataMapsUpdated);
 pub const debug_entry_lines: Option<super::HookId> = Some(super::HookId::DebugEntryLines);
 pub const debug_renderer_draw: Option<super::HookId> = Some(super::HookId::DebugRendererDraw);
@@ -1535,6 +1538,7 @@ pub const entity_invulnerability_check: Option<super::HookId> = Some(super::Hook
 pub const entity_mob_griefing: Option<super::HookId> = Some(super::HookId::EntityMobGriefing);
 pub const entity_move: Option<super::HookId> = Some(super::HookId::EntityMove);
 pub const entity_outline: Option<super::HookId> = Some(super::HookId::EntityOutline);
+pub const entity_outline_radius: Option<super::HookId> = Some(super::HookId::EntityOutlineRadius);
 pub const entity_place: Option<super::HookId> = Some(super::HookId::EntityPlace);
 pub const entity_size: Option<super::HookId> = Some(super::HookId::EntitySize);
 pub const entity_struck_by_lightning: Option<super::HookId> = Some(super::HookId::EntityStruckByLightning);
@@ -2303,6 +2307,7 @@ pub const CLIENT_HOOKS: &[(HookId, &str)] = &[(HookId::Visuals, "visuals"),
 (HookId::CreateSkullModels, "create_skull_models"),
 (HookId::CustomizeBossEventProgress, "customize_boss_event_progress"),
 (HookId::CustomizeChatOverlay, "customize_chat_overlay"),
+(HookId::DarknessScale, "darkness_scale"),
 (HookId::DebugEntryLines, "debug_entry_lines"),
 (HookId::DebugRendererDraw, "debug_renderer_draw"),
 (HookId::DebugRendererView, "debug_renderer_view"),
@@ -2311,6 +2316,7 @@ pub const CLIENT_HOOKS: &[(HookId, &str)] = &[(HookId::Visuals, "visuals"),
 (HookId::EntityEventReceived, "entity_event_received"),
 (HookId::EntityFootstep, "entity_footstep"),
 (HookId::EntityOutline, "entity_outline"),
+(HookId::EntityOutlineRadius, "entity_outline_radius"),
 (HookId::ExportEnded, "export_ended"),
 (HookId::ExtractBlockScreenEffect, "extract_block_screen_effect"),
 (HookId::FlipFrame, "flip_frame"),
@@ -2486,7 +2492,7 @@ pub struct Listener { pub hook: Option<HookId>, pub priority: i32, pub receive_c
 /// The hooks kept beside the wider one that took over their name: a mod that has both hears
 /// the second only.
 pub(crate) const REPLACED: &[(HookId, HookId)] = &[(HookId::NeighborChanged, HookId::NeighborChangedV2),(HookId::UseAnimation, HookId::UseAnimationV2),];
-pub(crate) const HOOK_COUNT: usize = 964;
+pub(crate) const HOOK_COUNT: usize = 966;
 /// Each hook's native function, in `HookId` order: a mixin on one makes the hook listened.
 #[allow(dead_code)]
 pub(crate) const HOOK_TARGETS: [&str; HOOK_COUNT] = ["horizon_client::game::native_hooks::base::Game<'_>::native_visuals",
@@ -3011,6 +3017,7 @@ pub(crate) const HOOK_TARGETS: [&str; HOOK_COUNT] = ["horizon_client::game::nati
 "horizon_client::game::native_hooks::customize_boss_event_progress::Game<'_>::native_customize_boss_event_progress",
 "horizon_client::game::native_hooks::customize_chat_overlay::Game<'_>::native_customize_chat_overlay",
 "horizon_client::game::native_hooks::damage_item::Game<'_>::native_damage_item",
+"horizon_client::game::native_hooks::darkness_scale::Game<'_>::native_darkness_scale",
 "horizon_client::game::native_hooks::data_maps_updated::Game<'_>::native_data_maps_updated",
 "horizon_client::game::native_hooks::debug_entry_lines::Game<'_>::native_debug_entry_lines",
 "horizon_client::game::native_hooks::debug_renderer_draw::Game<'_>::native_debug_renderer_draw",
@@ -3049,6 +3056,7 @@ pub(crate) const HOOK_TARGETS: [&str; HOOK_COUNT] = ["horizon_client::game::nati
 "horizon_client::game::native_hooks::entity_mob_griefing::Game<'_>::native_entity_mob_griefing",
 "horizon_client_lib::move_gate::native_entity_move",
 "horizon_client::game::native_hooks::entity_outline::Game<'_>::native_entity_outline",
+"horizon_client::game::native_hooks::entity_outline_radius::Game<'_>::native_entity_outline_radius",
 "horizon_client::game::native_hooks::entity_place::Game<'_>::native_entity_place",
 "horizon_client::game::native_hooks::entity_size::Game<'_>::native_entity_size",
 "horizon_client::game::native_hooks::entity_struck_by_lightning::Game<'_>::native_entity_struck_by_lightning",
@@ -7912,6 +7920,15 @@ fn customize_boss_event_progress(&self, host: &dyn ClientHost, event: &mut Custo
 /// Client-side.
 /// Side: client.
 fn customize_chat_overlay(&self, host: &mut dyn ClientHost, event: &mut CustomizeChatOverlayEvent) { let _ = host;let _ = event;  }
+/// How strongly darkness dims the lightmap (`LightmapRenderStateExtractor`'s
+/// `darknessEffectScale`): asked as a frame's lightmap is prepared, while the local
+/// player's darkness is drawn. `partial` is the frame's fraction of a tick.
+/// `scale` starts as the Darkness Pulsing option. It sets both the dimming and its pulse:
+/// 0 for neither, 1 for the full effect. A value that is not finite or is outside 0..=1
+/// keeps the option's. Shader packs are given the same dimming and pulse as the lightmap, so
+/// the answer reaches them too. The fog that darkness draws does not ask and is not changed.
+/// Side: client.
+fn darkness_scale(&self, host: &dyn ClientHost, event: &mut DarknessScaleEvent) { let _ = host;let _ = event;  }
 /// The data maps of a registry were reloaded on the server or synced to the
 /// client (NeoForge's `DataMapsUpdatedEvent`): the place to build caches
 /// from the new values or post-process them. `registry` is the registry's id
@@ -8362,6 +8379,16 @@ fn entity_move(&self, context: &dyn LoopContext, event: &mut EntityMoveEvent<'_>
 /// API @API:entity_outline@.
 /// Side: client.
 fn entity_outline(&self, host: &dyn ClientHost, event: &mut EntityOutlineEvent<'_>) { let _ = host;let _ = event;  }
+/// How wide the glowing outline is: the `Radius` of vanilla's `entity_outline_box_blur`,
+/// which spreads each entity's edge. Asked once a frame in which outlines are drawn, not
+/// per entity: the one blur covers every glowing entity. `radius` comes in as vanilla's 2.
+/// Set it anywhere from 0 to 8: below 2 is thinner, above it wider, and at 0 the edge
+/// is not spread and is left so faint it can hardly be seen. Anything else, NaN
+/// included, keeps 2. Which entities glow and in which colour is `entity_outline`'s.
+/// It changes only what this client draws. With no listener nothing changes. Client-side.
+/// API @API:entity_outline_radius@.
+/// Side: client.
+fn entity_outline_radius(&self, host: &dyn ClientHost, event: &mut EntityOutlineRadiusEvent) { let _ = host;let _ = event;  }
 /// `BlockEvent.EntityPlaceEvent` (and `EntityMultiPlaceEvent`, which extends it): `placer` set the block `state` at `pos` against `placed_against`, before it is written. `placer` is the player for `BlockItem.place` (before the stack shrinks), or the mob for an enderman putting its carried block down and a snow golem's trail; `None` is reserved for a placement with no entity. `placement` is `Single`, or `Multi` with every block the placement writes (a bed's foot and head, a door's halves, a tall plant), where `state` and `pos` stay the primary block (the foot, the lower half). For players, `placed_against` is the state adjacent to the primary placement position opposite the clicked face, including when the clicked block is replaceable. For mobs it is the state below the placement. Cancel stops the whole placement: no block is written, the stack is kept and an enderman keeps carrying its block. Server-side. Diverges from upstream: replaces the listen-only `place_block`; a mod that stopped placements by claiming `native_use_on` cancels here.
 /// Side: server.
 ///
@@ -20449,6 +20476,15 @@ pub break_now: bool,
 #[doc(hidden)] pub fn dispatch_damage_item(host: &mut dyn ServerHost, stack: & ItemStack, entity: Option < LivingRef >, amount: & mut i32, break_now: & mut bool, canceled: & mut bool) { 
 if *canceled { return; } 
 if !super::has_part_hook(HookId::DamageItem) { return; } let part_table = super::parts(HookId::DamageItem, "damage_item"); let parts = part_table.for_hook(HookId::DamageItem).map_or(&[][..], |table| table.item(|| super::content::registry_keys::item_id(stack.item()))); if parts.is_empty() { return; } let mut event = DamageItemEvent { stack, entity, amount: *amount, break_now: *break_now }; for part in super::entered_parts(parts, "damage_item") { if matches!(part.damage_item(&mut *host, &mut event), Flow::Cancel) { *canceled = true;  break; }  } *amount = event.amount;*break_now = event.break_now; }
+/// What [`Hooks::darkness_scale`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+#[derive(horizon_mod_api_macros::Wire)]
+pub struct DarknessScaleEvent {
+pub partial: f32,
+pub scale: f32,
+}
+#[doc(hidden)] pub fn dispatch_darkness_scale(host: &dyn ClientHost, partial: f32, scale: & mut f32) { if !super::listened(HookId::DarknessScale) { return; }
+ let mut event = DarknessScaleEvent { partial, scale: *scale }; for mod_hook in super::entered(HookId::DarknessScale, "darkness_scale") { if super::contain_listener_refusal(|| { mod_hook.darkness_scale(host, &mut event);  false }) { break; } } *scale = event.scale; }
 /// What [`Hooks::data_maps_updated`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 // no wire: borrowed event crosses as call arguments.
@@ -20911,6 +20947,14 @@ pub outline: & 'a mut Option < u32 >,
 }
 #[doc(hidden)] pub fn dispatch_entity_outline(host: &dyn ClientHost, entity_id: u32, kind: & str, outline: & mut Option < u32 >) { if !super::listened(HookId::EntityOutline) { return; }
  let mut event = EntityOutlineEvent { entity_id, kind, outline }; for mod_hook in super::entered(HookId::EntityOutline, "entity_outline") { if super::contain_listener_refusal(|| { mod_hook.entity_outline(host, &mut event);  false }) { break; } }  }
+/// What [`Hooks::entity_outline_radius`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+#[derive(horizon_mod_api_macros::Wire)]
+pub struct EntityOutlineRadiusEvent {
+pub radius: f32,
+}
+#[doc(hidden)] pub fn dispatch_entity_outline_radius(host: &dyn ClientHost, radius: & mut f32) { if !super::listened(HookId::EntityOutlineRadius) { return; }
+ let mut event = EntityOutlineRadiusEvent { radius: *radius }; for mod_hook in super::entered(HookId::EntityOutlineRadius, "entity_outline_radius") { if super::contain_listener_refusal(|| { mod_hook.entity_outline_radius(host, &mut event);  false }) { break; } } *radius = event.radius; }
 /// What [`Hooks::entity_place`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 #[derive(horizon_mod_api_macros::Wire)]
