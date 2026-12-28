@@ -1,6 +1,6 @@
 [package]
 name = "enchdesc"
-version = "1.0.7"
+version = "1.0.8"
 edition = "2024"
 publish = false
 license = "LGPL-2.1-only"
@@ -12,7 +12,7 @@ log = "0.4"
 
 # The game build this mod is made for.
 [package.metadata.horizon]
-sdk = "32847fd831fbc510add5a2596e3350a8df2d0790"
+sdk = "0ee5716f88bfaa425dfff7755b64244b5e99f17d"
 
 # A mod is its own project, not a member of the game's workspace.
 # `.horizon` holds the fetched SDK, which is its own Cargo workspace.

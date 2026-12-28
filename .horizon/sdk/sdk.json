@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "build": {
-    "commit": "32847fd831fbc510add5a2596e3350a8df2d0790",
+    "commit": "0ee5716f88bfaa425dfff7755b64244b5e99f17d",
     "game": "26.4.1",
     "date": "2026-12-27"
   },
@@ -12,63 +12,8 @@
   "content_api": "0.2",
   "surface": {
     "hash": "69a0f45a6fc8640755b186ac8fa984d2",
-    "previous": "050b30414bdb49c022cc73e0bcdee6af25f6ea6a",
-    "source": "breaking",
-    "changes": [
-      "core:wire",
-      "type:SpecialModelPart",
-      "call:ClientHost::client_set_block_targeting",
-      "handle:SpecialModelPart::from_quads",
-      "handle:SpecialModelQuad::new",
-      "hook:darkness_scale",
-      "hook:entity_outline_radius",
-      "method:Hooks::darkness_scale",
-      "method:Hooks::entity_outline_radius",
-      "method:prelude::ClientBlocksClientHost::client_set_block_targeting",
-      "type:DarknessScaleEvent",
-      "type:EntityOutlineRadiusEvent",
-      "type:SpecialModelPart.quads",
-      "type:SpecialModelQuad"
-    ],
-    "notes": [
-      {
-        "ids": [
-          "core:wire"
-        ],
-        "why": "Arc<[T]>, Box<[T]>, VecDeque, BTreeSet, HashSet, BTreeMap and HashMap now leave out the entries a reader at an older wire revision has no case for, as slices and Vec already did, and Arc<T> and Box<[T]> forward owned encoding so a boxed handler inside them transfers. Their codecs are shared by every call, so the core hash changes although the bytes at the current revision and every layout stay the same.",
-        "migrate": "No source change and no rebuild for wasm mods of the four recent SDKs or of the SDKs in COMPATIBLE_CORES: they still load. The bytes at the current revision are unchanged, and lists sent to older-revision readers now trim in every container."
-      },
-      {
-        "ids": [
-          "type:SpecialModelPart"
-        ],
-        "why": "Adds SpecialModelPart::quads and SpecialModelPart::from_quads, SpecialModelQuad and MAX_SPECIAL_MODEL_QUADS, so a special model renderer can draw an item whose shape or textures come from its stack, as vanilla's renderer submits its own geometry.",
-        "migrate": "Nothing to do: a mod built before answers parts without quads."
-      },
-      {
-        "ids": [
-          "hook:darkness_scale",
-          "type:DarknessScaleEvent"
-        ],
-        "why": "A client mod can change how strongly darkness dims the lightmap, such as removing its pulse or making it weaker, without changing the player's Darkness Pulsing option.",
-        "migrate": "Additive. Implement Hooks::darkness_scale and set event.scale between 0 and 1."
-      },
-      {
-        "ids": [
-          "hook:entity_outline_radius",
-          "type:EntityOutlineRadiusEvent"
-        ],
-        "why": "Adds a client hook asked once a frame that draws glowing outlines, for the radius of vanilla's entity_outline_box_blur (#29989), so a mod can make the outline thinner or wider.",
-        "migrate": "Additive. Register entity_outline_radius(radius) and set a radius from 0 to 8; anything else keeps vanilla's 2. With no listener nothing changes."
-      },
-      {
-        "ids": [
-          "method:prelude::ClientBlocksClientHost::client_set_block_targeting"
-        ],
-        "why": "Additive client host method client_set_block_targeting(pos, targeting) -> bool has the local player's crosshair read a ghost block (#29324).",
-        "migrate": "Additive method. Ghost blocks stay pictures unless a mod asks."
-      }
-    ]
+    "previous": "32847fd831fbc510add5a2596e3350a8df2d0790",
+    "source": "identical"
   },
   "mixins": {
     "rev": "4b21053b491513f3991272cca1898e39889de06c",
@@ -76,8 +21,8 @@
   },
   "assets": {
     "api-aarch64-apple-darwin.tar.xz": {
-      "sha256": "df7a73988ffb5092289c9213429f0c8a046e3390f53a3c1247e89d3394f2923d",
-      "size": 25202192,
+      "sha256": "edd34204d10e37cbd4154ac1a2e8dbad798d79fd724f2eb9c36818fd9cb52add",
+      "size": 25202984,
       "kind": "api",
       "codec": "xz",
       "target": "aarch64-apple-darwin",
@@ -90,48 +35,48 @@
       "codec": "xz"
     },
     "api-x86_64-apple-darwin.tar.xz": {
-      "sha256": "bea5af54728026e684aaea4687d03e98736b661f0b28df5940f16ae89f98884b",
-      "size": 25337852,
+      "sha256": "bb5ac2a4056125db009552bdf408c6875c4c6cd79cf2609fbf728f3bdbb29013",
+      "size": 25338664,
       "kind": "api",
       "codec": "xz",
       "target": "x86_64-apple-darwin",
       "side": "client"
     },
     "api-x86_64-pc-windows-gnu-server.tar.xz": {
-      "sha256": "e1c66632443d53347ca7a8d987bd2f303624f828003cccd97e758b405b0cb90b",
-      "size": 28480952,
+      "sha256": "dc7c9aef9f26c011d331b57d0ae6b1accf131d06e4d608d9de4d8ba5bcf6a3b0",
+      "size": 28481876,
       "kind": "api",
       "codec": "xz",
       "target": "x86_64-pc-windows-gnu",
       "side": "server"
     },
     "api-x86_64-pc-windows-gnu.tar.xz": {
-      "sha256": "159b0709fcb55445a089b2490a56455fb88705607f01924a1ac657d63aabd7dd",
-      "size": 28953080,
+      "sha256": "417b6b8ea79e077d636f5f261a5815949b12fd2439f6f0157ef46f5ea64af232",
+      "size": 28954092,
       "kind": "api",
       "codec": "xz",
       "target": "x86_64-pc-windows-gnu",
       "side": "client"
     },
     "api-x86_64-unknown-linux-gnu-server.tar.xz": {
-      "sha256": "4a5caf114b6937bea63642fe6aba82a86badf83683546a07f3063b6f0fa62c25",
-      "size": 28513044,
+      "sha256": "473f0cf02d6429f99a2e764df3e910852cb3f65504deebbffb8646645ee31f2c",
+      "size": 28513948,
       "kind": "api",
       "codec": "xz",
       "target": "x86_64-unknown-linux-gnu",
       "side": "server"
     },
     "api-x86_64-unknown-linux-gnu.tar.xz": {
-      "sha256": "eec107613e4aacdf387c53ca6ce761224117a644599270f79724c152a5e4114a",
-      "size": 28594516,
+      "sha256": "8d1d695ab493cfdceb555be7bdfde8ada732c64b76d3328ba19cefd08dbe3a43",
+      "size": 28595376,
       "kind": "api",
       "codec": "xz",
       "target": "x86_64-unknown-linux-gnu",
       "side": "client"
     },
     "build-data.tar.xz": {
-      "sha256": "179012ba57713c71dcb36a6a4dc9983957b8b089f1bbd91175eb0f8cdaa430f9",
-      "size": 2794964,
+      "sha256": "35fd312aff7184f20a8c0b9b6627bb180ff21827aa28770e94354c56fa632198",
+      "size": 2796408,
       "kind": "build-data",
       "codec": "xz"
     },
@@ -142,96 +87,96 @@
       "codec": "none"
     },
     "engine-aarch64-apple-darwin.tar.xz": {
-      "sha256": "b190de78bfd512076a8280d7a591f52730996850c08c435446e43b9bba76155d",
-      "size": 180762260,
+      "sha256": "f16a37db1771c42c2bc17f2ff6e892fbd553bd0b8fcefaf7d569e35db74797e7",
+      "size": 180810988,
       "kind": "engine",
       "codec": "xz",
       "target": "aarch64-apple-darwin",
       "side": "client"
     },
     "engine-x86_64-apple-darwin.tar.xz": {
-      "sha256": "4c2f06c0a4b342cb561aa8799cbffd2a3a7585108621fafac69dcf07de6f9731",
-      "size": 184173644,
+      "sha256": "b971e263366b599b6e85a980ba2b34535bc984fd9c19d9b5c3f393da5d9e5585",
+      "size": 184228464,
       "kind": "engine",
       "codec": "xz",
       "target": "x86_64-apple-darwin",
       "side": "client"
     },
     "engine-x86_64-pc-windows-gnu-server.tar.xz": {
-      "sha256": "f5ee61a0a06544523ac85123577691ba9f12b82c38fbc8ac8a736671b35c3cbd",
-      "size": 198329584,
+      "sha256": "d8e96564f3edc312b8971e812664592ba38ca8715b5c2cfd47583b641f30ee64",
+      "size": 198512948,
       "kind": "engine",
       "codec": "xz",
       "target": "x86_64-pc-windows-gnu",
       "side": "server"
     },
     "engine-x86_64-pc-windows-gnu.tar.xz": {
-      "sha256": "b97f9f35b3f1385f36d94a771e03f8148d72286bc5eccbe93ff42dab0c467c4c",
-      "size": 212734440,
+      "sha256": "dd918a38e363d98aae0aea009c2cb3fd1d6860fab0933671a94bb66f3ea0a423",
+      "size": 212576972,
       "kind": "engine",
       "codec": "xz",
       "target": "x86_64-pc-windows-gnu",
       "side": "client"
     },
     "engine-x86_64-unknown-linux-gnu-server.tar.xz": {
-      "sha256": "528711b8be45855059352f0439a674cb340e68bef2b167be5a091f0550369e80",
-      "size": 192272444,
+      "sha256": "1d736c7c0d57b56b28fbb1f0f9ba78dbec80d3f4b12f5ca5f5937cc53cb3d3ce",
+      "size": 192431788,
       "kind": "engine",
       "codec": "xz",
       "target": "x86_64-unknown-linux-gnu",
       "side": "server"
     },
     "engine-x86_64-unknown-linux-gnu.tar.xz": {
-      "sha256": "d54fab7e93cbd10eff438cb70248711f835b889e08fca4c3561677557e9e8613",
-      "size": 198226360,
+      "sha256": "da218e7aa40a618b358ec5f37ebbeb3e5249aa0c6ca74af95f5e66867fb9ddf0",
+      "size": 197953988,
       "kind": "engine",
       "codec": "xz",
       "target": "x86_64-unknown-linux-gnu",
       "side": "client"
     },
     "runtime-aarch64-apple-darwin.tar.xz": {
-      "sha256": "15f154f0853b15604eaca4312a8776374573c6acef4b3600cd4c32dc82dc71a0",
-      "size": 65118860,
+      "sha256": "747dbb17cdafdd2d7552d0fb90d8fb318abce4daa3df7b2a779e4684b2e8a1d5",
+      "size": 65122072,
       "kind": "runtime",
       "codec": "xz",
       "target": "aarch64-apple-darwin",
       "side": "client"
     },
     "runtime-x86_64-apple-darwin.tar.xz": {
-      "sha256": "31063763b6a56f346659a517c5f5df79d28dba219427e351c8251541c8036e4d",
-      "size": 71885788,
+      "sha256": "b99fb91c95fb47304482bc183abcde4a882d5399e63b5476d47b419264c298d7",
+      "size": 71899344,
       "kind": "runtime",
       "codec": "xz",
       "target": "x86_64-apple-darwin",
       "side": "client"
     },
     "runtime-x86_64-pc-windows-gnu-server.tar.xz": {
-      "sha256": "71ffc954cc507bfb0fd3473c1f589cf2ef918a7072071a9f9b308a1b24d1c28b",
-      "size": 74090304,
+      "sha256": "218f37e9d60a5e8ed0a766e28379805e00b57f250075fc422e6e4570264c1af7",
+      "size": 74095284,
       "kind": "runtime",
       "codec": "xz",
       "target": "x86_64-pc-windows-gnu",
       "side": "server"
     },
     "runtime-x86_64-pc-windows-gnu.tar.xz": {
-      "sha256": "07b40a8ac7756fc970476ac9a72d068f89a4ca0dc47aaa33cc48912d8fe3a980",
-      "size": 77050136,
+      "sha256": "78b47a3d81a9570852112ac444e24675c0fd6e4e2eea5fd367bfd468be89e0b4",
+      "size": 77095656,
       "kind": "runtime",
       "codec": "xz",
       "target": "x86_64-pc-windows-gnu",
       "side": "client"
     },
     "runtime-x86_64-unknown-linux-gnu-server.tar.xz": {
-      "sha256": "12a98640890ed5ae7e692f0881eddf1654ab233c88d4db67ec768a8c6b552f98",
-      "size": 75787876,
+      "sha256": "19da7e6e6f0f83d1df9a5d4c804644086039d12395c73c0a90da52d9f7a23821",
+      "size": 75769208,
       "kind": "runtime",
       "codec": "xz",
       "target": "x86_64-unknown-linux-gnu",
       "side": "server"
     },
     "runtime-x86_64-unknown-linux-gnu.tar.xz": {
-      "sha256": "e2d23e6a198848112f935e998cc50523e33c178375f7118635ce0eafa2816808",
-      "size": 77729380,
+      "sha256": "4d9614a58470f6bb4343489a9bd9d4fbc7806178c7099166f99a38475f92d31a",
+      "size": 77763396,
       "kind": "runtime",
       "codec": "xz",
       "target": "x86_64-unknown-linux-gnu",

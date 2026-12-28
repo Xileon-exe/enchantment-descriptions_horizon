@@ -11,7 +11,7 @@ permissions:
 env:
   # Pinned Horizon commit: it matches [package.metadata.horizon] sdk in Cargo.toml,
   # whose crates provide horizon-mod-api and the API generator it builds with.
-  HORIZON_COMMIT: 32847fd831fbc510add5a2596e3350a8df2d0790
+  HORIZON_COMMIT: 0ee5716f88bfaa425dfff7755b64244b5e99f17d
 
 jobs:
   check:
