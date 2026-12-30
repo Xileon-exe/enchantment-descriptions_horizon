@@ -386,6 +386,7 @@ ArmPoseTransform,
 ArmorHurt,
 ArmorStandManipulated,
 ArrowNock,
+AttachmentChanged,
 BabyEntitySpawn,
 BakeModelLoader,
 BeaconColorMultiplier,
@@ -396,11 +397,13 @@ BlockDrops,
 BlockEntityClientTick,
 BlockEntityClientTicks,
 BlockEntityDataReceived,
+BlockEntityEvent,
 BlockEntityOnLoad,
 BlockEntitySceneTick,
 BlockEntityTickPost,
 BlockEntityTypeAddBlocks,
 BlockEntityViewDistance,
+BlockEvent,
 BlockJumpFactor,
 BlockSpeedFactor,
 BlockGrowFeature,
@@ -430,6 +433,7 @@ CameraSubmersion,
 CameraTypeCycle,
 CanBeConnectedTo,
 CanBeHydrated,
+CanBeReplaced,
 CanContinueSleeping,
 CanDropFromExplosion,
 CanEatV2,
@@ -457,11 +461,15 @@ ClientBlockChanged,
 ClientBreakProgress,
 ClientChat,
 ClientChatClear,
+ClientChatDisplay,
 ClientChatReceived,
 ClientChunkLoad,
 ClientChunkUnload,
 ClientClickInput,
+ClientConnectPre,
 ClientConnectionInit,
+ClientCrosshair,
+ClientEntityLeave,
 ClientHttpResponse,
 ClientInformationUpdated,
 ClientLevelEvent,
@@ -495,6 +503,7 @@ ClientTickPre,
 CloneItemStack,
 ClosingSaveScreenDraw,
 CommandBlockModificationLimit,
+CommandSuggestions,
 ComponentHover,
 ComputeCloudColor,
 ComputeFovModifier,
@@ -517,6 +526,7 @@ CreateFluidSource,
 CreateSkullModels,
 CreateSpawnPosition,
 CreatorModId,
+CriticalHitV2,
 CropGrowPre,
 CropGrowPost,
 CustomClickAction,
@@ -558,6 +568,7 @@ EntityEnterLoveModePre,
 EntityEnteringSection,
 EntityEventReceived,
 EntityFootstep,
+EntityGravity,
 EntityInside,
 EntityInteractSpecific,
 EntityInvulnerabilityCheck,
@@ -580,8 +591,11 @@ ExtractBlockScreenEffect,
 FallingTick,
 FarmlandTrample,
 FinalizeSpawn,
+FirstPersonSwingDuration,
+FishingMedium,
 FlipFrame,
 FluidFlow,
+FluidGravity,
 FluidPlaceBlock,
 FluidRules,
 FluidTick,
@@ -621,6 +635,7 @@ OnEntitySwing,
 ItemAttributeModifier,
 ItemCanGlide,
 ItemCountText,
+ItemDespawnPre,
 ItemFished,
 ItemGlideTick,
 ItemIconDraw,
@@ -640,6 +655,7 @@ ItemTooltip,
 ItemToss,
 KeyMappingPre,
 LeftClickEmpty,
+LevelLoadingScreen,
 LevelLoadingStyle,
 LevelSave,
 PlayLevelSoundAtPosition,
@@ -678,6 +694,7 @@ MenuButtonClick,
 MenuButtonValid,
 MenuExtraData,
 MenuLinks,
+MenuQuickMoveV2,
 MenuScreen,
 MenuScreenClick,
 MenuScreenDraw,
@@ -687,6 +704,7 @@ MenuSlotPickup,
 MenuSlotTake,
 MenuStillValid,
 MenuTransfer,
+MerchantOffersRolled,
 MinecartPass,
 Mirror,
 MobDespawn,
@@ -709,6 +727,7 @@ ModelBakingCompleted,
 ModifyBakingResult,
 MouseGrabPre,
 MovementInput,
+MovementInputV2,
 NoteBlockChange,
 PotentialSpawns,
 VillageSiege,
@@ -740,6 +759,7 @@ PistonPushReaction,
 PlacementContext,
 PlayBreakSound,
 PlayHitSound,
+PlayerAdvancementEffects,
 PlayerAirRightClick,
 PlayerBreakSpeed,
 PlayerBrewedPotion,
@@ -763,6 +783,7 @@ PlayerMove,
 PlayerMoveCheck,
 PlayerMovePacket,
 PlayerNameFormat,
+PlayerOpenSignPre,
 PlayerPassageCross,
 PlayerPong,
 PlayerSetSpawn,
@@ -772,6 +793,7 @@ PlayerSpawnPhantoms,
 PlayerStartSpectatingEntity,
 PlayerStaysOnGroundSurface,
 PlayerTabListNameFormat,
+PlayerTakeLecternBookPre,
 PlayerTeleportCause,
 PlayerTurn,
 PlayerXpChange,
@@ -835,8 +857,11 @@ RegisterVillagerProfessions,
 RegisterVillagerTypes,
 RegisteredPlayerCommand,
 ReloadOverlay,
+ReloadOverlayV2,
 RemoveBlock,
 RenderArm,
+RenderBlockEntityPost,
+RenderBlockEntityPre,
 RenderEntityFlamesPre,
 RenderFirstPersonBody,
 RenderFrame,
@@ -860,7 +885,9 @@ RenderStars,
 RenderTooltipGatherComponents,
 RenderTooltipPre,
 RenderTooltipTexture,
+RenderTooltipTransform,
 RenderWeather,
+RenderWornAppearance,
 RenderWornEquipment,
 ReplaceVanillaCommands,
 ReplayAdvanced,
@@ -875,6 +902,7 @@ Rotate,
 ScheduledTask,
 ScreenActionPre,
 ScreenClosing,
+ScreenControls,
 ScreenDrawV2,
 ScreenExclusionAreas,
 ScreenFilesDropped,
@@ -894,6 +922,7 @@ ScreenPointerMotion,
 ScreenPreeditPre,
 ScreenPreeditPost,
 ScreenRenderInventoryMobEffects,
+ScreenRecipeBookButtonPre,
 ScreenRenderPre,
 ScreenRenderBackground,
 ScreenRenderForeground,
@@ -907,6 +936,8 @@ ServerChat,
 ServerListPing,
 ServerListRowDecorations,
 ServerPacket,
+ServerResourcePackPop,
+ServerResourcePackPush,
 ServerTickRateChanged,
 ServerboundPacket,
 SetPlacedBy,
@@ -936,6 +967,7 @@ SpriteSourceRead,
 StateAtViewpoint,
 StatefulBlockEntity,
 StationClosing,
+StepOn,
 StructureBlockSizeLimit,
 StructureGrow,
 SubmitCustomGeometry,
@@ -957,6 +989,7 @@ ValidateTickets,
 VanillaBlockShapes,
 VanillaGameEvent,
 ViewedLevelSound,
+VillagerRestock,
 WeakChanges,
 WebsocketEvent,
 WhisperRecipient,
@@ -967,7 +1000,9 @@ XpOrbTargeting,
 XpRepairRatio,
 BlockEntityCollectComponents,
 HudStatusLayout,
+ItemEntityMerge,
 RegisterHudElements,
+RiddenTravel,
 MinimapMarkers,
  }
 #[doc(hidden)]
@@ -975,6 +1010,7 @@ MinimapMarkers,
 pub mod hook_ids {
 pub const subscribed: Option<super::HookId> = None;
 pub const listeners: Option<super::HookId> = None;
+pub const client_packet_body_packets: Option<super::HookId> = None;
 pub const serverbound_packet_body_packets: Option<super::HookId> = None;
 pub const register: Option<super::HookId> = None;
  pub const visuals: Option<super::HookId> = Some(super::HookId::Visuals);
@@ -1360,6 +1396,7 @@ pub const arm_pose_transform: Option<super::HookId> = Some(super::HookId::ArmPos
 pub const armor_hurt: Option<super::HookId> = Some(super::HookId::ArmorHurt);
 pub const armor_stand_manipulated: Option<super::HookId> = Some(super::HookId::ArmorStandManipulated);
 pub const arrow_nock: Option<super::HookId> = Some(super::HookId::ArrowNock);
+pub const attachment_changed: Option<super::HookId> = Some(super::HookId::AttachmentChanged);
 pub const baby_entity_spawn: Option<super::HookId> = Some(super::HookId::BabyEntitySpawn);
 pub const bake_model_loader: Option<super::HookId> = Some(super::HookId::BakeModelLoader);
 pub const beacon_color_multiplier: Option<super::HookId> = Some(super::HookId::BeaconColorMultiplier);
@@ -1370,11 +1407,13 @@ pub const block_drops: Option<super::HookId> = Some(super::HookId::BlockDrops);
 pub const block_entity_client_tick: Option<super::HookId> = Some(super::HookId::BlockEntityClientTick);
 pub const block_entity_client_ticks: Option<super::HookId> = Some(super::HookId::BlockEntityClientTicks);
 pub const block_entity_data_received: Option<super::HookId> = Some(super::HookId::BlockEntityDataReceived);
+pub const block_entity_event: Option<super::HookId> = Some(super::HookId::BlockEntityEvent);
 pub const block_entity_on_load: Option<super::HookId> = Some(super::HookId::BlockEntityOnLoad);
 pub const block_entity_scene_tick: Option<super::HookId> = Some(super::HookId::BlockEntitySceneTick);
 pub const block_entity_tick_post: Option<super::HookId> = Some(super::HookId::BlockEntityTickPost);
 pub const block_entity_type_add_blocks: Option<super::HookId> = Some(super::HookId::BlockEntityTypeAddBlocks);
 pub const block_entity_view_distance: Option<super::HookId> = Some(super::HookId::BlockEntityViewDistance);
+pub const block_event: Option<super::HookId> = Some(super::HookId::BlockEvent);
 pub const block_jump_factor: Option<super::HookId> = Some(super::HookId::BlockJumpFactor);
 pub const block_speed_factor: Option<super::HookId> = Some(super::HookId::BlockSpeedFactor);
 pub const block_grow_feature: Option<super::HookId> = Some(super::HookId::BlockGrowFeature);
@@ -1404,6 +1443,7 @@ pub const camera_submersion: Option<super::HookId> = Some(super::HookId::CameraS
 pub const camera_type_cycle: Option<super::HookId> = Some(super::HookId::CameraTypeCycle);
 pub const can_be_connected_to: Option<super::HookId> = Some(super::HookId::CanBeConnectedTo);
 pub const can_be_hydrated: Option<super::HookId> = Some(super::HookId::CanBeHydrated);
+pub const can_be_replaced: Option<super::HookId> = Some(super::HookId::CanBeReplaced);
 pub const can_continue_sleeping: Option<super::HookId> = Some(super::HookId::CanContinueSleeping);
 pub const can_drop_from_explosion: Option<super::HookId> = Some(super::HookId::CanDropFromExplosion);
 pub const can_eat_v2: Option<super::HookId> = Some(super::HookId::CanEatV2);
@@ -1431,11 +1471,15 @@ pub const client_block_changed: Option<super::HookId> = Some(super::HookId::Clie
 pub const client_break_progress: Option<super::HookId> = Some(super::HookId::ClientBreakProgress);
 pub const client_chat: Option<super::HookId> = Some(super::HookId::ClientChat);
 pub const client_chat_clear: Option<super::HookId> = Some(super::HookId::ClientChatClear);
+pub const client_chat_display: Option<super::HookId> = Some(super::HookId::ClientChatDisplay);
 pub const client_chat_received: Option<super::HookId> = Some(super::HookId::ClientChatReceived);
 pub const client_chunk_load: Option<super::HookId> = Some(super::HookId::ClientChunkLoad);
 pub const client_chunk_unload: Option<super::HookId> = Some(super::HookId::ClientChunkUnload);
 pub const client_click_input: Option<super::HookId> = Some(super::HookId::ClientClickInput);
+pub const client_connect_pre: Option<super::HookId> = Some(super::HookId::ClientConnectPre);
 pub const client_connection_init: Option<super::HookId> = Some(super::HookId::ClientConnectionInit);
+pub const client_crosshair: Option<super::HookId> = Some(super::HookId::ClientCrosshair);
+pub const client_entity_leave: Option<super::HookId> = Some(super::HookId::ClientEntityLeave);
 pub const client_http_response: Option<super::HookId> = Some(super::HookId::ClientHttpResponse);
 pub const client_information_updated: Option<super::HookId> = Some(super::HookId::ClientInformationUpdated);
 pub const client_level_event: Option<super::HookId> = Some(super::HookId::ClientLevelEvent);
@@ -1469,6 +1513,7 @@ pub const client_tick_pre: Option<super::HookId> = Some(super::HookId::ClientTic
 pub const clone_item_stack: Option<super::HookId> = Some(super::HookId::CloneItemStack);
 pub const closing_save_screen_draw: Option<super::HookId> = Some(super::HookId::ClosingSaveScreenDraw);
 pub const command_block_modification_limit: Option<super::HookId> = Some(super::HookId::CommandBlockModificationLimit);
+pub const command_suggestions: Option<super::HookId> = Some(super::HookId::CommandSuggestions);
 pub const component_hover: Option<super::HookId> = Some(super::HookId::ComponentHover);
 pub const compute_cloud_color: Option<super::HookId> = Some(super::HookId::ComputeCloudColor);
 pub const compute_fov_modifier: Option<super::HookId> = Some(super::HookId::ComputeFovModifier);
@@ -1491,6 +1536,7 @@ pub const create_fluid_source: Option<super::HookId> = Some(super::HookId::Creat
 pub const create_skull_models: Option<super::HookId> = Some(super::HookId::CreateSkullModels);
 pub const create_spawn_position: Option<super::HookId> = Some(super::HookId::CreateSpawnPosition);
 pub const creator_mod_id: Option<super::HookId> = Some(super::HookId::CreatorModId);
+pub const critical_hit_v2: Option<super::HookId> = Some(super::HookId::CriticalHitV2);
 pub const crop_grow_pre: Option<super::HookId> = Some(super::HookId::CropGrowPre);
 pub const crop_grow_post: Option<super::HookId> = Some(super::HookId::CropGrowPost);
 pub const custom_click_action: Option<super::HookId> = Some(super::HookId::CustomClickAction);
@@ -1532,6 +1578,7 @@ pub const entity_enter_love_mode_pre: Option<super::HookId> = Some(super::HookId
 pub const entity_entering_section: Option<super::HookId> = Some(super::HookId::EntityEnteringSection);
 pub const entity_event_received: Option<super::HookId> = Some(super::HookId::EntityEventReceived);
 pub const entity_footstep: Option<super::HookId> = Some(super::HookId::EntityFootstep);
+pub const entity_gravity: Option<super::HookId> = Some(super::HookId::EntityGravity);
 pub const entity_inside: Option<super::HookId> = Some(super::HookId::EntityInside);
 pub const entity_interact_specific: Option<super::HookId> = Some(super::HookId::EntityInteractSpecific);
 pub const entity_invulnerability_check: Option<super::HookId> = Some(super::HookId::EntityInvulnerabilityCheck);
@@ -1554,8 +1601,11 @@ pub const extract_block_screen_effect: Option<super::HookId> = Some(super::HookI
 pub const falling_tick: Option<super::HookId> = Some(super::HookId::FallingTick);
 pub const farmland_trample: Option<super::HookId> = Some(super::HookId::FarmlandTrample);
 pub const finalize_spawn: Option<super::HookId> = Some(super::HookId::FinalizeSpawn);
+pub const first_person_swing_duration: Option<super::HookId> = Some(super::HookId::FirstPersonSwingDuration);
+pub const fishing_medium: Option<super::HookId> = Some(super::HookId::FishingMedium);
 pub const flip_frame: Option<super::HookId> = Some(super::HookId::FlipFrame);
 pub const fluid_flow: Option<super::HookId> = Some(super::HookId::FluidFlow);
+pub const fluid_gravity: Option<super::HookId> = Some(super::HookId::FluidGravity);
 pub const fluid_place_block: Option<super::HookId> = Some(super::HookId::FluidPlaceBlock);
 pub const fluid_rules: Option<super::HookId> = Some(super::HookId::FluidRules);
 pub const fluid_tick: Option<super::HookId> = Some(super::HookId::FluidTick);
@@ -1595,6 +1645,7 @@ pub const on_entity_swing: Option<super::HookId> = Some(super::HookId::OnEntityS
 pub const item_attribute_modifier: Option<super::HookId> = Some(super::HookId::ItemAttributeModifier);
 pub const item_can_glide: Option<super::HookId> = Some(super::HookId::ItemCanGlide);
 pub const item_count_text: Option<super::HookId> = Some(super::HookId::ItemCountText);
+pub const item_despawn_pre: Option<super::HookId> = Some(super::HookId::ItemDespawnPre);
 pub const item_fished: Option<super::HookId> = Some(super::HookId::ItemFished);
 pub const item_glide_tick: Option<super::HookId> = Some(super::HookId::ItemGlideTick);
 pub const item_icon_draw: Option<super::HookId> = Some(super::HookId::ItemIconDraw);
@@ -1614,6 +1665,7 @@ pub const item_tooltip: Option<super::HookId> = Some(super::HookId::ItemTooltip)
 pub const item_toss: Option<super::HookId> = Some(super::HookId::ItemToss);
 pub const key_mapping_pre: Option<super::HookId> = Some(super::HookId::KeyMappingPre);
 pub const left_click_empty: Option<super::HookId> = Some(super::HookId::LeftClickEmpty);
+pub const level_loading_screen: Option<super::HookId> = Some(super::HookId::LevelLoadingScreen);
 pub const level_loading_style: Option<super::HookId> = Some(super::HookId::LevelLoadingStyle);
 pub const level_save: Option<super::HookId> = Some(super::HookId::LevelSave);
 pub const play_level_sound_at_position: Option<super::HookId> = Some(super::HookId::PlayLevelSoundAtPosition);
@@ -1652,6 +1704,7 @@ pub const menu_button_click: Option<super::HookId> = Some(super::HookId::MenuBut
 pub const menu_button_valid: Option<super::HookId> = Some(super::HookId::MenuButtonValid);
 pub const menu_extra_data: Option<super::HookId> = Some(super::HookId::MenuExtraData);
 pub const menu_links: Option<super::HookId> = Some(super::HookId::MenuLinks);
+pub const menu_quick_move_v2: Option<super::HookId> = Some(super::HookId::MenuQuickMoveV2);
 pub const menu_screen: Option<super::HookId> = Some(super::HookId::MenuScreen);
 pub const menu_screen_click: Option<super::HookId> = Some(super::HookId::MenuScreenClick);
 pub const menu_screen_draw: Option<super::HookId> = Some(super::HookId::MenuScreenDraw);
@@ -1661,6 +1714,7 @@ pub const menu_slot_pickup: Option<super::HookId> = Some(super::HookId::MenuSlot
 pub const menu_slot_take: Option<super::HookId> = Some(super::HookId::MenuSlotTake);
 pub const menu_still_valid: Option<super::HookId> = Some(super::HookId::MenuStillValid);
 pub const menu_transfer: Option<super::HookId> = Some(super::HookId::MenuTransfer);
+pub const merchant_offers_rolled: Option<super::HookId> = Some(super::HookId::MerchantOffersRolled);
 pub const minecart_pass: Option<super::HookId> = Some(super::HookId::MinecartPass);
 pub const mirror: Option<super::HookId> = Some(super::HookId::Mirror);
 pub const mob_despawn: Option<super::HookId> = Some(super::HookId::MobDespawn);
@@ -1683,6 +1737,7 @@ pub const model_baking_completed: Option<super::HookId> = Some(super::HookId::Mo
 pub const modify_baking_result: Option<super::HookId> = Some(super::HookId::ModifyBakingResult);
 pub const mouse_grab_pre: Option<super::HookId> = Some(super::HookId::MouseGrabPre);
 pub const movement_input: Option<super::HookId> = Some(super::HookId::MovementInput);
+pub const movement_input_v2: Option<super::HookId> = Some(super::HookId::MovementInputV2);
 pub const note_block_change: Option<super::HookId> = Some(super::HookId::NoteBlockChange);
 pub const potential_spawns: Option<super::HookId> = Some(super::HookId::PotentialSpawns);
 pub const village_siege: Option<super::HookId> = Some(super::HookId::VillageSiege);
@@ -1714,6 +1769,7 @@ pub const piston_push_reaction: Option<super::HookId> = Some(super::HookId::Pist
 pub const placement_context: Option<super::HookId> = Some(super::HookId::PlacementContext);
 pub const play_break_sound: Option<super::HookId> = Some(super::HookId::PlayBreakSound);
 pub const play_hit_sound: Option<super::HookId> = Some(super::HookId::PlayHitSound);
+pub const player_advancement_effects: Option<super::HookId> = Some(super::HookId::PlayerAdvancementEffects);
 pub const player_air_right_click: Option<super::HookId> = Some(super::HookId::PlayerAirRightClick);
 pub const player_break_speed: Option<super::HookId> = Some(super::HookId::PlayerBreakSpeed);
 pub const player_brewed_potion: Option<super::HookId> = Some(super::HookId::PlayerBrewedPotion);
@@ -1737,6 +1793,7 @@ pub const player_move: Option<super::HookId> = Some(super::HookId::PlayerMove);
 pub const player_move_check: Option<super::HookId> = Some(super::HookId::PlayerMoveCheck);
 pub const player_move_packet: Option<super::HookId> = Some(super::HookId::PlayerMovePacket);
 pub const player_name_format: Option<super::HookId> = Some(super::HookId::PlayerNameFormat);
+pub const player_open_sign_pre: Option<super::HookId> = Some(super::HookId::PlayerOpenSignPre);
 pub const player_passage_cross: Option<super::HookId> = Some(super::HookId::PlayerPassageCross);
 pub const player_pong: Option<super::HookId> = Some(super::HookId::PlayerPong);
 pub const player_set_spawn: Option<super::HookId> = Some(super::HookId::PlayerSetSpawn);
@@ -1746,6 +1803,7 @@ pub const player_spawn_phantoms: Option<super::HookId> = Some(super::HookId::Pla
 pub const player_start_spectating_entity: Option<super::HookId> = Some(super::HookId::PlayerStartSpectatingEntity);
 pub const player_stays_on_ground_surface: Option<super::HookId> = Some(super::HookId::PlayerStaysOnGroundSurface);
 pub const player_tab_list_name_format: Option<super::HookId> = Some(super::HookId::PlayerTabListNameFormat);
+pub const player_take_lectern_book_pre: Option<super::HookId> = Some(super::HookId::PlayerTakeLecternBookPre);
 pub const player_teleport_cause: Option<super::HookId> = Some(super::HookId::PlayerTeleportCause);
 pub const player_turn: Option<super::HookId> = Some(super::HookId::PlayerTurn);
 pub const player_xp_change: Option<super::HookId> = Some(super::HookId::PlayerXpChange);
@@ -1809,8 +1867,11 @@ pub const register_villager_professions: Option<super::HookId> = Some(super::Hoo
 pub const register_villager_types: Option<super::HookId> = Some(super::HookId::RegisterVillagerTypes);
 pub const registered_player_command: Option<super::HookId> = Some(super::HookId::RegisteredPlayerCommand);
 pub const reload_overlay: Option<super::HookId> = Some(super::HookId::ReloadOverlay);
+pub const reload_overlay_v2: Option<super::HookId> = Some(super::HookId::ReloadOverlayV2);
 pub const remove_block: Option<super::HookId> = Some(super::HookId::RemoveBlock);
 pub const render_arm: Option<super::HookId> = Some(super::HookId::RenderArm);
+pub const render_block_entity_post: Option<super::HookId> = Some(super::HookId::RenderBlockEntityPost);
+pub const render_block_entity_pre: Option<super::HookId> = Some(super::HookId::RenderBlockEntityPre);
 pub const render_entity_flames_pre: Option<super::HookId> = Some(super::HookId::RenderEntityFlamesPre);
 pub const render_first_person_body: Option<super::HookId> = Some(super::HookId::RenderFirstPersonBody);
 pub const render_frame: Option<super::HookId> = Some(super::HookId::RenderFrame);
@@ -1834,7 +1895,9 @@ pub const render_stars: Option<super::HookId> = Some(super::HookId::RenderStars)
 pub const render_tooltip_gather_components: Option<super::HookId> = Some(super::HookId::RenderTooltipGatherComponents);
 pub const render_tooltip_pre: Option<super::HookId> = Some(super::HookId::RenderTooltipPre);
 pub const render_tooltip_texture: Option<super::HookId> = Some(super::HookId::RenderTooltipTexture);
+pub const render_tooltip_transform: Option<super::HookId> = Some(super::HookId::RenderTooltipTransform);
 pub const render_weather: Option<super::HookId> = Some(super::HookId::RenderWeather);
+pub const render_worn_appearance: Option<super::HookId> = Some(super::HookId::RenderWornAppearance);
 pub const render_worn_equipment: Option<super::HookId> = Some(super::HookId::RenderWornEquipment);
 pub const replace_vanilla_commands: Option<super::HookId> = Some(super::HookId::ReplaceVanillaCommands);
 pub const replay_advanced: Option<super::HookId> = Some(super::HookId::ReplayAdvanced);
@@ -1849,6 +1912,7 @@ pub const rotate: Option<super::HookId> = Some(super::HookId::Rotate);
 pub const scheduled_task: Option<super::HookId> = Some(super::HookId::ScheduledTask);
 pub const screen_action_pre: Option<super::HookId> = Some(super::HookId::ScreenActionPre);
 pub const screen_closing: Option<super::HookId> = Some(super::HookId::ScreenClosing);
+pub const screen_controls: Option<super::HookId> = Some(super::HookId::ScreenControls);
 pub const screen_draw_v2: Option<super::HookId> = Some(super::HookId::ScreenDrawV2);
 pub const screen_exclusion_areas: Option<super::HookId> = Some(super::HookId::ScreenExclusionAreas);
 pub const screen_files_dropped: Option<super::HookId> = Some(super::HookId::ScreenFilesDropped);
@@ -1868,6 +1932,7 @@ pub const screen_pointer_motion: Option<super::HookId> = Some(super::HookId::Scr
 pub const screen_preedit_pre: Option<super::HookId> = Some(super::HookId::ScreenPreeditPre);
 pub const screen_preedit_post: Option<super::HookId> = Some(super::HookId::ScreenPreeditPost);
 pub const screen_render_inventory_mob_effects: Option<super::HookId> = Some(super::HookId::ScreenRenderInventoryMobEffects);
+pub const screen_recipe_book_button_pre: Option<super::HookId> = Some(super::HookId::ScreenRecipeBookButtonPre);
 pub const screen_render_pre: Option<super::HookId> = Some(super::HookId::ScreenRenderPre);
 pub const screen_render_background: Option<super::HookId> = Some(super::HookId::ScreenRenderBackground);
 pub const screen_render_foreground: Option<super::HookId> = Some(super::HookId::ScreenRenderForeground);
@@ -1881,6 +1946,8 @@ pub const server_chat: Option<super::HookId> = Some(super::HookId::ServerChat);
 pub const server_list_ping: Option<super::HookId> = Some(super::HookId::ServerListPing);
 pub const server_list_row_decorations: Option<super::HookId> = Some(super::HookId::ServerListRowDecorations);
 pub const server_packet: Option<super::HookId> = Some(super::HookId::ServerPacket);
+pub const server_resource_pack_pop: Option<super::HookId> = Some(super::HookId::ServerResourcePackPop);
+pub const server_resource_pack_push: Option<super::HookId> = Some(super::HookId::ServerResourcePackPush);
 pub const server_tick_rate_changed: Option<super::HookId> = Some(super::HookId::ServerTickRateChanged);
 pub const serverbound_packet: Option<super::HookId> = Some(super::HookId::ServerboundPacket);
 pub const set_placed_by: Option<super::HookId> = Some(super::HookId::SetPlacedBy);
@@ -1910,6 +1977,7 @@ pub const sprite_source_read: Option<super::HookId> = Some(super::HookId::Sprite
 pub const state_at_viewpoint: Option<super::HookId> = Some(super::HookId::StateAtViewpoint);
 pub const stateful_block_entity: Option<super::HookId> = Some(super::HookId::StatefulBlockEntity);
 pub const station_closing: Option<super::HookId> = Some(super::HookId::StationClosing);
+pub const step_on: Option<super::HookId> = Some(super::HookId::StepOn);
 pub const structure_block_size_limit: Option<super::HookId> = Some(super::HookId::StructureBlockSizeLimit);
 pub const structure_grow: Option<super::HookId> = Some(super::HookId::StructureGrow);
 pub const submit_custom_geometry: Option<super::HookId> = Some(super::HookId::SubmitCustomGeometry);
@@ -1931,6 +1999,7 @@ pub const validate_tickets: Option<super::HookId> = Some(super::HookId::Validate
 pub const vanilla_block_shapes: Option<super::HookId> = Some(super::HookId::VanillaBlockShapes);
 pub const vanilla_game_event: Option<super::HookId> = Some(super::HookId::VanillaGameEvent);
 pub const viewed_level_sound: Option<super::HookId> = Some(super::HookId::ViewedLevelSound);
+pub const villager_restock: Option<super::HookId> = Some(super::HookId::VillagerRestock);
 pub const weak_changes: Option<super::HookId> = Some(super::HookId::WeakChanges);
 pub const websocket_event: Option<super::HookId> = Some(super::HookId::WebsocketEvent);
 pub const whisper_recipient: Option<super::HookId> = Some(super::HookId::WhisperRecipient);
@@ -1941,7 +2010,9 @@ pub const xp_orb_targeting: Option<super::HookId> = Some(super::HookId::XpOrbTar
 pub const xp_repair_ratio: Option<super::HookId> = Some(super::HookId::XpRepairRatio);
 pub const block_entity_collect_components: Option<super::HookId> = Some(super::HookId::BlockEntityCollectComponents);
 pub const hud_status_layout: Option<super::HookId> = Some(super::HookId::HudStatusLayout);
+pub const item_entity_merge: Option<super::HookId> = Some(super::HookId::ItemEntityMerge);
 pub const register_hud_elements: Option<super::HookId> = Some(super::HookId::RegisterHudElements);
+pub const ridden_travel: Option<super::HookId> = Some(super::HookId::RiddenTravel);
 pub const minimap_markers: Option<super::HookId> = Some(super::HookId::MinimapMarkers);
  }
 #[doc(hidden)]
@@ -2053,6 +2124,7 @@ pub const client_attack_target: () = ();
 pub const client_chat: () = ();
 pub const client_chat_clear: () = ();
 pub const client_chat_received: () = ();
+pub const client_connect_pre: () = ();
 pub const client_mining_predict: () = ();
 pub const client_packet_send: () = ();
 pub const client_particle_added: () = ();
@@ -2089,11 +2161,13 @@ pub const fluid_tick: () = ();
 pub const grindstone_place: () = ();
 pub const grindstone_take: () = ();
 pub const item_activation: () = ();
+pub const item_despawn_pre: () = ();
 pub const item_fished: () = ();
 pub const item_icon_draw: () = ();
 pub const item_stacked_on_other: () = ();
 pub const item_toss: () = ();
 pub const key_mapping_pre: () = ();
+pub const level_loading_screen: () = ();
 pub const play_level_sound_at_position: () = ();
 pub const play_level_sound_at_entity: () = ();
 pub const living_change_target: () = ();
@@ -2116,15 +2190,18 @@ pub const nausea_distortion_pre: () = ();
 pub const neighbor_notify: () = ();
 pub const note_block_play: () = ();
 pub const permissions_changed: () = ();
+pub const player_advancement_effects: () = ();
 pub const player_break_speed: () = ();
 pub const player_edit_book_text: () = ();
 pub const player_handshake: () = ();
 pub const player_login_start: () = ();
 pub const player_move: () = ();
 pub const player_move_check: () = ();
+pub const player_open_sign_pre: () = ();
 pub const player_passage_cross: () = ();
 pub const player_set_spawn: () = ();
 pub const player_shield_disable_v2: () = ();
+pub const player_take_lectern_book_pre: () = ();
 pub const player_turn: () = ();
 pub const player_xp_change: () = ();
 pub const player_xp_level_change: () = ();
@@ -2152,12 +2229,14 @@ pub const screen_char_typed_post: () = ();
 pub const screen_mouse_moved_pre: () = ();
 pub const screen_preedit_pre: () = ();
 pub const screen_render_inventory_mob_effects: () = ();
+pub const screen_recipe_book_button_pre: () = ();
 pub const screen_render_pre: () = ();
 pub const screen_transparent_background: () = ();
 pub const screenshot: () = ();
 pub const server_chat: () = ();
 pub const server_list_ping: () = ();
 pub const server_packet: () = ();
+pub const server_resource_pack_pop: () = ();
 pub const serverbound_packet: () = ();
 pub const sleep_status_announce: () = ();
 pub const slot_highlight_draw: () = ();
@@ -2169,7 +2248,9 @@ pub const tick_weather_effects: () = ();
 pub const toast_add: () = ();
 pub const use_item_on_block: () = ();
 pub const vanilla_game_event: () = ();
+pub const villager_restock: () = ();
 pub const whisper_recipient: () = ();
+pub const item_entity_merge: () = ();
  }
 /// The client-side hooks, by name: what a `side = "server"` mod may not subscribe to.
 #[doc(hidden)]
@@ -2261,11 +2342,15 @@ pub const CLIENT_HOOKS: &[(HookId, &str)] = &[(HookId::Visuals, "visuals"),
 (HookId::ClientBreakProgress, "client_break_progress"),
 (HookId::ClientChat, "client_chat"),
 (HookId::ClientChatClear, "client_chat_clear"),
+(HookId::ClientChatDisplay, "client_chat_display"),
 (HookId::ClientChatReceived, "client_chat_received"),
 (HookId::ClientChunkLoad, "client_chunk_load"),
 (HookId::ClientChunkUnload, "client_chunk_unload"),
 (HookId::ClientClickInput, "client_click_input"),
+(HookId::ClientConnectPre, "client_connect_pre"),
 (HookId::ClientConnectionInit, "client_connection_init"),
+(HookId::ClientCrosshair, "client_crosshair"),
+(HookId::ClientEntityLeave, "client_entity_leave"),
 (HookId::ClientHttpResponse, "client_http_response"),
 (HookId::ClientLevelEvent, "client_level_event"),
 (HookId::ClientLivingHurt, "client_living_hurt"),
@@ -2296,6 +2381,7 @@ pub const CLIENT_HOOKS: &[(HookId, &str)] = &[(HookId::Visuals, "visuals"),
 (HookId::ClientTickPost, "client_tick_post"),
 (HookId::ClientTickPre, "client_tick_pre"),
 (HookId::ClosingSaveScreenDraw, "closing_save_screen_draw"),
+(HookId::CommandSuggestions, "command_suggestions"),
 (HookId::ComponentHover, "component_hover"),
 (HookId::ComputeCloudColor, "compute_cloud_color"),
 (HookId::ComputeFovModifier, "compute_fov_modifier"),
@@ -2319,6 +2405,7 @@ pub const CLIENT_HOOKS: &[(HookId, &str)] = &[(HookId::Visuals, "visuals"),
 (HookId::EntityOutlineRadius, "entity_outline_radius"),
 (HookId::ExportEnded, "export_ended"),
 (HookId::ExtractBlockScreenEffect, "extract_block_screen_effect"),
+(HookId::FirstPersonSwingDuration, "first_person_swing_duration"),
 (HookId::FlipFrame, "flip_frame"),
 (HookId::FluidTooltip, "fluid_tooltip"),
 (HookId::GatherEffectScreenTooltips, "gather_effect_screen_tooltips"),
@@ -2341,6 +2428,7 @@ pub const CLIENT_HOOKS: &[(HookId, &str)] = &[(HookId::Visuals, "visuals"),
 (HookId::ItemTooltip, "item_tooltip"),
 (HookId::KeyMappingPre, "key_mapping_pre"),
 (HookId::LeftClickEmpty, "left_click_empty"),
+(HookId::LevelLoadingScreen, "level_loading_screen"),
 (HookId::LevelLoadingStyle, "level_loading_style"),
 (HookId::LoadingOverlayStyle, "loading_overlay_style"),
 (HookId::LocalPlayerMoved, "local_player_moved"),
@@ -2353,6 +2441,7 @@ pub const CLIENT_HOOKS: &[(HookId, &str)] = &[(HookId::Visuals, "visuals"),
 (HookId::ModifyBakingResult, "modify_baking_result"),
 (HookId::MouseGrabPre, "mouse_grab_pre"),
 (HookId::MovementInput, "movement_input"),
+(HookId::MovementInputV2, "movement_input_v2"),
 (HookId::NauseaDistortionPre, "nausea_distortion_pre"),
 (HookId::NightVisionScale, "night_vision_scale"),
 (HookId::PlayBreakSound, "play_break_sound"),
@@ -2393,7 +2482,10 @@ pub const CLIENT_HOOKS: &[(HookId, &str)] = &[(HookId::Visuals, "visuals"),
 (HookId::RegisterSpriteSources, "register_sprite_sources"),
 (HookId::RegisterTextureAtlases, "register_texture_atlases"),
 (HookId::ReloadOverlay, "reload_overlay"),
+(HookId::ReloadOverlayV2, "reload_overlay_v2"),
 (HookId::RenderArm, "render_arm"),
+(HookId::RenderBlockEntityPost, "render_block_entity_post"),
+(HookId::RenderBlockEntityPre, "render_block_entity_pre"),
 (HookId::RenderEntityFlamesPre, "render_entity_flames_pre"),
 (HookId::RenderFirstPersonBody, "render_first_person_body"),
 (HookId::RenderFrame, "render_frame"),
@@ -2417,7 +2509,9 @@ pub const CLIENT_HOOKS: &[(HookId, &str)] = &[(HookId::Visuals, "visuals"),
 (HookId::RenderTooltipGatherComponents, "render_tooltip_gather_components"),
 (HookId::RenderTooltipPre, "render_tooltip_pre"),
 (HookId::RenderTooltipTexture, "render_tooltip_texture"),
+(HookId::RenderTooltipTransform, "render_tooltip_transform"),
 (HookId::RenderWeather, "render_weather"),
+(HookId::RenderWornAppearance, "render_worn_appearance"),
 (HookId::RenderWornEquipment, "render_worn_equipment"),
 (HookId::ReplayAdvanced, "replay_advanced"),
 (HookId::ReplayClosed, "replay_closed"),
@@ -2427,6 +2521,7 @@ pub const CLIENT_HOOKS: &[(HookId, &str)] = &[(HookId::Visuals, "visuals"),
 (HookId::RightClickEmpty, "right_click_empty"),
 (HookId::ScreenActionPre, "screen_action_pre"),
 (HookId::ScreenClosing, "screen_closing"),
+(HookId::ScreenControls, "screen_controls"),
 (HookId::ScreenDrawV2, "screen_draw_v2"),
 (HookId::ScreenExclusionAreas, "screen_exclusion_areas"),
 (HookId::ScreenFilesDropped, "screen_files_dropped"),
@@ -2446,6 +2541,7 @@ pub const CLIENT_HOOKS: &[(HookId, &str)] = &[(HookId::Visuals, "visuals"),
 (HookId::ScreenPreeditPre, "screen_preedit_pre"),
 (HookId::ScreenPreeditPost, "screen_preedit_post"),
 (HookId::ScreenRenderInventoryMobEffects, "screen_render_inventory_mob_effects"),
+(HookId::ScreenRecipeBookButtonPre, "screen_recipe_book_button_pre"),
 (HookId::ScreenRenderPre, "screen_render_pre"),
 (HookId::ScreenRenderBackground, "screen_render_background"),
 (HookId::ScreenRenderForeground, "screen_render_foreground"),
@@ -2455,6 +2551,8 @@ pub const CLIENT_HOOKS: &[(HookId, &str)] = &[(HookId::Visuals, "visuals"),
 (HookId::ScreenWidgets, "screen_widgets"),
 (HookId::Screenshot, "screenshot"),
 (HookId::ServerListRowDecorations, "server_list_row_decorations"),
+(HookId::ServerResourcePackPop, "server_resource_pack_pop"),
+(HookId::ServerResourcePackPush, "server_resource_pack_push"),
 (HookId::SetPlayerPose, "set_player_pose"),
 (HookId::ShouldCauseBlockBreakReset, "should_cause_block_break_reset"),
 (HookId::ShouldCauseReequipAnimation, "should_cause_reequip_animation"),
@@ -2489,10 +2587,10 @@ pub const CLIENT_HOOKS: &[(HookId, &str)] = &[(HookId::Visuals, "visuals"),
 #[doc(hidden)]
 #[derive(Clone, Copy, horizon_mod_api_macros::Wire)]
 pub struct Listener { pub hook: Option<HookId>, pub priority: i32, pub receive_cancelled: bool }
-/// The hooks kept beside the wider one that took over their name: a mod that has both hears
+/// Hook pairs where a mod that subscribes to both hears
 /// the second only.
-pub(crate) const REPLACED: &[(HookId, HookId)] = &[(HookId::NeighborChanged, HookId::NeighborChangedV2),(HookId::UseAnimation, HookId::UseAnimationV2),];
-pub(crate) const HOOK_COUNT: usize = 966;
+pub(crate) const REPLACED: &[(HookId, HookId)] = &[(HookId::CriticalHit, HookId::CriticalHitV2),(HookId::MovementInput, HookId::MovementInputV2),(HookId::NeighborChanged, HookId::NeighborChangedV2),(HookId::UseAnimation, HookId::UseAnimationV2),];
+pub(crate) const HOOK_COUNT: usize = 1001;
 /// Each hook's native function, in `HookId` order: a mixin on one makes the hook listened.
 #[allow(dead_code)]
 pub(crate) const HOOK_TARGETS: [&str; HOOK_COUNT] = ["horizon_client::game::native_hooks::base::Game<'_>::native_visuals",
@@ -2878,6 +2976,7 @@ pub(crate) const HOOK_TARGETS: [&str; HOOK_COUNT] = ["horizon_client::game::nati
 "horizon_client::game::native_hooks::armor_hurt::Game<'_>::native_armor_hurt",
 "horizon_client::game::native_hooks::armor_stand_manipulated::Game<'_>::native_armor_stand_manipulated",
 "horizon_client::game::native_hooks::arrow_nock::Game<'_>::native_arrow_nock",
+"horizon_client::game::native_hooks::attachment_changed::Game<'_>::native_attachment_changed",
 "horizon_client::game::native_hooks::baby_entity_spawn::Game<'_>::native_baby_entity_spawn",
 "horizon_client_render::mod_model_loaders::native_bake_model_loader",
 "horizon_client::game::native_hooks::beacon_color_multiplier::Game<'_>::native_beacon_color_multiplier",
@@ -2888,11 +2987,13 @@ pub(crate) const HOOK_TARGETS: [&str; HOOK_COUNT] = ["horizon_client::game::nati
 "horizon_client::game::native_hooks::block_entity_client_tick::Game<'_>::native_block_entity_client_tick",
 "horizon_client::game::native_hooks::block_entity_client_tick::Game<'_>::native_block_entity_client_ticks",
 "horizon_client::game::native_hooks::block_entity_data_received::Game<'_>::native_block_entity_data_received",
+"horizon_client::game::native_hooks::block_entity_event::Game<'_>::native_block_entity_event",
 "horizon_client::game::native_hooks::block_entity_on_load::Game<'_>::native_block_entity_on_load",
 "horizon_client::game::native_hooks::block_entity_scene_tick::Game<'_>::native_block_entity_scene_tick",
 "horizon_client::game::native_hooks::block_entity_tick::Game<'_>::native_block_entity_tick_post",
 "horizon_client::game::native_hooks::block_entity_type_add_blocks::Game<'_>::native_block_entity_type_add_blocks",
 "horizon_client::game::native_hooks::block_entity_view_distance::Game<'_>::native_block_entity_view_distance",
+"horizon_client::game::native_hooks::block_event::Game<'_>::native_block_event",
 "horizon_client_lib::motion::surface::native_block_jump_factor",
 "horizon_client_lib::motion::surface::native_block_speed_factor",
 "horizon_client::game::native_hooks::block_grow_feature::GameLevel<'_>::native_block_grow_feature",
@@ -2922,6 +3023,7 @@ pub(crate) const HOOK_TARGETS: [&str; HOOK_COUNT] = ["horizon_client::game::nati
 "horizon_client::game::native_hooks::camera_type::Game<'_>::native_camera_type_cycle",
 "horizon_client::game::native_hooks::can_be_connected_to::GameLevel<'_>::native_can_be_connected_to",
 "horizon_client::game::native_hooks::can_be_hydrated::GameLevel<'_>::native_can_be_hydrated",
+"horizon_client::game::native_hooks::can_be_replaced::LevelView<'_>::native_can_be_replaced",
 "horizon_client::game::native_hooks::can_continue_sleeping::Game<'_>::native_can_continue_sleeping",
 "horizon_client::game::native_hooks::can_drop_from_explosion::GameLevel<'_>::native_can_drop_from_explosion",
 "horizon_client::game::native_hooks::can_eat_v2::Game<'_>::native_can_eat_v2",
@@ -2949,11 +3051,15 @@ pub(crate) const HOOK_TARGETS: [&str; HOOK_COUNT] = ["horizon_client::game::nati
 "horizon_client::game::native_hooks::client_break_progress::Game<'_>::native_client_break_progress",
 "horizon_client::game::native_hooks::client_chat::Game<'_>::native_client_chat",
 "horizon_client::game::native_hooks::client_chat_clear::Game<'_>::native_client_chat_clear",
+"horizon_client::game::native_hooks::client_chat_display::Game<'_>::native_client_chat_display",
 "horizon_client::game::native_hooks::client_chat_received::Game<'_>::native_client_chat_received",
 "horizon_client::game::native_hooks::client_chunk_load::Game<'_>::native_client_chunk_load",
 "horizon_client::game::native_hooks::client_chunk_unload::Game<'_>::native_client_chunk_unload",
 "horizon_client::game::native_hooks::client_click_input::Game<'_>::native_client_click_input",
+"horizon_client::game::native_hooks::client_connect_pre::Game<'_>::native_client_connect_pre",
 "horizon_client::game::native_hooks::client_connection_init::Game<'_>::native_client_connection_init",
+"horizon_client::game::native_hooks::client_crosshair::Game<'_>::native_client_crosshair",
+"horizon_client::game::native_hooks::client_entity_leave::Game<'_>::native_client_entity_leave",
 "horizon_client::game::native_hooks::client_http_response::Game<'_>::native_client_http_response",
 "horizon_client::game::native_hooks::client_information_updated::Game<'_>::native_client_information_updated",
 "horizon_client::game::native_hooks::client_level_event::Game<'_>::native_client_level_event",
@@ -2987,6 +3093,7 @@ pub(crate) const HOOK_TARGETS: [&str; HOOK_COUNT] = ["horizon_client::game::nati
 "horizon_client::game::native_hooks::clone_item_stack::Game<'_>::native_clone_item_stack",
 "horizon_client::game::native_hooks::closing_save_screen_draw::Game<'_>::native_closing_save_screen_draw",
 "horizon_client::game::native_hooks::command_block_modification_limit::Game<'_>::native_command_block_modification_limit",
+"horizon_client::game::native_hooks::command_suggestions::Game<'_>::native_command_suggestions",
 "horizon_client::game::native_hooks::component_hover::Game<'_>::native_component_hover",
 "horizon_client::game::native_hooks::compute_cloud_color::Game<'_>::native_compute_cloud_color",
 "horizon_client::game::native_hooks::compute_fov_modifier::Game<'_>::native_compute_fov_modifier",
@@ -3009,6 +3116,7 @@ pub(crate) const HOOK_TARGETS: [&str; HOOK_COUNT] = ["horizon_client::game::nati
 "horizon_client::game::native_hooks::create_skull_models::Game<'_>::native_create_skull_models",
 "horizon_client::game::native_hooks::create_spawn_position::Game<'_>::native_create_spawn_position",
 "horizon_client::game::native_hooks::creator_mod_id::Game<'_>::native_creator_mod_id",
+"horizon_client::game::native_hooks::critical_hit_v2::Game<'_>::native_critical_hit_v2",
 "horizon_client::game::native_hooks::crop_grow::GameLevel<'_>::native_crop_grow_pre",
 "horizon_client::game::native_hooks::crop_grow::GameLevel<'_>::native_crop_grow_post",
 "horizon_client::game::native_hooks::custom_click_action::Game<'_>::native_custom_click_action",
@@ -3050,6 +3158,7 @@ pub(crate) const HOOK_TARGETS: [&str; HOOK_COUNT] = ["horizon_client::game::nati
 "horizon_client::game::native_hooks::entity_entering_section::Game<'_>::native_entity_entering_section",
 "horizon_client::game::native_hooks::entity_event_received::Game<'_>::native_entity_event_received",
 "horizon_client::game::native_hooks::entity_footstep::Game<'_>::native_entity_footstep",
+"horizon_client_lib::entity_rules::native_entity_gravity",
 "horizon_client::game::native_hooks::entity_inside::HitLevel<'_>::native_entity_inside",
 "horizon_client::game::native_hooks::entity_interact_specific::Game<'_>::native_entity_interact_specific",
 "horizon_client::game::native_hooks::entity_invulnerability_check::HitLevel<'_>::native_entity_invulnerability_check",
@@ -3072,8 +3181,11 @@ pub(crate) const HOOK_TARGETS: [&str; HOOK_COUNT] = ["horizon_client::game::nati
 "horizon_client::game::native_hooks::falling_tick::Game<'_>::native_falling_tick",
 "horizon_client_lib::landing::native_farmland_trample",
 "horizon_client::game::native_hooks::finalize_spawn::Game<'_>::native_finalize_spawn",
+"horizon_client::game::native_hooks::first_person_swing_duration::Game<'_>::native_first_person_swing_duration",
+"horizon_client::game::native_hooks::fishing_medium::Game<'_>::native_fishing_medium",
 "horizon_client::game::native_hooks::flip_frame::Game<'_>::native_flip_frame",
 "horizon_client_lib::motion::native_fluid_flow",
+"horizon_client::game::native_hooks::fluid_tick::GameLevel<'_>::native_fluid_gravity",
 "horizon_client::game::native_hooks::fluid_place_block::GameLevel<'_>::native_fluid_place_block",
 "horizon_client::game::native_hooks::fluid_rules::GameLevel<'_>::native_fluid_rules",
 "horizon_client::game::native_hooks::fluid_tick::GameLevel<'_>::native_fluid_tick",
@@ -3113,6 +3225,7 @@ pub(crate) const HOOK_TARGETS: [&str; HOOK_COUNT] = ["horizon_client::game::nati
 "mod_api::item::item_attributes::native_item_attribute_modifier",
 "horizon_client::game::native_hooks::item_can_glide::Game<'_>::native_item_can_glide",
 "horizon_client::game::native_hooks::item_count_text::Game<'_>::native_item_count_text",
+"horizon_client::game::native_hooks::item_despawn_pre::Game<'_>::native_item_despawn_pre",
 "horizon_client::game::native_hooks::item_fished::Game<'_>::native_item_fished",
 "horizon_client::game::native_hooks::item_glide_tick::Game<'_>::native_item_glide_tick",
 "horizon_client::game::native_hooks::item_icon_draw::Game<'_>::native_item_icon_draw",
@@ -3132,6 +3245,7 @@ pub(crate) const HOOK_TARGETS: [&str; HOOK_COUNT] = ["horizon_client::game::nati
 "horizon_client::game::native_hooks::item_toss::Game<'_>::native_item_toss",
 "horizon_client::game::native_hooks::key_mapping_pre::Game<'_>::native_key_mapping_pre",
 "horizon_client::game::native_hooks::left_click_empty::Game<'_>::native_left_click_empty",
+"horizon_client::game::native_hooks::level_loading_screen::Game<'_>::native_level_loading_screen",
 "horizon_client::game::native_hooks::level_loading_style::Game<'_>::native_level_loading_style",
 "horizon_client::game::native_hooks::level_save::Game<'_>::native_level_save",
 "horizon_client::game::native_hooks::level_sounds::Game<'_>::native_play_level_sound_at_position",
@@ -3170,6 +3284,7 @@ pub(crate) const HOOK_TARGETS: [&str; HOOK_COUNT] = ["horizon_client::game::nati
 "horizon_client::game::native_hooks::menu_button_valid::Game<'_>::native_menu_button_valid",
 "horizon_client::game::native_hooks::menu_extra_data::Game<'_>::native_menu_extra_data",
 "horizon_client::game::native_hooks::menu_links::Game<'_>::native_menu_links",
+"horizon_client::game::native_hooks::menu_quick_move_v2::Game<'_>::native_menu_quick_move_v2",
 "horizon_client::game::native_hooks::menu_screen::Game<'_>::native_menu_screen",
 "horizon_client::game::native_hooks::menu_screen::Game<'_>::native_menu_screen_click",
 "horizon_client::game::native_hooks::menu_screen::Game<'_>::native_menu_screen_draw",
@@ -3179,6 +3294,7 @@ pub(crate) const HOOK_TARGETS: [&str; HOOK_COUNT] = ["horizon_client::game::nati
 "horizon_client::game::native_hooks::menu_slot_take::Game<'_>::native_menu_slot_take",
 "horizon_client_lib::lan::menu::native_menu_still_valid",
 "horizon_client::game::native_hooks::menu_transfer::Game<'_>::native_menu_transfer",
+"horizon_client::game::native_hooks::merchant_offers_rolled::Game<'_>::native_merchant_offers_rolled",
 "horizon_client::game::native_hooks::minecart_pass::Game<'_>::native_minecart_pass",
 "mod_api::world::rotation::native_mirror",
 "horizon_client::game::native_hooks::living_change_target::NativeHookHost<'_>::native_mob_despawn",
@@ -3201,6 +3317,7 @@ pub(crate) const HOOK_TARGETS: [&str; HOOK_COUNT] = ["horizon_client::game::nati
 "horizon_client_render::models::catalog::baking_result::native_modify_baking_result",
 "horizon_client::game::native_hooks::mouse_grab_pre::Game<'_>::native_mouse_grab_pre",
 "horizon_client::game::native_hooks::movement_input::Game<'_>::native_movement_input",
+"horizon_client::game::native_hooks::movement_input_v2::Game<'_>::native_movement_input_v2",
 "horizon_client::game::native_hooks::native_note_block_change::GameLevel<'_>::native_note_block_change",
 "horizon_client::game::native_hooks::native_potential_spawns::Game<'_>::native_potential_spawns",
 "horizon_client::game::native_hooks::native_village_siege::Game<'_>::native_village_siege",
@@ -3232,6 +3349,7 @@ pub(crate) const HOOK_TARGETS: [&str; HOOK_COUNT] = ["horizon_client::game::nati
 "horizon_client::game::native_hooks::base::GameLevel<'_>::native_placement_context",
 "horizon_client::game::native_hooks::play_break_sound::Game<'_>::native_play_break_sound",
 "horizon_client::game::native_hooks::play_hit_sound::Game<'_>::native_play_hit_sound",
+"horizon_client::game::native_hooks::player_advancement_effects::Game<'_>::native_player_advancement_effects",
 "horizon_client::game::native_hooks::base::Game<'_>::native_player_air_right_click",
 "horizon_client::game::native_hooks::player_break_speed::Game<'_>::native_player_break_speed",
 "horizon_client::game::native_hooks::player_brewed_potion::Game<'_>::native_player_brewed_potion",
@@ -3255,6 +3373,7 @@ pub(crate) const HOOK_TARGETS: [&str; HOOK_COUNT] = ["horizon_client::game::nati
 "horizon_client_lib::move_gate::native_player_move_check",
 "horizon_client::game::native_hooks::player_move_packet::Game<'_>::native_player_move_packet",
 "horizon_client_lib::lan::hub::native_player_name_format",
+"horizon_client::game::native_hooks::player_open_sign_pre::Game<'_>::native_player_open_sign_pre",
 "horizon_client::game::native_hooks::player_passage_cross::Game<'_>::native_player_passage_cross",
 "horizon_client::game::native_hooks::player_pong::Game<'_>::native_player_pong",
 "horizon_client::game::native_hooks::player_set_spawn::Game<'_>::native_player_set_spawn",
@@ -3264,6 +3383,7 @@ pub(crate) const HOOK_TARGETS: [&str; HOOK_COUNT] = ["horizon_client::game::nati
 "horizon_client::game::native_hooks::player_start_spectating_entity::Game<'_>::native_player_start_spectating_entity",
 "horizon_client_lib::motion::native_player_stays_on_ground_surface",
 "horizon_client_lib::lan::hub::native_player_tab_list_name_format",
+"horizon_client::game::native_hooks::player_take_lectern_book_pre::Game<'_>::native_player_take_lectern_book_pre",
 "horizon_client::game::native_hooks::player_teleport_cause::Game<'_>::native_player_teleport_cause",
 "horizon_client::game::native_hooks::player_turn::Game<'_>::native_player_turn",
 "horizon_client::game::native_hooks::player_xp_change::Game<'_>::native_player_xp_change",
@@ -3327,8 +3447,11 @@ pub(crate) const HOOK_TARGETS: [&str; HOOK_COUNT] = ["horizon_client::game::nati
 "horizon_client::game::native_hooks::register_villager_types::Game<'_>::native_register_villager_types",
 "horizon_client::game::native_hooks::registered_player_command::Game<'_>::native_registered_player_command",
 "horizon_client::game::native_hooks::reload_overlay::Game<'_>::native_reload_overlay",
+"horizon_client::game::native_hooks::reload_overlay_v2::Game<'_>::native_reload_overlay_v2",
 "horizon_client::game::native_hooks::remove_block::GameLevel<'_>::native_remove_block",
 "horizon_client::game::native_hooks::render_arm::Game<'_>::native_render_arm",
+"horizon_client::game::native_hooks::render_block_entity::Game<'_>::native_render_block_entity_post",
+"horizon_client::game::native_hooks::render_block_entity::Game<'_>::native_render_block_entity_pre",
 "horizon_client::game::native_hooks::render_entity_flames_pre::Game<'_>::native_render_entity_flames_pre",
 "horizon_client::game::native_hooks::render_first_person_body::Game<'_>::native_render_first_person_body",
 "horizon_client::game::native_hooks::render_frame::Game<'_>::native_render_frame",
@@ -3352,7 +3475,9 @@ pub(crate) const HOOK_TARGETS: [&str; HOOK_COUNT] = ["horizon_client::game::nati
 "horizon_client::game::native_hooks::render_tooltip_gather_components::Game<'_>::native_render_tooltip_gather_components",
 "horizon_client::game::native_hooks::render_tooltip_pre::Game<'_>::native_render_tooltip_pre",
 "horizon_client::game::native_hooks::render_tooltip_texture::Game<'_>::native_render_tooltip_texture",
+"horizon_client::game::native_hooks::render_tooltip_transform::Game<'_>::native_render_tooltip_transform",
 "horizon_client::game::native_hooks::render_weather::Game<'_>::native_render_weather",
+"horizon_client::game::native_hooks::render_worn_appearance::Game<'_>::native_render_worn_appearance",
 "horizon_client::game::native_hooks::render_worn_equipment::Game<'_>::native_render_worn_equipment",
 "horizon_client::game::native_hooks::base::Game<'_>::native_replace_vanilla_commands",
 "horizon_client::game::native_hooks::replay_advanced::Game<'_>::native_replay_advanced",
@@ -3367,6 +3492,7 @@ pub(crate) const HOOK_TARGETS: [&str; HOOK_COUNT] = ["horizon_client::game::nati
 "horizon_client::game::native_hooks::scheduled_task::Game<'_>::native_scheduled_task",
 "horizon_client::game::native_hooks::screen_action_pre::Game<'_>::native_screen_action_pre",
 "horizon_client::game::native_hooks::screen_closing::Game<'_>::native_screen_closing",
+"horizon_client::game::native_hooks::screen_controls::Game<'_>::native_screen_controls",
 "horizon_client::game::native_hooks::base::Game<'_>::native_screen_draw_v2",
 "horizon_client::game::native_hooks::screen_exclusion_areas::Game<'_>::native_screen_exclusion_areas",
 "horizon_client::game::native_hooks::screen_files_dropped::Game<'_>::native_screen_files_dropped",
@@ -3386,6 +3512,7 @@ pub(crate) const HOOK_TARGETS: [&str; HOOK_COUNT] = ["horizon_client::game::nati
 "horizon_client::game::native_hooks::screen_preedit_effects::Game<'_>::native_screen_preedit_pre",
 "horizon_client::game::native_hooks::screen_preedit_effects::Game<'_>::native_screen_preedit_post",
 "horizon_client::game::native_hooks::screen_preedit_effects::Game<'_>::native_screen_render_inventory_mob_effects",
+"horizon_client::game::native_hooks::screen_render_stages::Game<'_>::native_screen_recipe_book_button_pre",
 "horizon_client::game::native_hooks::screen_render_stages::Game<'_>::native_screen_render_pre",
 "horizon_client::game::native_hooks::screen_render_stages::Game<'_>::native_screen_render_background",
 "horizon_client::game::native_hooks::screen_render_stages::Game<'_>::native_screen_render_foreground",
@@ -3399,6 +3526,8 @@ pub(crate) const HOOK_TARGETS: [&str; HOOK_COUNT] = ["horizon_client::game::nati
 "horizon_client::game::native_hooks::server_list_ping::Game<'_>::native_server_list_ping",
 "horizon_client::game::native_hooks::server_list_row_decorations::Game<'_>::native_server_list_row_decorations",
 "horizon_client::game::native_hooks::server_packet::Game<'_>::native_server_packet",
+"horizon_client::game::native_hooks::server_resource_pack_pop::Game<'_>::native_server_resource_pack_pop",
+"horizon_client::game::native_hooks::server_resource_pack_push::Game<'_>::native_server_resource_pack_push",
 "horizon_client::game::native_hooks::server_tick_rate_changed::Game<'_>::native_server_tick_rate_changed",
 "horizon_client::game::native_hooks::serverbound_packet::Game<'_>::native_serverbound_packet",
 "horizon_client::game::native_hooks::set_placed_by::Game<'_>::native_set_placed_by",
@@ -3428,6 +3557,7 @@ pub(crate) const HOOK_TARGETS: [&str; HOOK_COUNT] = ["horizon_client::game::nati
 "horizon_client::game::native_hooks::state_at_viewpoint::Game<'_>::native_state_at_viewpoint",
 "horizon_client::game::native_hooks::stateful_block_entity::Game<'_>::native_stateful_block_entity",
 "horizon_client::game::native_hooks::station_closing::Game<'_>::native_station_closing",
+"horizon_client::game::native_hooks::step_on::Game<'_>::native_step_on",
 "horizon_client::game::native_hooks::structure_block_size_limit::Game<'_>::native_structure_block_size_limit",
 "horizon_client::game::native_hooks::structure_grow::GameLevel<'_>::native_structure_grow",
 "horizon_client::game::native_hooks::submit_custom_geometry::Game<'_>::native_submit_custom_geometry",
@@ -3449,6 +3579,7 @@ pub(crate) const HOOK_TARGETS: [&str; HOOK_COUNT] = ["horizon_client::game::nati
 "horizon_client::game::native_hooks::base::Game<'_>::native_vanilla_block_shapes",
 "horizon_client::game::native_hooks::vanilla_game_event::Game<'_>::native_vanilla_game_event",
 "horizon_client::game::native_hooks::viewed_level_sound::Game<'_>::native_viewed_level_sound",
+"horizon_client::game::native_hooks::villager_restock::Game<'_>::native_villager_restock",
 "horizon_client::game::native_hooks::block_entity_neighbors::GameLevel<'_>::native_weak_changes",
 "horizon_client::game::native_hooks::websocket_event::Game<'_>::native_websocket_event",
 "horizon_client::game::native_hooks::whisper_recipient::Game<'_>::native_whisper_recipient",
@@ -3459,7 +3590,9 @@ pub(crate) const HOOK_TARGETS: [&str; HOOK_COUNT] = ["horizon_client::game::nati
 "horizon_client::game::native_hooks::xp_repair_ratio::Game<'_>::native_xp_repair_ratio",
 "horizon_client::game::native_hooks::block_entity_collect_components::Game<'_>::native_block_entity_collect_components",
 "horizon_client::game::native_hooks::hud_status_layout::Game<'_>::native_hud_status_layout",
+"horizon_client::game::native_hooks::item_entity_merge::Game<'_>::native_item_entity_merge",
 "horizon_client::game::native_hooks::register_hud_elements::Game<'_>::native_register_hud_elements",
+"horizon_client_lib::motion::native_ridden_travel",
 "horizon_client::game::native_hooks::minimap_markers::Game<'_>::native_minimap_markers",
 ];
 /// The hooks a trait mod implements: one method per catalog hook, each documented from its `doc` field.
@@ -3467,6 +3600,7 @@ pub(crate) const HOOK_TARGETS: [&str; HOOK_COUNT] = ["horizon_client::game::nati
 pub trait Hooks: std::any::Any + Send + Sync {
 #[doc(hidden)] fn subscribed(&self) -> &'static [Option<HookId>];
 #[doc(hidden)] fn listeners(&self) -> &'static [Listener] { &[] }
+#[doc(hidden)] fn client_packet_body_packets(&self) -> Option<&[String]> { None }
 #[doc(hidden)] fn serverbound_packet_body_packets(&self) -> Option<&'static [&'static str]> { None }
 /// Once, at startup: attach this mod's parts (`let shaft = r.block_key("mymod:shaft"); r.block_part(shaft, Shaft)`).
 fn register(&self, r: &mut dyn Registrar, cx: &RegistrationContext) { let _ = (r, cx); }
@@ -5322,7 +5456,8 @@ fn creeper_power(&self, host: &mut dyn ServerHost, event: &mut CreeperPowerEvent
 /// particles); `damage_multiplier` starts at 1.5 for vanilla's critical and
 /// 1.0 otherwise, and scales the damage only while `critical` ends true. Not fired for a
 /// target that is no living entity (a dragon part) or when the hit does
-/// no damage. Fires on the Game that runs the attack.
+/// no damage. Server only, before `critical_hit_v2`. A mod that also
+/// subscribes to `critical_hit_v2` hears only that hook.
 /// Side: server.
 fn critical_hit(&self, host: &mut dyn ServerHost, event: &mut CriticalHitEvent<'_>) { let _ = host;let _ = event;  }
 /// The server's difficulty changed, from `from` to `to` (`peaceful`,
@@ -5788,7 +5923,8 @@ fn player_destroy_item(&self, host: &mut dyn ServerHost, event: &mut PlayerDestr
 /// (`FishingRodItem.use` throwing the bobber), 1 a fish biting
 /// (`FishingHook.catchingFish`), 2 the reel-in of a bite, which gives the
 /// catch, 3 the reel-in with nothing on the line, 4 the reel-in of a
-/// bobber hooked to an entity or item (like Bukkit's `PlayerFishEvent`;
+/// bobber hooked to an entity or item. In state 4, read `PlayerRef::fishing_hook`
+/// and `FishingHookRef::hooked_in` before deciding whether to cancel (like Bukkit's `PlayerFishEvent`;
 /// NeoForge's `ItemFishedEvent` is later, in `FishingHook.retrieve`). Set `cancel` on the cast and nothing
 /// is thrown; on a bite the fish gets away and the wait starts over; on
 /// a reel-in (2 to 4) nothing happens, the bobber stays out and the rod
@@ -6253,8 +6389,9 @@ fn player_stop_using_item(&self, host: &mut dyn ServerHost, event: &mut PlayerSt
 /// Server-side.
 /// Side: server.
 fn player_swap_with_equipment_slot(&self, host: &mut dyn ServerHost, event: &mut PlayerSwapWithEquipmentSlotEvent<'_>) { let _ = host;let _ = event;  }
-/// A server player is about to travel through an End gateway at `gateway`. Set `cancel` to leave
-/// them at the entrance; the gateway is not consumed and its cooldown does not start. Server-side.
+/// A server player is about to travel through an End gateway at `gateway`. Read
+/// `LevelRef::end_gateway_target` on the player's level for the exit or search start.
+/// Set `cancel` to leave them at the entrance without starting the cooldown. Server-side.
 /// Side: server.
 ///
 /// Return `Flow::Cancel` to take it: this sets `cancel`, and later mods are skipped unless they
@@ -6765,6 +6902,21 @@ fn armor_stand_manipulated(&self, host: &mut dyn ServerHost, event: &mut ArmorSt
 /// listen with `#[listener(receive_cancelled)]`; those see `event.cancelled` and may set it back to
 /// `false`.
 fn arrow_nock(&self, host: &mut dyn ServerHost, event: &mut ArrowNockEvent<'_>) -> Flow { let _ = host;let _ = event; Flow::Continue }
+/// An attachment on `holder` was written or removed. Only the mod `mod_id`
+/// that owns `namespace` hears it. Match `namespace` and `name` against your
+/// attachment type and use its `get_existing` to read the new value or
+/// detect removal without inserting a default.
+///
+/// The server reports sets, default insertions and removals at the level's
+/// next attachment flush, once per surviving holder and key. Rolled-back
+/// writes, lazy decoding and explicit resends don't count. Writes inside
+/// this hook still sync but don't trigger another server notification.
+///
+/// The client reports each key applied by a sync message, including a key
+/// dropped by a replacement snapshot, after the whole message is visible.
+/// Local edits to the client's copy don't trigger the hook.
+/// Side: both.
+fn attachment_changed(&self, host: HostSide, event: &mut AttachmentChangedEvent<'_>) { let _ = host;let _ = event;  }
 /// Two animals bred and a baby is about to be made (NeoForge's
 /// `BabyEntitySpawnEvent`, vanilla's `Animal.spawnChildFromBreeding`):
 /// `parent` and `partner` are entity ids, `player` and `player_entity_id`
@@ -7214,6 +7366,18 @@ fn client_chat(&self, host: &mut dyn ClientHost, event: &mut ClientChatEvent<'_>
 /// listen with `#[listener(receive_cancelled)]`; those see `event.cancelled` and may set it back to
 /// `false`.
 fn client_chat_clear(&self, host: &mut dyn ClientHost, event: &mut ClientChatClearEvent) -> Flow { let _ = host;let _ = event; Flow::Continue }
+/// How one retained chat message is shown: asked before the chat is drawn, once for each
+/// message when it is added and again when it is replaced, repeated or deleted, and for
+/// every message after `refresh_chat_display`. `id`, `added` and `text` are as
+/// `client_chat_messages` reads them; `display` starts as the message is stored, and a
+/// later listener sees what an earlier one set. Set `hidden`, `repeats`, `text` or `tint`.
+/// The history, the log and what `client_chat_received` saw are not changed, so showing a
+/// message as stored again brings it back.
+/// Client-side.
+/// Side: client.
+///
+/// Every mod gets `event.display` in order and may add, change or remove display.
+fn client_chat_display(&self, host: &dyn ClientHost, event: &mut ClientChatDisplayEvent<'_>) { let _ = host;let _ = event;  }
 /// NeoForge's `ClientChatReceivedEvent`: a chat line from the server is
 /// about to show, once Chat Delay lets it through. `system` is a system
 /// message (`ClientChatReceivedEvent.System`), shown in the action bar
@@ -7280,6 +7444,23 @@ fn client_chunk_unload(&self, host: &mut dyn ClientHost, event: &mut ClientChunk
 ///
 /// Return `Some` to set `input`; the first mod returning `Some` wins.
 fn client_click_input(&self, host: &mut dyn ClientHost, event: &mut ClientClickInputEvent) -> Option < ClickInput > { let _ = host;let _ = event; None }
+/// The client is about to join a server (`ConnectScreen.startConnecting`).
+/// Runs once per attempt, before the connector starts, even if resolving
+/// the address or logging in will fail. This includes Direct Connection,
+/// saved servers, LAN, quick play, retries and transfers. Server list
+/// status pings and local connections to the integrated server skip it.
+///
+/// `address` is the chosen address with friend-invite secrets redacted.
+/// `name` is the selected server's display name, omitted for invites. Each
+/// listener sees the original target. Only cancellation is written back.
+/// Return `Flow::Cancel` to stay on the current menu. A transfer has
+/// already lost the old connection, so cancelling it leaves the server.
+/// Side: client.
+///
+/// Return `Flow::Cancel` to take it: this sets `cancel`, and later mods are skipped unless they
+/// listen with `#[listener(receive_cancelled)]`; those see `event.cancelled` and may set it back to
+/// `false`.
+fn client_connect_pre(&self, host: &dyn ClientHost, event: &mut ClientConnectPreEvent<'_>) -> Flow { let _ = host;let _ = event; Flow::Continue }
 /// A client connection finished configuration and its play handler is
 /// initialized (Fabric's `ClientPlayConnectionEvents.INIT`): before the
 /// play login is accepted, so before `client_player_logging_in`
@@ -7296,6 +7477,47 @@ fn client_click_input(&self, host: &mut dyn ClientHost, event: &mut ClientClickI
 /// yet for this connection.
 /// Side: client.
 fn client_connection_init(&self, host: &mut dyn ClientHost, event: &mut ClientConnectionInitEvent) { let _ = host;let _ = event;  }
+/// The game picked what the crosshair is on (`Minecraft.pick`, `Minecraft.hitResult`).
+/// `target` is its pick, `None` for a miss; replace or clear it to aim at something else.
+/// `block` is the block in reach the view meets, an entity in front of it or not, and
+/// `entity` the nearest entity along the view, behind a block or not, as far as the longer
+/// of the block and entity reach: past its own reach an entity still hides the block behind
+/// it, which makes `target` a miss.
+///
+/// Attacks, mining, using an item, placing, the middle click, the block outline, the attack
+/// indicator and `crosshair_target` follow the answer. An item that looks along the view by
+/// itself, as a bucket or a brush does, doesn't, and neither does a spear's jab. While an answer
+/// holds, `ClientTargeting::entity` waits. Asked at each tick's pick, before its clicks, and
+/// on each frame before the outline; an answer lasts until the next question, so give it
+/// each time. Not asked while the camera is on another entity.
+///
+/// The game checks an answer and keeps its own pick if it can't be aimed at: a block has to
+/// be loaded, not air, hit on one face by a point within a block of its centre on each axis and
+/// within the block reach; an entity has to be one the crosshair can pick, by a straight line from the eyes to
+/// the given point on it within the entity reach. Blocks in between don't matter. The state
+/// in a block target isn't read. The server still checks every click by its own rules.
+/// Client-side.
+/// Side: client.
+///
+/// Every mod gets `event.target` in order and may add, change or remove target.
+fn client_crosshair(&self, host: &mut dyn ClientHost, event: &mut ClientCrosshairEvent<'_>) { let _ = host;let _ = event;  }
+/// An entity the server showed this client is leaving the client's level (vanilla's
+/// `ClientLevel.removeEntity`), other players included: the counterpart of
+/// [`entity_constructing`](Self::entity_constructing) on a client. Told once for each, just
+/// before the client lets go of it, so `entity` still answers every read and its attachments
+/// are still there; after the call the handle no longer names this entity. A server can
+/// use its id again (at once with `Replaced`), so keep `uuid` for later, not the handle.
+/// `kind` is its type (`minecraft:zombie`), `uuid` its UUID and `position` where the client
+/// last had it. `reason` is what the client knows ([`ClientEntityLeaveReason`]): a server says an entity is gone,
+/// not whether it died, was picked up or went out of view.
+///
+/// When the whole level goes, it is told for every entity in it, by id, before
+/// `client_chunk_unload` and `client_level_unload`, and on leaving a server or world after
+/// `client_player_logging_out`. Not told for this client's own player. A primed TNT that goes
+/// off or a trident back in its owner's hand is gone from the client a moment before the
+/// server says so: it is told then, with the last position the server gave. Client-side.
+/// Side: client.
+fn client_entity_leave(&self, host: &mut dyn ClientHost, event: &mut ClientEntityLeaveEvent<'_>) { let _ = host;let _ = event;  }
 /// A request the mod made with `http_get` or `http_get_with_limit` on a client is answered, at the start of a later client tick than
 /// the one it was made in; a tick hands over a bounded batch. `ticket` is the value `http_get` returned,
 /// `token` the value it was given and `outcome` the response (any status, with its whole body) or why there is
@@ -7389,9 +7611,11 @@ fn client_mining_predict(&self, host: &dyn ClientHost, event: &mut ClientMiningP
 fn client_packet(&self, host: &mut dyn ClientHost, event: &mut ClientPacketEvent<'_>) { let _ = host;let _ = event;  }
 /// The bytes of a play packet from the server, right after `client_packet` heard the
 /// same packet: `packet` is the same read-only view and `body` its bytes after the
-/// packet id, in the wire format of the protocol version the client speaks. Every
-/// packet `client_packet` hears is offered, chunk and forget packets included, in
-/// the order the server sent them. `body` is the game's re-encoding of the decoded
+/// packet id, in the wire format of the protocol version the client speaks.
+/// `#[listener(packets = ["ping", "minecraft:player_position"])]` selects packet
+/// type ids. By default the listener hears every packet `client_packet` hears,
+/// including chunk and forget packets, in the order the server sent them.
+/// `body` is the game's re-encoding of the decoded
 /// packet: equal in meaning to what the server wrote, not always byte for byte (a
 /// boolean sent as 2 reads back as 1). Read-only: the game handles the packet as it
 /// would without the mod, and a change to `body` is not handled. Client-side, on any
@@ -7625,6 +7849,24 @@ fn closing_save_screen_draw(&self, host: &dyn ClientHost, event: &mut ClosingSav
 ///
 /// Return `Some` to set `limit`; the first mod returning `Some` wins.
 fn command_block_modification_limit(&self, host: &mut dyn ServerHost, event: &mut CommandBlockModificationLimitEvent) -> Option < i32 > { let _ = host;let _ = event; None }
+/// Completions for a command being typed, in the chat box or a command block's, the server's
+/// commands included: add to the list, and describe what is in it. Asked each time the list
+/// for the text is complete: at once for what the client completes itself, when the server
+/// answers for what only it can complete. It is not asked when that answer never comes, or
+/// for text that isn't a command. Nothing is sent to the server for it.
+///
+/// `input` is the box's whole text, `start` and `cursor` byte offsets into it: the word being
+/// completed and the cursor. `offered` is the list so far. Push to `completions`: a
+/// [`Suggestion`](crate::Suggestion) replaces its `range` of `input`, normally
+/// `(start, cursor)`. One that writes what an offered one writes adds nothing and gives that
+/// one its `tooltip`, shown as vanilla shows a server's, over the entry the mouse is on. A
+/// range that ends past the cursor or cuts a character is left out. The game does not filter
+/// by what is typed, so push only what fits it. In the chat box, picking one fires
+/// `chat_suggestion_applied`; in a command block's box it does not. Client-side.
+/// Side: client.
+///
+/// Every mod gets `event.completions` in order and may add, change or remove completions.
+fn command_suggestions(&self, host: &dyn ClientHost, event: &mut CommandSuggestionsEvent<'_>) { let _ = host;let _ = event;  }
 /// `GuiGraphicsExtractor.componentHoverEffect`: the hover of the text component under the
 /// cursor, about to be drawn, in the chat, a book or a dialog. `hover` is the component's
 /// hover action: its text, an item or an entity. `x` and `y` are the cursor in GUI pixels.
@@ -7842,6 +8084,22 @@ fn create_skull_models(&self, context: &RegistrationContext, event: &mut CreateS
 /// listen with `#[listener(receive_cancelled)]`; those see `event.cancelled` and may set it back to
 /// `false`.
 fn create_spawn_position(&self, host: &mut dyn ServerHost, event: &mut CreateSpawnPositionEvent<'_>) -> Flow { let _ = host;let _ = event; Flow::Continue }
+/// NeoForge's `CriticalHitEvent`: decide whether a damaging melee hit on a
+/// living `target_kind` is critical, before `sweep_attack`. `vanilla_critical`
+/// is the unmodified answer. Set `critical` to force or deny a critical.
+/// A critical normally prevents a sweep. Denying one does not remove the
+/// other sweep requirements, such as being on the ground.
+///
+/// `HostSide::Client` is the attacking client on an external server. Only
+/// `critical` informs its sweep prediction. Neither it nor `damage_multiplier`
+/// is sent to the server. An integrated attack is heard only on the server.
+/// `HostSide::Server` decides independently and applies `damage_multiplier`
+/// only if the final `critical` is true. In modern combat the initial values
+/// are `vanilla_critical` and 1.5 for a vanilla critical, 1.0 otherwise.
+/// Server-only `critical_hit` listeners run first and their changes carry over.
+/// A mod subscribing to both hooks hears only this one.
+/// Side: both.
+fn critical_hit_v2(&self, host: HostSide, event: &mut CriticalHitV2Event<'_>) { let _ = host;let _ = event;  }
 /// A crop-like block at `pos` is about to grow on a random tick
 /// (NeoForge's `CropGrowEvent.Pre`): crops, stems, nether wart, cocoa,
 /// sweet berries and bamboo at their own position; cactus and chorus
@@ -8063,17 +8321,19 @@ fn dragon_fight_won(&self, level: &dyn LevelHost, event: &mut DragonFightWonEven
 /// aborted respawn reaches no stage. Server-side.
 /// Side: server.
 fn dragon_respawn_stage(&self, host: &mut dyn ServerHost, event: &mut DragonRespawnStageEvent) { let _ = host;let _ = event;  }
-/// A text the game is about to draw in the Tab list, the scoreboard sidebar or a text display
-/// (`kind` says which), asked each frame it is drawn. `text` arrives holding what the game
-/// would draw, legacy `§` codes already turned into styles; change it to draw something else.
-/// Widths, wrapping and backgrounds are measured from your text. Only the drawing changes: what
-/// the client stores, sends and returns from `client_tab_list`, `client_sidebar` and
-/// `client_display_text` stays as the server sent it, and so do the Tab list's order and what
-/// the narrator says. An empty text draws nothing in its place; an empty text display is not
-/// drawn. A text the API's text form cannot hold is not asked about, and neither is an empty
-/// text display, a tab list that is not showing, or a text display out of view. A call
-/// does not mean the text ends up on screen: a spectator's Tab score, or a text display culled
-/// at its glyphs, can still be asked about. Client-side.
+/// A text the game is about to draw in the Tab list, the scoreboard sidebar, a text display, the
+/// action bar, a title or a boss bar (`kind` says which), asked each frame it is drawn. `text`
+/// arrives holding what the game would draw, legacy `§` codes already turned into styles; change
+/// it to draw something else. Widths, wrapping and backgrounds are measured from your text. Only
+/// the drawing changes: what the client stores, sends and returns from `client_tab_list`,
+/// `client_sidebar`, `client_display_text`, `client_titles` and `client_boss_bars` stays as the
+/// server sent it, and so do the Tab list's order and what the narrator says. An empty text
+/// draws nothing in its place, except that an emptied title keeps its subtitle and, with the
+/// text background option on, its small backdrop; an empty text display is not drawn. A text the
+/// API's text form cannot hold is not asked about, and neither is an empty text display, a tab
+/// list that is not showing, a title or action bar that has run out, or a text display out of
+/// view. A call does not mean the text ends up on screen: a spectator's Tab score, or a text
+/// display culled at its glyphs, can still be asked about. Client-side.
 /// Side: client.
 fn drawn_text(&self, host: &dyn ClientHost, event: &mut DrawnTextEvent<'_>) { let _ = host;let _ = event;  }
 /// Collect ordered edits for a creative tab on `side`, including Search, Hotbar and Inventory.
@@ -8284,6 +8544,15 @@ fn entity_event_received(&self, host: &mut dyn ClientHost, event_: &mut EntityEv
 /// listen with `#[listener(receive_cancelled)]`; those see `event.cancelled` and may set it back to
 /// `false`.
 fn entity_footstep(&self, host: &dyn ClientHost, event: &mut EntityFootstepEvent<'_>) -> Flow { let _ = host;let _ = event; Flow::Continue }
+/// Edit gravity for players and mobs in ordinary air travel or for dropped
+/// items, falling blocks and arrows. `gravity` starts at `[0, -g, 0]` in blocks
+/// per tick squared. Each listener sees the previous answer. An invalid
+/// final vector (nonfinite or outside -1..=1 on any axis) falls back to
+/// the original gravity. `NoGravity` and ticks without a gravity step skip
+/// this hook. Requires a both-side mod and a pure decision for prediction.
+/// Beyond NeoForge (no counterpart). Diverges from upstream: new hook.
+/// Side: both.
+fn entity_gravity(&self, context: &dyn LoopContext, event: &mut EntityGravityEvent<'_>) { let _ = context;let _ = event;  }
 /// a right-click on an entity with the point clicked: `entity_interact_specific` hears the entity, its type, the held stack and the point clicked, measured from the entity's position, before `native_interact_entity` (NeoForge's `PlayerInteractEvent.EntityInteractSpecific` counterpart); a claim swings the hand and ends the click. Server-side. Bundles need "hooks": @API:entity_interact_specific@.
 /// Side: server.
 ///
@@ -8375,7 +8644,9 @@ fn entity_move(&self, context: &dyn LoopContext, event: &mut EntityMoveEvent<'_>
 /// entity glow in that colour, None to take its outline away. It changes
 /// only what this client draws: the entity's `Glowing` flag, what the
 /// server and other players see, stays. Asked each frame for every mob,
-/// player (yourself in third person), dropped item and projectile drawn.
+/// player (yourself in third person) and other entity drawn, except text
+/// displays, which never ask. The Ender Dragon, evoker fangs, eyes of ender,
+/// fishing bobbers and leash knots draw no outline.
 /// API @API:entity_outline@.
 /// Side: client.
 fn entity_outline(&self, host: &dyn ClientHost, event: &mut EntityOutlineEvent<'_>) { let _ = host;let _ = event;  }
@@ -8565,6 +8836,33 @@ fn farmland_trample(&self, context: &dyn LoopContext, event: &mut FarmlandTrampl
 /// listen with `#[listener(receive_cancelled)]`; those see `event.cancelled` and may set it back to
 /// `false`.
 fn finalize_spawn(&self, host: &dyn Host, event: &mut FinalizeSpawnEvent<'_>) -> Flow { let _ = host;let _ = event; Flow::Continue }
+/// How many ticks this window's first-person hand takes to draw a swing, asked each time the
+/// local player is to swing `hand`, held attack included. `stack` is what the hand holds,
+/// `item_ticks` its swing component's duration and `ticks` comes in as vanilla's for this
+/// swing (`LivingEntity.getModifiedSwingDuration`: Haste, Conduit Power and Mining Fatigue
+/// applied). Set `ticks` to draw the swing slower or faster, within 1 to 1200; another value
+/// keeps vanilla's. Drawing only: the swing itself, what the server and other players see,
+/// the player model, and when hits and digs land stay vanilla's. A drawn swing restarts by
+/// vanilla's rule for its own duration. Client-side.
+/// Side: client.
+fn first_person_swing_duration(&self, host: &dyn ClientHost, event: &mut FirstPersonSwingDurationEvent<'_>) { let _ = host;let _ = event;  }
+/// Whether the fishing bobber `entity` at `position`, which is not in water, floats here
+/// all the same: over lava, in the void under an island, on a cloud. Answer
+/// `Some(FishingMedium::new(surface))`; in the block of `surface` or below, the bobber
+/// floats, waits, bites and reels in as in water, and counts as open water. The first
+/// answer wins. `owner` is where its caster stands, None on a client that doesn't
+/// track them.
+///
+/// Asked each tick for a flying or floating bobber that is out of water and hooked to
+/// no entity: on the server for its bobbers, and on each client that draws one, which
+/// predicts its movement. Answer the same on both, from the position and what both
+/// sides know, or the client draws the bobber sinking until the server moves it back.
+/// On a client rely on the values given here: a drawn bobber's `entity` may answer
+/// no reads.
+/// Side: both.
+///
+/// Return `Some` to set `medium`; the first mod returning `Some` wins.
+fn fishing_medium(&self, host: &dyn Host, event: &mut FishingMediumEvent<'_>) -> Option < FishingMedium > { let _ = host;let _ = event; None }
 /// Once for each frame presented, in a world or not, after that frame's
 /// `render_frame_post` (NeoForge's `FlipFrameEvent`): the place to rotate
 /// per-frame GPU data. Not cancellable. A frame that was not presented does
@@ -8574,6 +8872,13 @@ fn flip_frame(&self, host: &mut dyn ClientHost, event: &mut FlipFrameEvent) { le
 /// The current of the fluid block at `pos` (`FlowingFluid.getFlow`, the vector that pushes an entity standing in it) is about to push a player, mob, item, experience orb, armor stand or arrow. `fluid` is the fluid's id (`minecraft:water`, `minecraft:flowing_lava`...); a mod may change `flow`, so it can rotate, strengthen or still a current. It runs for each fluid block the entity touches, so keep it short. The vector the renderer reads to turn a fluid's texture is not changed. Fires on both sides, on the client's replayed ticks too, with the loop `context` of the side that ticks the entity (its registries, settings and mod list): register the mod on both, and keep the listener a pure function of its inputs so prediction and the server agree. Beyond NeoForge: there is no counterpart. Diverges from upstream: new hook.
 /// Side: both.
 fn fluid_flow(&self, context: &dyn LoopContext, event: &mut FluidFlowEvent<'_>) { let _ = context;let _ = event;  }
+/// Choose which face is down for a scheduled fluid tick at `pos`. `down`
+/// starts at `Direction::Down`. Each listener sees the previous answer.
+/// `fluid` is `water`, `lava` or a mod fluid's id. The server asks once
+/// after `fluid_tick` allows the tick, before recomputing its level.
+/// Beyond NeoForge (no counterpart). Diverges from upstream: new hook.
+/// Side: server.
+fn fluid_gravity(&self, level: &dyn LevelHost, event: &mut FluidGravityEvent<'_>) { let _ = level;let _ = event;  }
 /// Liquid at `liquid_pos` is about to place `state` at `pos`. Set
 /// `cancel` to prevent placement or change `new_state` to replace it.
 /// Server-side.
@@ -8784,6 +9089,16 @@ fn item_activation(&self, host: &dyn ClientHost, event: &mut ItemActivationEvent
 /// same stack. Asked on the server and on a client (its tooltips).
 /// Side: both.
 fn item_attribute_modifier(&self, event: &mut ItemAttributeModifierEvent<'_>) { let _ = event;  }
+/// A dropped item on the server reached its lifetime and no `item_expire`
+/// extension kept it. Cancel to give it another 6000 ticks and skip the
+/// `item_despawn` notice. The item is held out while it ticks. Use `item`
+/// for identity and read `level`, `pos` and `stack` directly from the event.
+/// Side: server.
+///
+/// Return `Flow::Cancel` to take it: this sets `canceled`, and later mods are skipped unless they
+/// listen with `#[listener(receive_cancelled)]`; those see `event.cancelled` and may set it back to
+/// `false`.
+fn item_despawn_pre(&self, host: &mut dyn ServerHost, event: &mut ItemDespawnPreEvent<'_>) -> Flow { let _ = host;let _ = event; Flow::Continue }
 /// A server player `player` (UUID) and `player_entity_id` reels in a catch:
 /// `ItemFishedEvent` in `FishingHook.retrieve`, after fishing loot and its modifiers roll.
 /// `fished` holds the bobber's id and position; listeners may change `drops` and set
@@ -8975,6 +9290,23 @@ fn key_mapping_pre(&self, host: &mut dyn ClientHost, event: &mut KeyMappingPreEv
 /// Client-side only; the server does not receive this event.
 /// Side: client.
 fn left_click_empty(&self, host: &mut dyn ClientHost, event: &mut LeftClickEmptyEvent) { let _ = host;let _ = event;  }
+/// A change of dimension is about to show its loading screen: a portal, a teleport to
+/// another level, or a respawn into one. Return `Flow::Cancel` to leave the screen
+/// undrawn, so the new level and the HUD show while it loads. Only the drawing changes:
+/// the player is held still, the load waits for the same things, and the server is sent the same
+/// packets at the same points. `from` and `to` are the dimensions' ids, `reason` which of
+/// vanilla's three screens it would be and `cause` whether the player died or travelled.
+/// A key that opens a menu does what it does behind the drawn screen, so the menu is seen.
+/// Asked once, as the change starts; not for joining a world, for a respawn or a teleport
+/// within one dimension, during replay playback, or for a travel into a viewed level,
+/// which shows no screen. A screen from `register_dimension_transition_screen` is left
+/// undrawn too. Client-side.
+/// Side: client.
+///
+/// Return `Flow::Cancel` to take it: this sets `cancel`, and later mods are skipped unless they
+/// listen with `#[listener(receive_cancelled)]`; those see `event.cancelled` and may set it back to
+/// `false`.
+fn level_loading_screen(&self, host: &mut dyn ClientHost, event: &mut LevelLoadingScreenEvent<'_>) -> Flow { let _ = host;let _ = event; Flow::Continue }
 /// Edit `style` before a world-joining, dimension-transition or respawn
 /// loading screen paints its background, map, text and progress bar.
 /// `reason` and `progress` are the values the screen draws; `progress` is
@@ -9388,6 +9720,30 @@ fn menu_links(&self, host: &mut dyn ServerHost, event: &mut MenuLinksEvent<'_>) 
 /// routing and is not included. No player state is swapped in. Server-side.
 /// Side: server.
 fn menu_slot_take(&self, host: &mut dyn ServerHost, event: &mut MenuSlotTakeEvent<'_>) { let _ = host;let _ = event;  }
+/// A villager or wandering trader got new offers (`AbstractVillager.updateTrades`): on the
+/// first use of its offers, and each time a trade raises a villager's level. The first use is
+/// a player opening it, a villager showing its wares or restocking, or a mod's
+/// `merchant.add_offer`. `offers` holds only the new ones, before any player sees or buys
+/// them; change, add or remove them and `merchant` gets what is left. An offer of air is left
+/// out. With one that no stack can be (an item that doesn't exist, more than its largest
+/// stack) the whole list is refused and the game's own offers stay, whichever mod added it. The
+/// list is empty when the trader's trade set gave nothing, as
+/// for a villager without a profession, and offers can still be added.
+///
+/// `level` is the villager level they were rolled for, 1 for a wandering trader. Change
+/// `offers` here, not `merchant`'s own list: this batch joins it after the hook. Giving the
+/// villager another profession drops the batch, and the next use rolls again. A villager
+/// that forgets its offers with its profession is told again when it rolls new ones, and one
+/// loaded with its offers isn't. Not told for offers a mod or a command gives a merchant, nor
+/// for a villager that turns into a zombie villager before it ever had offers.
+///
+/// At a level-up the trade that raised it is done, and `merchant.trading_player` is `None` for
+/// the length of the call. Nothing more is sold until the hook returns, so while a mod listens a
+/// shift-click stops at that trade. Server-side.
+/// Side: server.
+///
+/// Every mod gets `event.offers` in order and may add, change or remove offers.
+fn merchant_offers_rolled(&self, host: &mut dyn ServerHost, event: &mut MerchantOffersRolledEvent<'_>) { let _ = host;let _ = event;  }
 /// NeoForge's `MobDespawnEvent`: the mob `mob` (of type `kind`, at `pos`) is about to run `Mob.checkDespawn`, which fires once per tick for every mob that is ticked or only checked for despawning, persistent ones and peaceful-mode ones included. The hook is told while the game has lent its mob list to the tick, so `mob` resolves through the tick's own read view (arismoko/horizon#795): the ticking mob itself, and the other present mobs in its tick snapshot, are readable through the host. The ticking mob is read directly; an already-ticked peer exposes its post-turn state and a not-yet-ticked peer its pre-turn state. A mob spawned during the pass does not resolve in this scoped view until the next pass. Removed mobs do not resolve; a dead-but-present mob is not a removed mob. This is the scoped read-host first step for arismoko/horizon#795, not an in-place ownership redesign. `kind` and `pos` stay as plain data for listeners that only need them. Set `result`: `Allow` discards the mob now, `Deny` keeps it this tick, and `Default` (the starting value) leaves vanilla's rules to decide. Anything but `Default` skips vanilla's checks, including the `nextInt(800)` draw of the idle-despawn roll, so the hook fires before that draw: a mob a mod denies does not consume it. A listener is a pure function of its inputs, because the hook fires on replayed ticks. The wither and the ender dragon override `checkDespawn` without `super`, so the event is not fired for them. Server-side. Tick-time effect: one `listened` branch per mob per tick with no listeners.
 /// Side: server.
 fn mob_despawn(&self, host: &dyn Host, event: &mut MobDespawnEvent<'_>) { let _ = host;let _ = event;  }
@@ -9571,6 +9927,18 @@ fn mouse_grab_pre(&self, host: &dyn ClientHost, event: &mut MouseGrabPreEvent) -
 /// Without enabled listeners, vanilla latch, double tap and input are unchanged.
 /// Side: client.
 fn movement_input(&self, host: &dyn ClientHost, event: &mut MovementInputEvent) { let _ = host;let _ = event;  }
+/// Local player movement input, after reading it and before applying it, with
+/// sprint left to the game. All seven keys are independent; opposing
+/// direction keys cancel. If any direction key changes, its keyboard
+/// direction replaces axis edits and controller input. Otherwise axis edits
+/// stand and update packet flags. `sprint` is the sprint key (NeoForge's
+/// `Input.sprint`): vanilla's latch, double tap and eligibility read it, so
+/// a listener that leaves it alone changes nothing about sprinting. Set
+/// `hold_sprint_off` to stop an existing sprint and allow none this tick.
+/// Asked before `movement_input`, whose listeners still take over sprint. A
+/// mod subscribing to both hooks hears only this one.
+/// Side: client.
+fn movement_input_v2(&self, host: &dyn ClientHost, event: &mut MovementInputV2Event) { let _ = host;let _ = event;  }
 /// A player is tuning a note block on the authoritative server, not in
 /// client prediction. `context` gives its dimension, position, instrument
 /// and old note; `new_note` starts as vanilla's cycled note. Set it to 0
@@ -9704,6 +10072,15 @@ fn permission_handler_query(&self, host: &mut dyn ServerHost, event: &mut Permis
 /// listen with `#[listener(receive_cancelled)]`; those see `event.cancelled` and may set it back to
 /// `false`.
 fn permissions_changed(&self, host: &mut dyn ServerHost, event: &mut PermissionsChangedEvent<'_>) -> Flow { let _ = host;let _ = event; Flow::Continue }
+/// A player completed an advancement. Cancel to withhold this completion's
+/// rewards, toast and announcement. The progress stays recorded. Already
+/// completed advancements do not pay out again without a revoke and grant.
+/// Side: server.
+///
+/// Return `Flow::Cancel` to take it: this sets `canceled`, and later mods are skipped unless they
+/// listen with `#[listener(receive_cancelled)]`; those see `event.cancelled` and may set it back to
+/// `false`.
+fn player_advancement_effects(&self, host: &mut dyn ServerHost, event: &mut PlayerAdvancementEffectsEvent<'_>) -> Flow { let _ = host;let _ = event; Flow::Continue }
 /// A guest's raw `UseItem` packet reached the server, before the server uses the item.
 /// Vanilla (and Horizon) clients send it only for a hand holding an item on this path, so a
 /// right click with an empty hand sends no `UseItem` and is not heard; a `UseItem` can also
@@ -10015,6 +10392,17 @@ fn player_move_packet(&self, host: &mut dyn ServerHost, event: &mut PlayerMovePa
 ///
 /// Every mod gets `event.displayname` in order and may add, change or remove displayname.
 fn player_name_format(&self, context: &dyn LoopContext, event: &mut PlayerNameFormatEvent<'_>) { let _ = context;let _ = event;  }
+/// The server is about to let `player` edit `sign`. `front` selects the
+/// front or back text. `placed` is true for the first edit offered on
+/// placement and false for an interaction with an existing sign. Cancel
+/// to leave the editor closed without granting permission to update the
+/// text. A placed sign stays in the world.
+/// Side: server.
+///
+/// Return `Flow::Cancel` to take it: this sets `canceled`, and later mods are skipped unless they
+/// listen with `#[listener(receive_cancelled)]`; those see `event.cancelled` and may set it back to
+/// `false`.
+fn player_open_sign_pre(&self, host: &mut dyn ServerHost, event: &mut PlayerOpenSignPreEvent) -> Flow { let _ = host;let _ = event; Flow::Continue }
 /// `player`'s client crossed `passage` (arismoko/horizon#3775), one of the player's level's, from `from`
 /// (its feet before), and the server is about to follow: the move to `from` passed the
 /// move checks and both ends are tracked for the player, and the server has not yet
@@ -10113,6 +10501,16 @@ fn player_stays_on_ground_surface(&self, context: &dyn LoopContext, event: &mut 
 ///
 /// Every mod gets `event.display_name` in order and may add, change or remove display_name.
 fn player_tab_list_name_format(&self, context: &dyn LoopContext, event: &mut PlayerTabListNameFormatEvent<'_>) { let _ = context;let _ = event;  }
+/// A server player tries to take a book by button or slot click. It is
+/// still on the lectern. Cancel to leave it there, without adding it to
+/// the player's inventory or dropping it. Reading and turning pages never
+/// ask. A successful removal is announced by `player_take_lectern_book`.
+/// Side: server.
+///
+/// Return `Flow::Cancel` to take it: this sets `canceled`, and later mods are skipped unless they
+/// listen with `#[listener(receive_cancelled)]`; those see `event.cancelled` and may set it back to
+/// `false`.
+fn player_take_lectern_book_pre(&self, host: &mut dyn ServerHost, event: &mut PlayerTakeLecternBookPreEvent<'_>) -> Flow { let _ = host;let _ = event; Flow::Continue }
 /// A server player was teleported from `from` to `to`, now in `dimension` (Bukkit's
 /// `PlayerTeleportEvent.getCause()`), after the move. `cause` is `command` (`/tp`, `/teleport`),
 /// `spectate` (a spectator's teleport to a player), `ender_pearl`, `chorus_fruit`,
@@ -10423,10 +10821,18 @@ fn register_entity_spectator_shaders(&self, context: &RegistrationContext, event
 fn register_face_sprite_pickers(&self, context: &RegistrationContext, event: &mut RegisterFaceSpritePickersEvent<'_>) { let _ = context;let _ = event;  }
 /// The models of your world fluids (NeoForge's `RegisterFluidModelsEvent`): push a
 /// `mod_api::FluidModel` per fluid whose look doesn't say all of it. Its
-/// sprites are block atlas textures, baked at every resource load from that pack's files; the
-/// tint stays the look's. A fluid without one draws its look's sprite on every surface, or
-/// water's textures when it has none. Asked at startup and on resource reload before baking, and
-/// only on the client.
+/// sprites are block atlas textures, baked at every resource load from that pack's files, and
+/// its `tint` replaces the look's. A fluid without one draws its look's sprite on every surface,
+/// or water's textures when it has none.
+///
+/// A model may also name `minecraft:water` or `minecraft:lava`, to change how vanilla's fluid
+/// looks: its still, flowing and overlay sprites and its tint, each absent one staying
+/// vanilla's. Replaced lava is drawn see-through when a sprite it uses has translucent pixels,
+/// so water's sprites let you see into it. Only the look changes: flow, damage, fire, light and
+/// fog stay the fluid's own. With several models for one id the first wins, and one naming the
+/// still fluid wins over one naming its flowing form.
+///
+/// Asked at startup and on resource reload before baking, and only on the client.
 /// Side: client.
 ///
 /// Every mod gets `event.models` in order and may add, change or remove models.
@@ -10666,6 +11072,21 @@ fn registered_player_command(&self, host: &mut dyn ServerHost, event: &mut Regis
 /// listen with `#[listener(receive_cancelled)]`; those see `event.cancelled` and may set it back to
 /// `false`.
 fn reload_overlay(&self, host: &dyn ClientHost, event: &mut ReloadOverlayEvent<'_>) -> Flow { let _ = host;let _ = event; Flow::Continue }
+/// A loading overlay is active for a resource-pack reload, shader compile, or preview.
+/// Draw with `event.draw` in GUI pixels and return `Some(ReloadOverlayReplacement)` to
+/// replace the stock overlay (the first replacement wins, running before `reload_overlay`
+/// v1 on resource reloads). Return `None` without drawing to fall through to
+/// `reload_overlay` v1 on `ResourceReload`, or directly to the stock painter on
+/// `ShaderCompile` and `Preview`. `event.state` carries the cause, raw and smoothed
+/// progress, elapsed/delta time, `finishing_ms` once the underlying work finishes, and the
+/// resolved `LoadingOverlayStyle`. `opaque` controls whether world rendering is skipped
+/// underneath; `block_input` controls input gating independently; `keep_alive` keeps the
+/// overlay open for a custom exit fade after `finishing_ms.is_some()`, capped at
+/// `MAX_RELOAD_OVERLAY_KEEP_ALIVE_MS`. Client-side on both native and Wasm.
+/// Side: client.
+///
+/// Return `Some` to set `replacement`; the first mod returning `Some` wins.
+fn reload_overlay_v2(&self, host: &dyn ClientHost, event: &mut ReloadOverlayV2Event<'_>) -> Option < mod_api :: ReloadOverlayReplacement > { let _ = host;let _ = event; None }
 /// Before this window's player's first-person `left` or right arm is
 /// drawn (`RenderArmEvent`, in `renderPlayerArm` and `renderMapHand`):
 /// the empty main hand's arm, and the arms under a held map, never while
@@ -10989,6 +11410,18 @@ fn render_tooltip_pre(&self, host: &dyn ClientHost, event: &mut RenderTooltipPre
 /// frame a tooltip shows, only while a mod listens. Client-side.
 /// Side: client.
 fn render_tooltip_texture(&self, host: &dyn ClientHost, event: &mut RenderTooltipTextureEvent<'_>) { let _ = host;let _ = event;  }
+/// A tooltip that `render_tooltip_pre` let through, placed by the tooltip positioner: scale it,
+/// or move it where the positioner would not. `x`, `y`, `width` and `height` are its content box
+/// in GUI pixels (the frame's sprites reach up to 12 further on every side; vanilla's own art
+/// paints about 4 of them), and `screen_width` and `screen_height` the screen's size. `stack` is
+/// the item it describes, `None` for a text tooltip. The whole tooltip (frame, text, images and
+/// the bundle's selected name) is scaled by `scale` about `(x, y)` and then moved by `offset`,
+/// in GUI pixels; nothing keeps it on screen afterwards. `scale` starts as 1 and `offset` as
+/// `[0.0, 0.0]`. A scale that is not finite or not above 0 is taken as 1, and an offset that is
+/// not finite as `[0.0, 0.0]`. Asked each frame a tooltip shows, only while a mod listens. What
+/// a mod draws itself in `render_tooltip_pre` is not moved. Client-side.
+/// Side: client.
+fn render_tooltip_transform(&self, host: &dyn ClientHost, event: &mut RenderTooltipTransformEvent<'_>) { let _ = host;let _ = event;  }
 /// Once a frame before vanilla's rain and snow columns are built around the camera
 /// (`WeatherEffectRenderer.render`), in a level that can have weather.
 ///
@@ -11003,6 +11436,16 @@ fn render_tooltip_texture(&self, host: &dyn ClientHost, event: &mut RenderToolti
 /// listen with `#[listener(receive_cancelled)]`; those see `event.cancelled` and may set it back to
 /// `false`.
 fn render_weather(&self, host: &mut dyn ClientHost, event: &mut RenderWeatherEvent<'_>) -> Flow { let _ = host;let _ = event; Flow::Continue }
+/// What a living entity's worn armour is drawn with this frame: asked once a frame for each
+/// mob, armour stand and player in view, this window's own included, after its drawing was
+/// not canceled. `entity` is its render state, as `render_living_pre` has it. `appearance`
+/// starts with nothing replaced: set a slot's dye colour (replacing the stack's, not
+/// multiplying it), its trim, or the item it is drawn as. It changes drawing alone: the worn
+/// stack, what the server sees and the screens' previews stay as they are, and an empty slot
+/// stays empty. `render_worn_equipment`'s hides and tints apply to what is drawn.
+/// Client-side.
+/// Side: client.
+fn render_worn_appearance(&self, host: &dyn ClientHost, event: &mut RenderWornAppearanceEvent<'_>) { let _ = host;let _ = event;  }
 /// What a living entity wears and holds, as it is drawn this frame: asked once a frame for
 /// each mob and player in view, this window's own included, right after `render_living_pre`
 /// when neither it nor a player's `render_player_pre` canceled. `entity` is its render state,
@@ -11154,6 +11597,16 @@ fn screen_action_pre(&self, host: &dyn ClientHost, event: &mut ScreenActionPreEv
 /// The `screen` that was open is being replaced (`ScreenEvent.Closing`), after `screen_opening` let it.
 /// Side: client.
 fn screen_closing(&self, host: &dyn ClientHost, event: &mut ScreenClosingEvent<'_>) { let _ = host;let _ = event;  }
+/// `controls` is a read-only slice of this frame's registered controls after
+/// `screen_render_post`, including mod screens. Push [`ControlPresentation`] to
+/// `presentation` to decorate an existing control, or an empty one to clear it.
+/// A request survives layout changes until the screen closes. Only current ids
+/// are accepted. The game keeps up to 64 decorations. The last write wins.
+/// No change here affects focus, hit testing, messages or actions.
+/// Side: client.
+///
+/// Every mod gets `event.presentation` in order and may add, change or remove presentation.
+fn screen_controls(&self, host: &dyn ClientHost, event: &mut ScreenControlsEvent<'_>) { let _ = host;let _ = event;  }
 /// The hook `native_screen_exclusion` asks: a mod adds the rectangles it
 /// draws over `screen` (a side panel, a button column) to `areas`, in GUI
 /// pixels, `[x, y, width, height]`. NeoForge has no counterpart in the
@@ -11308,6 +11761,21 @@ fn screen_preedit_post(&self, host: &dyn ClientHost, event: &mut ScreenPreeditPo
 /// listen with `#[listener(receive_cancelled)]`; those see `event.cancelled` and may set it back to
 /// `false`.
 fn screen_render_inventory_mob_effects(&self, host: &dyn ClientHost, event: &mut ScreenRenderInventoryMobEffectsEvent<'_>) -> Flow { let _ = host;let _ = event; Flow::Continue }
+/// Before drawing the stock recipe book toggle in the inventory, crafting table,
+/// furnace, blast furnace or smoker, whether the book is open or closed.
+/// `screen` is the same `ScreenView` the screen mouse hooks receive. `rect` is
+/// the button's current `[x, y, width, height]` in GUI pixels.
+///
+/// Draw a replacement with `draw` and return `Flow::Cancel` to skip the stock
+/// sprite, including its hover highlight. The button still takes input.
+/// To intercept mouse clicks, use `screen_mouse_button_pressed_pre` with these
+/// bounds. A cancelled screen or a mod screen's own toggle skips this hook.
+/// Side: client.
+///
+/// Return `Flow::Cancel` to take it: this sets `canceled`, and later mods are skipped unless they
+/// listen with `#[listener(receive_cancelled)]`; those see `event.cancelled` and may set it back to
+/// `false`.
+fn screen_recipe_book_button_pre(&self, host: &dyn ClientHost, event: &mut ScreenRecipeBookButtonPreEvent<'_>) -> Flow { let _ = host;let _ = event; Flow::Continue }
 /// Before the open screen draws itself (`ScreenEvent.Render.Pre`, vanilla's `Screen.renderWithTooltips`). Draw below it, or cancel to skip its stock drawing, Background and Foreground. The world, HUD and toasts still draw; `screen_render_post` still fires. Covers the same screens as Post, including the active book or sign editor. `screen.rect` describes the stock editor frame, container panel or whole window, as appropriate.
 /// Side: client.
 ///
@@ -11490,6 +11958,27 @@ fn server_list_row_decorations(&self, host: &dyn ClientHost, event: &mut ServerL
 /// listen with `#[listener(receive_cancelled)]`; those see `event.cancelled` and may set it back to
 /// `false`.
 fn server_packet(&self, host: &mut dyn ServerHost, event: &mut ServerPacketEvent<'_>) -> Flow { let _ = host;let _ = event; Flow::Continue }
+/// A server asks this client to drop a resource pack (`ClientboundResourcePackPopPacket`):
+/// `pack`, or with `None` every pack it pushed. Return `Flow::Cancel` to keep it loaded. The game
+/// sends the server nothing for a pop, kept or not. A kept pack still goes when the
+/// client leaves the server, and a later push with its id replaces it. Client-side.
+/// Side: client.
+///
+/// Return `Flow::Cancel` to take it: this sets `cancel`, and later mods are skipped unless they
+/// listen with `#[listener(receive_cancelled)]`; those see `event.cancelled` and may set it back to
+/// `false`.
+fn server_resource_pack_pop(&self, host: &mut dyn ClientHost, event: &mut ServerResourcePackPopEvent) -> Flow { let _ = host;let _ = event; Flow::Continue }
+/// A server pushes a resource pack to this client (`ClientboundResourcePackPushPacket`,
+/// in configuration or play; a world's integrated server too), before the game acts on it.
+/// `pack` is its id, `url` and `hash` what the server sent (`hash` may be empty),
+/// `required` whether the server requires it and `prompt` its message as plain text. A push
+/// whose URL the game refuses is not asked about. Return a
+/// [`ServerPackChoice`](crate::ServerPackChoice); `None` leaves the pack to the game and
+/// asks the next mod. No choice accepts a pack or answers the prompt. Client-side.
+/// Side: client.
+///
+/// Return `Some` to set `choice`; the first mod returning `Some` wins.
+fn server_resource_pack_push(&self, host: &mut dyn ClientHost, event: &mut ServerResourcePackPushEvent<'_>) -> Option < mod_api :: ServerPackChoice > { let _ = host;let _ = event; None }
 /// `/tick rate` set the server's rate, or a `/tick sprint` ended
 /// (`MinecraftServer.onTickRateChanged`, before its autosave wait is adjusted). Vanilla calls
 /// this for every `/tick rate`, the rate it already had included, and at each end of a sprint:
@@ -11740,13 +12229,15 @@ fn structure_grow(&self, level: &dyn LevelHost, event: &mut StructureGrowEvent<'
 fn submit_custom_geometry(&self, host: &dyn ClientHost, event: &mut SubmitCustomGeometryEvent<'_>) { let _ = host;let _ = event;  }
 /// NeoForge's `SweepAttackEvent`: a player's damaging melee hit on a
 /// `target` (`minecraft:zombie`, `minecraft:oak_boat`) is about to sweep or
-/// not, after `critical_hit`. `vanilla_sweep` is `Player.isSweepAttack`
+/// not, after the applicable `critical_hit` and `critical_hit_v2` decisions.
+/// `vanilla_sweep` is `Player.isSweepAttack` with the resulting critical flag
 /// (a charged, grounded, not critical sword hit below the speed limit);
 /// `sweeping` starts as it and may force or stop the sweep; `canceled` skips
 /// the later mods and keeps `sweeping` as it is (a mod doing its own sweep
 /// cancels with `sweeping` false). A critical hit that sweeps has both
 /// sounds. Fires on the Game that runs the attack, and on the attacking
-/// client, which only asks.
+/// client, which only asks. The integrated client's sweep check uses the
+/// vanilla critical flag; only its server asks mods to decide the critical.
 /// Side: both.
 ///
 /// Return `Flow::Cancel` to take it: this sets `canceled`, and later mods are skipped unless they
@@ -11941,6 +12432,20 @@ fn vanilla_game_event(&self, host: &mut dyn ServerHost, event_: &mut VanillaGame
 /// hook, a Horizon addition with no NeoForge counterpart.
 /// Side: client.
 fn viewed_level_sound(&self, host: &mut dyn ClientHost, event: &mut ViewedLevelSoundEvent<'_>) { let _ = host;let _ = event;  }
+/// A villager at its job site is about to restock (`Villager.restock`): its offers' uses go to
+/// 0 and their demand follows the uses. Return `Flow::Cancel` and none of that happens and the
+/// restock isn't counted, so the villager asks again the next time it works. `restocks_today`
+/// is how many it has had since the day's count began, 0 or 1 in vanilla.
+///
+/// The catch-up of a new day (`Villager.catchUpDemand`) comes before and isn't asked: when a
+/// new day begins, or half a day after the last restock, a villager that missed a restock gets
+/// its uses back whatever this hook answered. Server-side.
+/// Side: server.
+///
+/// Return `Flow::Cancel` to take it: this sets `canceled`, and later mods are skipped unless they
+/// listen with `#[listener(receive_cancelled)]`; those see `event.cancelled` and may set it back to
+/// `false`.
+fn villager_restock(&self, host: &mut dyn ServerHost, event: &mut VillagerRestockEvent) -> Flow { let _ = host;let _ = event; Flow::Continue }
 /// Something happened on a WebSocket the mod opened with `websocket_open`: the handshake completed, a text
 /// or binary message arrived, the connection closed, or it could not be established. At the start of a later
 /// client tick; a tick hands over a bounded batch. `ticket` is the value `websocket_open` returned and `token`
@@ -12016,6 +12521,21 @@ fn xp_orb_targeting(&self, host: &mut dyn ServerHost, event: &mut XpOrbTargeting
 ///
 /// Every mod gets `event.layout` in order and may add, change or remove layout.
 fn hud_status_layout(&self, host: &mut dyn ClientHost, event: &mut HudStatusLayoutEvent<'_>) { let _ = host;let _ = event;  }
+/// The dropped item `into` (holding `into_stack`) is about to take some or all of the
+/// dropped item `from` (holding `from_stack`) into its stack (`ItemEntity.tryToMerge`).
+/// Vanilla has already found the two mergeable: close enough, the same item and
+/// components, the same pickup owner, and both counts fitting one stack. Set `canceled`
+/// to keep them apart: neither changes. They are asked about again each time either
+/// looks for neighbours (every 2 ticks while moving between blocks, else every 40).
+/// Merges vanilla refuses are not asked about. The level's dropped items are held while
+/// they merge, so go by the stacks given here, not by looking `into` or `from` up.
+/// Server-side.
+/// Side: server.
+///
+/// Return `Flow::Cancel` to take it: this sets `canceled`, and later mods are skipped unless they
+/// listen with `#[listener(receive_cancelled)]`; those see `event.cancelled` and may set it back to
+/// `false`.
+fn item_entity_merge(&self, host: &mut dyn ServerHost, event: &mut ItemEntityMergeEvent<'_>) -> Flow { let _ = host;let _ = event; Flow::Continue }
 /// The HUD elements a mod adds (Fabric's `HudElementRegistry` attach): push a `HudElement`
 /// per element, its id `<mod id>:<path>`, its `GuiLayerPlacement` and its parent, the layer
 /// it shows with. Asked once at start, on the client. `gui_layer_draw` draws each element
@@ -12026,6 +12546,9 @@ fn hud_status_layout(&self, host: &mut dyn ClientHost, event: &mut HudStatusLayo
 ///
 /// Every mod gets `event.elements` in order and may add, change or remove elements.
 fn register_hud_elements(&self, context: &RegistrationContext, event: &mut RegisterHudElementsEvent<'_>) { let _ = context;let _ = event;  }
+/// A ridden mount is about to travel on its rider's input (`LivingEntity.travelRidden`): `mount` is its id, `kind` its type and `rider` the riding player's entity id. `input` is sideways, up and forward (`getRiddenInput`), with each held key counted in full so both sides read the same, and `rotation` its yaw and pitch this step (`getRiddenRotation`); a mod may change both. `previous_rotation` is the yaw and pitch it had before the step, for a mount that turns slowly. Fires for horses and their kin, camels, pigs, striders, nautiluses and happy ghasts, on both sides, with the loop `context` of the side that ticks the mount: register the mod on both, and keep the listener a pure function of its inputs so the rider's prediction and the server agree. Whether a mount may jump is not asked here. Beyond NeoForge: there is no counterpart. API @API:ridden_travel@.
+/// Side: both.
+fn ridden_travel(&self, context: &dyn LoopContext, event: &mut RiddenTravelEvent<'_>) { let _ = context;let _ = event;  }
 /// Markers a mod puts on the minimap each frame it is shown. Push
 /// `MinimapMarker`s (a world `[x, z]`, an optional dimension, an atlas
 /// sprite or a dot, a colour, a short label, and whether to clamp to the
@@ -12346,6 +12869,21 @@ fn affect_neighbors_after_removal(&self, level: &dyn LevelHost, event: &mut Affe
 ///
 /// Every part gets `event.color` in order and may add, change or remove color.
 fn beacon_color_multiplier(&self, host: &dyn Host, event: &mut BeaconColorMultiplierEvent<'_>) { let _ = host;let _ = event;  }
+/// `BlockState.triggerEvent` at `pos` in `level`. On the server, the block
+/// still matches the one named by `LevelRef::block_event`, and its chunk is
+/// ticking. Return `Some(true)` to handle it and send it to nearby clients,
+/// or `Some(false)` to consume it without sending. The first answer wins.
+/// `None` passes to the next part, then to the block entity's
+/// `block_entity_event` and finally to the built-in behavior.
+///
+/// The server sees both integers as queued. A client gets the low byte
+/// of each, from 0 through 255, and runs the event immediately on the
+/// block at that position. Either answer replaces local handling there
+/// and sends nothing back. Use the client side for animation or sound.
+/// Side: both.
+///
+/// Return `Some` to set `handled`; the first part returning `Some` wins.
+fn block_event(&self, host: HostSide, event: &mut BlockEventEvent) -> Option < bool > { let _ = host;let _ = event; None }
 /// The jump factor of a block state this part is attached to (`Block.getJumpFactor`, which `Entity.getBlockJumpFactor` reads for the player, the cube, the panda, the rabbit and every other living jumper) is being read; vanilla's values are 0.5 for honey and 1.0 for the rest. A part may change `factor` (`event.factor`). The entity reads the block at its feet and, when that gives 1.0, the block below it, so a changed factor takes part in that choice exactly as the block's own would. It runs for each read, on both sides and on the client's replayed ticks, so register the mod on both and keep the listener a pure function of its inputs. It is given the loop `context` of the side that ticks the entity, and takes no `Host`. NeoForge's counterpart `Block.getJumpFactor()` is a method of the block, with no bus event, so this is a part method only; a mod reacting to its own blocks uses this part. Diverges from upstream: new hook.
 /// Side: both.
 fn block_jump_factor(&self, context: &dyn LoopContext, event: &mut BlockJumpFactorEvent) { let _ = context;let _ = event;  }
@@ -12491,6 +13029,25 @@ fn can_be_connected_to(&self, level: &dyn LevelHost, event: &mut CanBeConnectedT
 ///
 /// Return `Some` to set `hydrates`; the first part returning `Some` wins.
 fn can_be_hydrated(&self, level: &dyn LevelHost, event: &mut CanBeHydratedEvent) -> Option < bool > { let _ = level;let _ = event; None }
+/// May what is being placed take the position this block stands in
+/// (`BlockBehaviour.canBeReplaced(BlockState, BlockPlaceContext)`)? `state` is the
+/// block's own state at `pos`, `block_entity` its block entity, if it has one, whose data
+/// `level.block_entity_data(entity)` reads, `context` the placement: while the clicked block is
+/// asked, `context.replace_clicked` is still provisionally true, and when it refused,
+/// the block beside it is asked with it false. `stack` is the stack being placed, with
+/// its components; `None` where nothing is held (a falling block that lands) or only a
+/// candidate state is asked for. `Some(true)` lets it be replaced, `Some(false)` refuses,
+/// and the block's own rule doesn't run; the first part returning `Some` wins, and `None`
+/// leaves the answer to that rule. For slabs that keep a material each, for example,
+/// `Some(false)` for a stack of another material puts the second slab beside the first
+/// instead of joining the two. A block that takes a second position (a bed, a door, a
+/// tall plant) asks for that one too. Asked on both sides, on authoritative servers and
+/// on remote clients during dry placement prediction, and more than once a click: answer
+/// from what the read-only level holds, without side effects.
+/// Side: both.
+///
+/// Return `Some` to set `replaceable`; the first part returning `Some` wins.
+fn can_be_replaced(&self, level: &dyn LevelHost, event: &mut CanBeReplacedEvent<'_>) -> Option < bool > { let _ = level;let _ = event; None }
 /// On an authoritative server, whether the block `state` at `pos`, destroyed by
 /// `explosion`, drops (`IBlockExtension.canDropFromExplosion`), asked where
 /// `BlockBehaviour.onExplosionHit` asks `Block.dropFromExplosion`. `Some(false)` skips
@@ -13193,6 +13750,23 @@ fn sound_type_v2(&self, level: LevelSide, event: &mut SoundTypeV2Event<'_>) { le
 ///
 /// Every part gets `event.seen` in order and may add, change or remove seen.
 fn state_at_viewpoint(&self, host: &dyn ClientHost, event: &mut StateAtViewpointEvent<'_>) { let _ = host;let _ = event;  }
+/// `Block.stepOn`: a grounded player, mob or dropped item stands on this part's
+/// block at `pos`. `entity` identifies the stepper in this world. `body` is its
+/// motion and posture at contact, before any part edits. `client_side` identifies
+/// prediction, including a replay of client movement on the server. No host
+/// is borrowed.
+///
+/// Edit `velocity` (blocks per tick) and `stuck` (next-move multipliers,
+/// all zero to clear) on both sides. Each part sees earlier accepted edits.
+/// Neither changes the completed landing, fall distance or impulse context.
+/// `damage` starts at zero for each part. The server sums accepted requests
+/// into one generic hit before inside effects. Prediction never deals damage.
+/// Non-finite results, negative damage or multipliers, a refused reply or a
+/// panic discard just this part's edits. Nothing else is written back.
+/// Side: both.
+///
+/// Every part gets `event.velocity` in order and may add, change or remove velocity.
+fn step_on(&self, event: &mut StepOnEvent<'_>) { let _ = event;  }
 /// The state the block `state` becomes under a tool action (`IBlockExtension.getToolModifiedState`:
 /// an axe's strip, scrape or wax-off, a shovel's flatten or douse, a hoe's till), asked of the
 /// block a tool is used on (`tool.pos`). `final_state` starts with vanilla's answer, `None` for a
@@ -13347,6 +13921,11 @@ fn block_entity_render_bounding_box(&self, host: &dyn ClientHost, event: &mut Bl
 /// the game moves the stack as for any container; a later mod sees what
 /// an earlier one did to `stack`.
 ///
+/// `stack` can't be emptied here (an `ItemStack` holds at least one item),
+/// so a click that may move the whole stack belongs in
+/// `menu_quick_move_v2`. That hook is asked first, and this one only when
+/// no mod took the click there.
+///
 /// For a mod container on a vanilla menu type and on a mod menu type,
 /// the left or right button, a slot that holds something and that the
 /// mod's screen shows; not for a spectator or a dead player, a menu no
@@ -13391,6 +13970,20 @@ fn block_entity_client_ticks(&self, host: &dyn ClientHost, event: &mut BlockEnti
 /// which runs after the merge.
 /// Side: client.
 fn block_entity_data_received(&self, host: &dyn ClientHost, event: &mut BlockEntityDataReceivedEvent<'_>) { let _ = host;let _ = event;  }
+/// `BlockEntity.triggerEvent` on a mod block entity. Attach the part to
+/// its type with `block_entity_part`. `entity` is the live handle at `pos`
+/// in `level`. The block gets first refusal through `BlockPart::block_event`.
+///
+/// For example, a machine can handle a start event on the server with
+/// `Some(true)` and use `b` on each client to start an animation.
+/// `Some(false)` handles the event without broadcasting it. `None` leaves
+/// it to the next part, then the built-in behavior. The first answer
+/// wins. The client hears only the low byte of each parameter, as an
+/// unsigned number, and neither answer causes another broadcast.
+/// Side: both.
+///
+/// Return `Some` to set `handled`; the first part returning `Some` wins.
+fn block_entity_event(&self, host: HostSide, event: &mut BlockEntityEventEvent) -> Option < bool > { let _ = host;let _ = event; None }
 /// The mod block entity `entity` at `pos` in `level` has been added to its
 /// level, with saved data already applied, before its first tick
 /// (`IBlockEntityExtension.onLoad`). Fires once for each instance on both
@@ -13463,6 +14056,33 @@ fn can_place_item(&self, event: &mut CanPlaceItemEvent<'_>) -> Option < bool > {
 ///
 /// Return `Flow::Cancel` to take it: this sets `cancel`, and later parts are skipped.
 fn menu_button_valid(&self, host: &mut dyn ServerHost, event: &mut MenuButtonValidEvent<'_>) -> Flow { let _ = host;let _ = event; Flow::Continue }
+/// A player shift-clicked slot `slot` of the menu of the mod block
+/// entity at `pos`: `menu_quick_move` with a `stack` that can end up
+/// empty. `stack` starts as a copy of what the slot holds; take what you
+/// move out of it (all of it with `event.stack.take()`), put that in
+/// `entity.items` or in another block through its `ITEMS` capability, and
+/// return `Flow::Cancel`: the slot then holds what is left in `stack`,
+/// nothing for `None` (whatever you wrote to that slot of
+/// `entity.items`), the game's routing is skipped, and the player's
+/// client gets the menu again.
+///
+/// With `Flow::Continue` the slot keeps its stack, `entity` and `stack` go
+/// back to what they held, and so does what you moved in a transaction
+/// (`host.transaction`): the next Part, then `menu_quick_move`, then the
+/// game's own routing find the click as it came. A click taken here never
+/// reaches `menu_quick_move`.
+///
+/// The call runs in a transaction the game opened, and the ones you open
+/// are nested in it. If it can't commit (a `menu_slot_changed` listener's
+/// write is refused) everything goes back and the click counts as not
+/// taken, so a stack put in another block is never lost or doubled.
+///
+/// `slot`, `container_slots`, when it is asked, and the player and
+/// `entity` during the call are as for `menu_quick_move`.
+/// Side: server.
+///
+/// Return `Flow::Cancel` to take it: this sets `handled`, and later parts are skipped.
+fn menu_quick_move_v2(&self, host: &mut dyn ServerHost, event: &mut MenuQuickMoveV2Event<'_>) -> Flow { let _ = host;let _ = event; Flow::Continue }
 /// The chunk holding this mod block entity is unloading
 /// (`IBlockEntityExtension.onChunkUnloaded`): told once for each of its
 /// mod block entities, on each side that holds a copy of it, before the
@@ -13487,6 +14107,36 @@ fn on_chunk_unloaded(&self, host: HostSide, event: &mut OnChunkUnloadedEvent<'_>
 ///
 /// Every part gets `event.drops` in order and may add, change or remove drops.
 fn pre_remove_side_effects(&self, level: &mut dyn LevelRandomHost, event: &mut PreRemoveSideEffectsEvent<'_>) { let _ = level;let _ = event;  }
+/// After the client submits the block entity's renderer at `pos`, if
+/// `render_block_entity_pre` did not cancel it. Attach a `BlockEntityPart`
+/// to each block of interest with `block_entity_part_on_block`.
+/// The block name, state and optional handle match the pre hook.
+/// `draw` starts afresh at the lower north-west corner with the block's light.
+/// Add geometry for this frame only, such as a label on a chest.
+/// Side: client.
+fn render_block_entity_post(&self, host: &dyn ClientHost, event: &mut RenderBlockEntityPostEvent<'_>) { let _ = host;let _ = event;  }
+/// Before the client submits a block entity's own renderer for this frame.
+/// Attach a `BlockEntityPart` to the desired blocks with
+/// `block_entity_part_on_block` (for example `minecraft:chest`).
+/// Only those blocks are asked. `block` names the block at `pos`, `state` is
+/// its block state and `entity` is its read-only handle when this level
+/// has a live record. A renderer can draw from the state alone.
+///
+/// The draw starts at the lower north-west corner, in blocks, lit there.
+/// Geometry you add stays even if you return `Flow::Cancel`, which
+/// skips the stock drawing and `render_block_entity_post` at this position
+/// this frame. Each phase has a fresh pose and light. `draw.keep()` has
+/// no effect. This is the world pass, after culling, never a cache warmup,
+/// item preview or a nested draw.
+///
+/// Only the block entity's renderer is affected. For example, canceling
+/// a sign hides its text. Its board, like a bed in 26.4.1, is terrain
+/// geometry (`block_render_visibility`). Mod-specific renderers continue
+/// to use `block_entity_submit`.
+/// Side: client.
+///
+/// Return `Flow::Cancel` to take it: this sets `canceled`, and later parts are skipped.
+fn render_block_entity_pre(&self, host: &dyn ClientHost, event: &mut RenderBlockEntityPreEvent<'_>) -> Flow { let _ = host;let _ = event; Flow::Continue }
 /// Draw block `block`'s screen at `origin` (its top left, GUI pixels),
 /// over a plain panel with its slots' frames and under the items and
 /// labels, from the menu's data slots `data` (the block entity's `data`
@@ -18902,6 +19552,17 @@ pub cancelled: bool,
 }
 #[doc(hidden)] pub fn dispatch_arrow_nock(host: &mut dyn ServerHost, player: u128, name: & str, bow: & ItemStack, hand: Hand, has_ammo: bool, cancel: & mut bool) { if !super::listened(HookId::ArrowNock) { return; }
 if *cancel && !super::receives_cancelled(HookId::ArrowNock) { return; } let mut event = ArrowNockEvent { player, name, bow, hand, has_ammo, cancelled: *cancel }; { let mut _entered = super::runtime::ListenerScope::new(); for (receives_cancelled, mod_entry) in super::listening(HookId::ArrowNock) { if event.cancelled && !receives_cancelled { continue; } let mod_hook = _entered.enter(mod_entry, "arrow_nock"); if matches!(mod_hook.arrow_nock(&mut *host, &mut event), Flow::Cancel) { event.cancelled = true; } } } *cancel = event.cancelled;  }
+/// What [`Hooks::attachment_changed`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+// no wire: borrowed event crosses as call arguments.
+pub struct AttachmentChangedEvent<'a> {
+pub holder: mod_api :: Holder,
+pub namespace: & 'a str,
+pub name: & 'a str,
+pub mod_id: & 'a str,
+}
+#[doc(hidden)] pub fn dispatch_attachment_changed(mut host: HostSide, holder: mod_api :: Holder, namespace: & str, name: & str, mod_id: & str) { if !super::listened(HookId::AttachmentChanged) { return; }
+ let mut event = AttachmentChangedEvent { holder, namespace, name, mod_id }; { let mut _entered = super::runtime::ListenerScope::new(); for (_, owner) in super::listening(HookId::AttachmentChanged) { if owner.id != event.mod_id { continue; } let mod_hook = _entered.enter(owner, "attachment_changed"); mod_hook.attachment_changed(host.reborrow(), &mut event);  } }  }
 /// What [`Hooks::baby_entity_spawn`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 // no wire: borrowed event crosses as call arguments.
@@ -19034,6 +19695,22 @@ pub tag: & 'a horizon_core :: nbt :: Compound,
 #[doc(hidden)] pub fn dispatch_block_entity_data_received(host: &dyn ClientHost, entity: BlockEntityRef, source: BlockEntityDataSource, tag: & horizon_core :: nbt :: Compound) { 
 
 if !super::has_part_hook(HookId::BlockEntityDataReceived) { return; } let part_table = super::parts(HookId::BlockEntityDataReceived, "block_entity_data_received"); let parts = part_table.for_hook(HookId::BlockEntityDataReceived).map_or(&[][..], |table| table.block_entity_kind(|| entity.kind(host).and_then(super::content::registry_keys::block_entity_type_name))); if parts.is_empty() { return; } let mut event = BlockEntityDataReceivedEvent { entity, source, tag }; for part in super::entered_parts(parts, "block_entity_data_received") { part.block_entity_data_received(host, &mut event);  }  }
+/// What [`BlockEntityPart::block_entity_event`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+#[derive(horizon_mod_api_macros::Wire)]
+pub struct BlockEntityEventEvent {
+pub id: BlockEntityTypeKey,
+pub entity: BlockEntityRef,
+pub level: LevelRef,
+pub pos: [i32 ; 3],
+pub state: BlockState,
+pub a: i32,
+pub b: i32,
+}
+#[doc(hidden)] pub fn dispatch_block_entity_event(mut host: HostSide, call: calls::BlockEntityEventCall<'_>) { let calls::BlockEntityEventCall { id, entity, level, pos, state, a, b, handled } = call;
+
+if handled.is_some() { return; } 
+if !super::has_part_hook(HookId::BlockEntityEvent) { return; } let part_table = super::parts(HookId::BlockEntityEvent, "block_entity_event"); let parts = part_table.for_hook(HookId::BlockEntityEvent).map_or(&[][..], |table| table.block_entity_kind(|| super::content::registry_keys::block_entity_type_name(id))); if parts.is_empty() { return; } let mut event = BlockEntityEventEvent { id, entity, level, pos, state, a, b }; for part in super::entered_parts(parts, "block_entity_event") { if let Some(replacement) = part.block_entity_event(host.reborrow(), &mut event) { *handled = Some(replacement);  break; }  }  }
 /// What [`BlockEntityPart::block_entity_on_load`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 #[derive(horizon_mod_api_macros::Wire)]
@@ -19090,6 +19767,20 @@ pub distance: f64,
 #[doc(hidden)] pub fn dispatch_block_entity_view_distance(host: &dyn ClientHost, block: & str, distance: & mut f64) { 
 
 if !super::has_part_hook(HookId::BlockEntityViewDistance) { return; } let part_table = super::parts(HookId::BlockEntityViewDistance, "block_entity_view_distance"); let parts = part_table.for_hook(HookId::BlockEntityViewDistance).map_or(&[][..], |table| table.block_entity(|| Some(block))); if parts.is_empty() { return; } let mut event = BlockEntityViewDistanceEvent { block, distance: *distance }; for part in super::entered_parts(parts, "block_entity_view_distance") { part.block_entity_view_distance(host, &mut event);  } *distance = event.distance; }
+/// What [`BlockPart::block_event`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+#[derive(horizon_mod_api_macros::Wire)]
+pub struct BlockEventEvent {
+pub level: LevelRef,
+pub pos: [i32 ; 3],
+pub state: BlockState,
+pub a: i32,
+pub b: i32,
+}
+#[doc(hidden)] pub fn dispatch_block_event(mut host: HostSide, call: calls::BlockEventCall<'_>) { let calls::BlockEventCall { level, pos, state, a, b, handled } = call;
+
+if handled.is_some() { return; } 
+if !super::has_part_hook(HookId::BlockEvent) { return; } let part_table = super::parts(HookId::BlockEvent, "block_event"); let parts = part_table.for_hook(HookId::BlockEvent).map_or(&[][..], |table| table.block_value(state)); if parts.is_empty() { return; } let mut event = BlockEventEvent { level, pos, state, a, b }; for part in super::entered_parts(parts, "block_event") { if let Some(replacement) = part.block_event(host.reborrow(), &mut event) { *handled = Some(replacement);  break; }  }  }
 /// What [`BlockPart::block_jump_factor`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 #[derive(horizon_mod_api_macros::Wire)]
@@ -19436,6 +20127,21 @@ pub fluid_pos: BlockPos,
 #[doc(hidden)] pub fn dispatch_can_be_hydrated(level: &dyn LevelHost, dimension: LevelDimension, state: BlockState, pos: BlockPos, fluid: mod_api :: FluidState, fluid_pos: BlockPos, hydrates: & mut Option < bool >) { 
 if hydrates.is_some() { return; } 
 if !super::has_part_hook(HookId::CanBeHydrated) { return; } let part_table = super::parts(HookId::CanBeHydrated, "can_be_hydrated"); let parts = part_table.for_hook(HookId::CanBeHydrated).map_or(&[][..], |table| table.block_value(state)); if parts.is_empty() { return; } let mut event = CanBeHydratedEvent { dimension, state, pos, fluid, fluid_pos }; for part in super::entered_parts(parts, "can_be_hydrated") { if let Some(replacement) = part.can_be_hydrated(level, &mut event) { *hydrates = Some(replacement);  break; }  }  }
+/// What [`BlockPart::can_be_replaced`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+// no wire: borrowed event crosses as call arguments.
+pub struct CanBeReplacedEvent<'a> {
+pub dimension: LevelDimension,
+pub pos: BlockPos,
+pub state: BlockState,
+pub block_entity: Option < BlockEntityRef >,
+pub context: & 'a PlacementContext,
+pub stack: Option < & 'a ItemStack >,
+}
+#[doc(hidden)] pub fn dispatch_can_be_replaced(level: &dyn LevelHost, call: calls::CanBeReplacedCall<'_>) { let calls::CanBeReplacedCall { dimension, pos, state, block_entity, context, stack, replaceable } = call;
+
+if replaceable.is_some() { return; } 
+if !super::has_part_hook(HookId::CanBeReplaced) { return; } let part_table = super::parts(HookId::CanBeReplaced, "can_be_replaced"); let parts = part_table.for_hook(HookId::CanBeReplaced).map_or(&[][..], |table| table.block_value(state)); if parts.is_empty() { return; } let mut event = CanBeReplacedEvent { dimension, pos, state, block_entity, context, stack }; for part in super::entered_parts(parts, "can_be_replaced") { if let Some(replacement) = part.can_be_replaced(level, &mut event) { *replaceable = Some(replacement);  break; }  }  }
 /// What [`Hooks::can_continue_sleeping`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 // no wire: borrowed event crosses as call arguments.
@@ -19737,6 +20443,18 @@ pub cancelled: bool,
 #[doc(hidden)] pub fn dispatch_client_chat_clear(host: &mut dyn ClientHost, call: calls::ClientChatClearCall<'_>) { let calls::ClientChatClearCall { clear_sent, cancel } = call;
 if !super::listened(HookId::ClientChatClear) { return; }
 if *cancel && !super::receives_cancelled(HookId::ClientChatClear) { return; } let mut event = ClientChatClearEvent { clear_sent, cancelled: *cancel }; { let mut _entered = super::runtime::ListenerScope::new(); for (receives_cancelled, mod_entry) in super::listening(HookId::ClientChatClear) { if event.cancelled && !receives_cancelled { continue; } let mod_hook = _entered.enter(mod_entry, "client_chat_clear"); if matches!(mod_hook.client_chat_clear(&mut *host, &mut event), Flow::Cancel) { event.cancelled = true; } } } *cancel = event.cancelled;  }
+/// What [`Hooks::client_chat_display`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+// no wire: borrowed event crosses as call arguments.
+pub struct ClientChatDisplayEvent<'a> {
+pub id: u64,
+pub added: u64,
+pub text: & 'a Text,
+pub display: & 'a mut ChatDisplay,
+}
+#[doc(hidden)] pub fn dispatch_client_chat_display(host: &dyn ClientHost, call: calls::ClientChatDisplayCall<'_>) { let calls::ClientChatDisplayCall { id, added, text, display } = call;
+if !super::listened(HookId::ClientChatDisplay) { return; }
+ let mut event = ClientChatDisplayEvent { id, added, text, display }; for mod_hook in super::entered(HookId::ClientChatDisplay, "client_chat_display") { if super::contain_listener_refusal(|| { mod_hook.client_chat_display(host, &mut event);  false }) { break; } }  }
 /// What [`Hooks::client_chat_received`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 // no wire: borrowed event crosses as call arguments.
@@ -19783,6 +20501,19 @@ pub vanilla: ClickInput,
 #[doc(hidden)] pub fn dispatch_client_click_input(host: &mut dyn ClientHost, call: calls::ClientClickInputCall<'_>) { let calls::ClientClickInputCall { held_repeat, vanilla, input } = call;
 if !super::listened(HookId::ClientClickInput) { return; }
 if input.is_some() { return; }  let mut event = ClientClickInputEvent { held_repeat, vanilla }; for mod_hook in super::entered(HookId::ClientClickInput, "client_click_input") { if super::contain_listener_refusal(|| { if let Some(replacement) = mod_hook.client_click_input(&mut *host, &mut event) { *input = Some(replacement);  return true; }  false }) { break; } }  }
+/// What [`Hooks::client_connect_pre`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+// no wire: borrowed event crosses as call arguments.
+pub struct ClientConnectPreEvent<'a> {
+pub address: & 'a str,
+pub name: Option < & 'a str >,
+/// Whether the event is cancelled: by the game or an earlier listener, or by this one
+/// setting it. Only a listener that receives cancelled events (`#[listener(receive_cancelled)]`)
+/// sees `true`, and setting it back to `false` lets the game's behaviour run.
+pub cancelled: bool,
+}
+#[doc(hidden)] pub fn dispatch_client_connect_pre(host: &dyn ClientHost, address: & str, name: Option < & str >, cancel: & mut bool) { if !super::listened(HookId::ClientConnectPre) { return; }
+if *cancel && !super::receives_cancelled(HookId::ClientConnectPre) { return; } let mut event = ClientConnectPreEvent { address, name, cancelled: *cancel }; { let mut _entered = super::runtime::ListenerScope::new(); for (receives_cancelled, mod_entry) in super::listening(HookId::ClientConnectPre) { if event.cancelled && !receives_cancelled { continue; } let mod_hook = _entered.enter(mod_entry, "client_connect_pre"); event.address = address; event.name = name; if matches!(mod_hook.client_connect_pre(host, &mut event), Flow::Cancel) { event.cancelled = true; } } } *cancel = event.cancelled;  }
 /// What [`Hooks::client_connection_init`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 #[derive(horizon_mod_api_macros::Wire)]
@@ -19792,6 +20523,28 @@ pub reconfigured: bool,
 }
 #[doc(hidden)] pub fn dispatch_client_connection_init(host: &mut dyn ClientHost, external_server: bool, reconfigured: bool) { if !super::listened(HookId::ClientConnectionInit) { return; }
  let mut event = ClientConnectionInitEvent { external_server, reconfigured }; for mod_hook in super::entered(HookId::ClientConnectionInit, "client_connection_init") { if super::contain_listener_refusal(|| { mod_hook.client_connection_init(&mut *host, &mut event);  false }) { break; } }  }
+/// What [`Hooks::client_crosshair`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+// no wire: borrowed event crosses as call arguments.
+pub struct ClientCrosshairEvent<'a> {
+pub block: Option < mod_api :: CrosshairTarget >,
+pub entity: Option < mod_api :: CrosshairTarget >,
+pub target: & 'a mut Option < mod_api :: CrosshairTarget >,
+}
+#[doc(hidden)] pub fn dispatch_client_crosshair(host: &mut dyn ClientHost, block: Option < mod_api :: CrosshairTarget >, entity: Option < mod_api :: CrosshairTarget >, target: & mut Option < mod_api :: CrosshairTarget >) { if !super::listened(HookId::ClientCrosshair) { return; }
+ let mut event = ClientCrosshairEvent { block, entity, target }; for mod_hook in super::entered(HookId::ClientCrosshair, "client_crosshair") { if super::contain_listener_refusal(|| { mod_hook.client_crosshair(&mut *host, &mut event);  false }) { break; } }  }
+/// What [`Hooks::client_entity_leave`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+// no wire: borrowed event crosses as call arguments.
+pub struct ClientEntityLeaveEvent<'a> {
+pub entity: EntityRef,
+pub kind: & 'a str,
+pub uuid: mod_api :: EntityUuid,
+pub position: [f64 ; 3],
+pub reason: mod_api :: ClientEntityLeaveReason,
+}
+#[doc(hidden)] pub fn dispatch_client_entity_leave(host: &mut dyn ClientHost, entity: EntityRef, kind: & str, uuid: mod_api :: EntityUuid, position: [f64 ; 3], reason: mod_api :: ClientEntityLeaveReason) { if !super::listened(HookId::ClientEntityLeave) { return; }
+ let mut event = ClientEntityLeaveEvent { entity, kind, uuid, position, reason }; for mod_hook in super::entered(HookId::ClientEntityLeave, "client_entity_leave") { if super::contain_listener_refusal(|| { mod_hook.client_entity_leave(&mut *host, &mut event);  false }) { break; } }  }
 /// What [`Hooks::client_http_response`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 // no wire: borrowed event crosses as call arguments.
@@ -19883,7 +20636,7 @@ pub packet: & 'a ClientPacket,
 pub body: & 'a mut Vec < u8 >,
 }
 #[doc(hidden)] pub fn dispatch_client_packet_body(host: &mut dyn ClientHost, packet: & ClientPacket, body: & mut Vec < u8 >) { if !super::listened(HookId::ClientPacketBody) { return; }
- let mut event = ClientPacketBodyEvent { packet, body }; for mod_hook in super::entered(HookId::ClientPacketBody, "client_packet_body") { if super::contain_listener_refusal(|| { mod_hook.client_packet_body(&mut *host, &mut event);  false }) { break; } }  }
+ let mut event = ClientPacketBodyEvent { packet, body }; for mod_hook in super::entered_client_packet_body(packet) { if super::contain_listener_refusal(|| { mod_hook.client_packet_body(&mut *host, &mut event);  false }) { break; } }  }
 /// What [`Hooks::client_packet_send`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 // no wire: borrowed event crosses as call arguments.
@@ -20119,6 +20872,18 @@ pub default_limit: i32,
 }
 #[doc(hidden)] pub fn dispatch_command_block_modification_limit(host: &mut dyn ServerHost, default_limit: i32, limit: & mut Option < i32 >) { if !super::listened(HookId::CommandBlockModificationLimit) { return; }
 if limit.is_some() { return; }  let mut event = CommandBlockModificationLimitEvent { default_limit }; for mod_hook in super::entered(HookId::CommandBlockModificationLimit, "command_block_modification_limit") { if super::contain_listener_refusal(|| { if let Some(replacement) = mod_hook.command_block_modification_limit(&mut *host, &mut event) { *limit = Some(replacement);  return true; }  false }) { break; } }  }
+/// What [`Hooks::command_suggestions`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+// no wire: borrowed event crosses as call arguments.
+pub struct CommandSuggestionsEvent<'a> {
+pub input: & 'a str,
+pub start: usize,
+pub cursor: usize,
+pub offered: & 'a [Suggestion],
+pub completions: & 'a mut Vec < Suggestion >,
+}
+#[doc(hidden)] pub fn dispatch_command_suggestions(host: &dyn ClientHost, input: & str, start: usize, cursor: usize, offered: & [Suggestion], completions: & mut Vec < Suggestion >) { if !super::listened(HookId::CommandSuggestions) { return; }
+ let mut event = CommandSuggestionsEvent { input, start, cursor, offered, completions }; for mod_hook in super::entered(HookId::CommandSuggestions, "command_suggestions") { if super::contain_listener_refusal(|| { mod_hook.command_suggestions(host, &mut event);  false }) { break; } }  }
 /// What [`Hooks::component_hover`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 // no wire: borrowed event crosses as call arguments.
@@ -20380,6 +21145,17 @@ pub mod_id: & 'a mut Option < String >,
 #[doc(hidden)] pub fn dispatch_creator_mod_id(host: &dyn Host, stack: & ItemStack, mod_id: & mut Option < String >) { 
 
 if !super::has_part_hook(HookId::CreatorModId) { return; } let part_table = super::parts(HookId::CreatorModId, "creator_mod_id"); let parts = part_table.for_hook(HookId::CreatorModId).map_or(&[][..], |table| table.item(|| super::content::registry_keys::item_id(stack.item()))); if parts.is_empty() { return; } let mut event = CreatorModIdEvent { stack, mod_id }; for part in super::entered_parts(parts, "creator_mod_id") { part.creator_mod_id(host, &mut event);  }  }
+/// What [`Hooks::critical_hit_v2`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+// no wire: borrowed event crosses as call arguments.
+pub struct CriticalHitV2Event<'a> {
+pub target_kind: & 'a str,
+pub vanilla_critical: bool,
+pub critical: bool,
+pub damage_multiplier: f32,
+}
+#[doc(hidden)] pub fn dispatch_critical_hit_v2(mut host: HostSide, target_kind: & str, vanilla_critical: bool, critical: & mut bool, damage_multiplier: & mut f32) { if !super::listened(HookId::CriticalHitV2) { return; }
+ let mut event = CriticalHitV2Event { target_kind, vanilla_critical, critical: *critical, damage_multiplier: *damage_multiplier }; for mod_hook in super::entered(HookId::CriticalHitV2, "critical_hit_v2") { if super::contain_listener_refusal(|| { mod_hook.critical_hit_v2(host.reborrow(), &mut event);  false }) { break; } } *critical = event.critical;*damage_multiplier = event.damage_multiplier; }
 /// What [`Hooks::crop_grow_pre`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 // no wire: borrowed event crosses as call arguments.
@@ -20869,6 +21645,17 @@ pub cancelled: bool,
 #[doc(hidden)] pub fn dispatch_entity_footstep(host: &dyn ClientHost, call: calls::EntityFootstepCall<'_>) { let calls::EntityFootstepCall { entity, kind, pos, state, sound, volume, pitch, muffled, sneaking, swimming, canceled } = call;
 if !super::listened(HookId::EntityFootstep) { return; }
 if *canceled && !super::receives_cancelled(HookId::EntityFootstep) { return; } let mut event = EntityFootstepEvent { entity, kind, pos, state, sound, volume, pitch, muffled, sneaking, swimming, cancelled: *canceled }; { let mut _entered = super::runtime::ListenerScope::new(); for (receives_cancelled, mod_entry) in super::listening(HookId::EntityFootstep) { if event.cancelled && !receives_cancelled { continue; } let mod_hook = _entered.enter(mod_entry, "entity_footstep"); if matches!(mod_hook.entity_footstep(host, &mut event), Flow::Cancel) { event.cancelled = true; } } } *canceled = event.cancelled;  }
+/// What [`Hooks::entity_gravity`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+// no wire: borrowed event crosses as call arguments.
+pub struct EntityGravityEvent<'a> {
+pub entity: mod_api :: EntityRef,
+pub kind: & 'a str,
+pub position: [f64 ; 3],
+pub gravity: & 'a mut [f64 ; 3],
+}
+#[doc(hidden)] pub fn dispatch_entity_gravity(context: &dyn LoopContext, entity: mod_api :: EntityRef, kind: & str, position: [f64 ; 3], gravity: & mut [f64 ; 3]) { if !super::listened(HookId::EntityGravity) { return; }
+ let mut event = EntityGravityEvent { entity, kind, position, gravity }; for mod_hook in super::entered(HookId::EntityGravity, "entity_gravity") { if super::contain_listener_refusal(|| { mod_hook.entity_gravity(context, &mut event);  false }) { break; } }  }
 /// What [`BlockPart::entity_inside`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 // no wire: borrowed event crosses as call arguments.
@@ -21154,6 +21941,29 @@ pub cancelled: bool,
 #[doc(hidden)] pub fn dispatch_finalize_spawn(host: &dyn Host, call: calls::FinalizeSpawnCall<'_>) { let calls::FinalizeSpawnCall { dimension, kind, reason, pos, spawner, difficulty, spawn_cancelled, mob, edits, group, cancel } = call;
 if !super::listened(HookId::FinalizeSpawn) { return; }
 if *cancel && !super::receives_cancelled(HookId::FinalizeSpawn) { return; } let mut event = FinalizeSpawnEvent { dimension, kind, reason, pos, spawner, difficulty, spawn_cancelled: *spawn_cancelled, mob, edits, group, cancelled: *cancel }; { let mut _entered = super::runtime::ListenerScope::new(); for (receives_cancelled, mod_entry) in super::listening(HookId::FinalizeSpawn) { if event.cancelled && !receives_cancelled { continue; } let mod_hook = _entered.enter(mod_entry, "finalize_spawn"); if matches!(mod_hook.finalize_spawn(host, &mut event), Flow::Cancel) { event.cancelled = true; } } } *cancel = event.cancelled; *spawn_cancelled = event.spawn_cancelled; }
+/// What [`Hooks::first_person_swing_duration`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+// no wire: borrowed event crosses as call arguments.
+pub struct FirstPersonSwingDurationEvent<'a> {
+pub hand: Hand,
+pub stack: Option < & 'a mod_api :: ItemStack >,
+pub item_ticks: i32,
+pub ticks: i32,
+}
+#[doc(hidden)] pub fn dispatch_first_person_swing_duration(host: &dyn ClientHost, hand: Hand, stack: Option < & mod_api :: ItemStack >, item_ticks: i32, ticks: & mut i32) { if !super::listened(HookId::FirstPersonSwingDuration) { return; }
+ let mut event = FirstPersonSwingDurationEvent { hand, stack, item_ticks, ticks: *ticks }; for mod_hook in super::entered(HookId::FirstPersonSwingDuration, "first_person_swing_duration") { if super::contain_listener_refusal(|| { mod_hook.first_person_swing_duration(host, &mut event);  false }) { break; } } *ticks = event.ticks; }
+/// What [`Hooks::fishing_medium`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+// no wire: borrowed event crosses as call arguments.
+pub struct FishingMediumEvent<'a> {
+pub entity: EntityRef,
+pub dimension: & 'a str,
+pub position: Vec3,
+pub owner: Option < Vec3 >,
+}
+#[doc(hidden)] pub fn dispatch_fishing_medium(host: &dyn Host, call: calls::FishingMediumCall<'_>) { let calls::FishingMediumCall { entity, dimension, position, owner, medium } = call;
+if !super::listened(HookId::FishingMedium) { return; }
+if medium.is_some() { return; }  let mut event = FishingMediumEvent { entity, dimension, position, owner }; for mod_hook in super::entered(HookId::FishingMedium, "fishing_medium") { if super::contain_listener_refusal(|| { if let Some(replacement) = mod_hook.fishing_medium(host, &mut event) { *medium = Some(replacement);  return true; }  false }) { break; } }  }
 /// What [`Hooks::flip_frame`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 #[derive(horizon_mod_api_macros::Wire)]
@@ -21171,6 +21981,17 @@ pub flow: & 'a mut [f64 ; 3],
 }
 #[doc(hidden)] pub fn dispatch_fluid_flow(context: &dyn LoopContext, fluid: & str, pos: BlockPos, flow: & mut [f64 ; 3]) { if !super::listened(HookId::FluidFlow) { return; }
  let mut event = FluidFlowEvent { fluid, pos, flow }; for mod_hook in super::entered(HookId::FluidFlow, "fluid_flow") { if super::contain_listener_refusal(|| { mod_hook.fluid_flow(context, &mut event);  false }) { break; } }  }
+/// What [`Hooks::fluid_gravity`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+// no wire: borrowed event crosses as call arguments.
+pub struct FluidGravityEvent<'a> {
+pub dimension: LevelDimension,
+pub pos: BlockPos,
+pub fluid: & 'a str,
+pub down: & 'a mut Direction,
+}
+#[doc(hidden)] pub fn dispatch_fluid_gravity(level: &dyn LevelHost, dimension: LevelDimension, pos: BlockPos, fluid: & str, down: & mut Direction) { if !super::listened(HookId::FluidGravity) { return; }
+ let mut event = FluidGravityEvent { dimension, pos, fluid, down }; for mod_hook in super::entered(HookId::FluidGravity, "fluid_gravity") { if super::contain_listener_refusal(|| { mod_hook.fluid_gravity(level, &mut event);  false }) { break; } }  }
 /// What [`Hooks::fluid_place_block`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 // no wire: borrowed event crosses as call arguments.
@@ -21623,6 +22444,21 @@ pub color: u32,
 
 
 if !super::has_part_hook(HookId::ItemCountText) { return; } let part_table = super::parts(HookId::ItemCountText, "item_count_text"); let parts = part_table.for_hook(HookId::ItemCountText).map_or(&[][..], |table| table.item(|| super::content::registry_keys::item_id(stack.item()))); if parts.is_empty() { return; } let mut event = ItemCountTextEvent { stack, text, color: *color }; for part in super::entered_parts(parts, "item_count_text") { part.item_count_text(host, &mut event);  } *color = event.color; }
+/// What [`Hooks::item_despawn_pre`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+// no wire: borrowed event crosses as call arguments.
+pub struct ItemDespawnPreEvent<'a> {
+pub item: ItemEntityRef,
+pub level: LevelRef,
+pub pos: [f64 ; 3],
+pub stack: & 'a ItemStack,
+/// Whether the event is cancelled: by the game or an earlier listener, or by this one
+/// setting it. Only a listener that receives cancelled events (`#[listener(receive_cancelled)]`)
+/// sees `true`, and setting it back to `false` lets the game's behaviour run.
+pub cancelled: bool,
+}
+#[doc(hidden)] pub fn dispatch_item_despawn_pre(host: &mut dyn ServerHost, item: ItemEntityRef, level: LevelRef, pos: [f64 ; 3], stack: & ItemStack, canceled: & mut bool) { if !super::listened(HookId::ItemDespawnPre) { return; }
+if *canceled && !super::receives_cancelled(HookId::ItemDespawnPre) { return; } let mut event = ItemDespawnPreEvent { item, level, pos, stack, cancelled: *canceled }; { let mut _entered = super::runtime::ListenerScope::new(); for (receives_cancelled, mod_entry) in super::listening(HookId::ItemDespawnPre) { if event.cancelled && !receives_cancelled { continue; } let mod_hook = _entered.enter(mod_entry, "item_despawn_pre"); if matches!(mod_hook.item_despawn_pre(&mut *host, &mut event), Flow::Cancel) { event.cancelled = true; } } } *canceled = event.cancelled;  }
 /// What [`Hooks::item_fished`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 // no wire: borrowed event crosses as call arguments.
@@ -21852,6 +22688,21 @@ pub struct LeftClickEmptyEvent {
 }
 #[doc(hidden)] pub fn dispatch_left_click_empty(host: &mut dyn ClientHost) { if !super::listened(HookId::LeftClickEmpty) { return; }
  let mut event = LeftClickEmptyEvent {  }; for mod_hook in super::entered(HookId::LeftClickEmpty, "left_click_empty") { if super::contain_listener_refusal(|| { mod_hook.left_click_empty(&mut *host, &mut event);  false }) { break; } }  }
+/// What [`Hooks::level_loading_screen`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+// no wire: borrowed event crosses as call arguments.
+pub struct LevelLoadingScreenEvent<'a> {
+pub from: & 'a str,
+pub to: & 'a str,
+pub reason: mod_api :: DimensionTransitionReason,
+pub cause: mod_api :: DimensionTransitionCause,
+/// Whether the event is cancelled: by the game or an earlier listener, or by this one
+/// setting it. Only a listener that receives cancelled events (`#[listener(receive_cancelled)]`)
+/// sees `true`, and setting it back to `false` lets the game's behaviour run.
+pub cancelled: bool,
+}
+#[doc(hidden)] pub fn dispatch_level_loading_screen(host: &mut dyn ClientHost, from: & str, to: & str, reason: mod_api :: DimensionTransitionReason, cause: mod_api :: DimensionTransitionCause, cancel: & mut bool) { if !super::listened(HookId::LevelLoadingScreen) { return; }
+if *cancel && !super::receives_cancelled(HookId::LevelLoadingScreen) { return; } let mut event = LevelLoadingScreenEvent { from, to, reason, cause, cancelled: *cancel }; { let mut _entered = super::runtime::ListenerScope::new(); for (receives_cancelled, mod_entry) in super::listening(HookId::LevelLoadingScreen) { if event.cancelled && !receives_cancelled { continue; } let mod_hook = _entered.enter(mod_entry, "level_loading_screen"); if matches!(mod_hook.level_loading_screen(&mut *host, &mut event), Flow::Cancel) { event.cancelled = true; } } } *cancel = event.cancelled;  }
 /// What [`Hooks::level_loading_style`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 // no wire: borrowed event crosses as call arguments.
@@ -22325,6 +23176,19 @@ pub links: & 'a mut Vec < [i32 ; 3] >,
 }
 #[doc(hidden)] pub fn dispatch_menu_links(host: &mut dyn ServerHost, player: u128, menu: & str, pos: [i32 ; 3], links: & mut Vec < [i32 ; 3] >) { if !super::listened(HookId::MenuLinks) { return; }
  let mut event = MenuLinksEvent { player, menu, pos, links }; for mod_hook in super::entered(HookId::MenuLinks, "menu_links") { if super::contain_listener_refusal(|| { mod_hook.menu_links(&mut *host, &mut event);  false }) { break; } }  }
+/// What [`BlockEntityPart::menu_quick_move_v2`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+// no wire: borrowed event crosses as call arguments.
+pub struct MenuQuickMoveV2Event<'a> {
+pub pos: [i32 ; 3],
+pub entity: ModBlockEntityView < 'a >,
+pub container_slots: usize,
+pub slot: usize,
+pub stack: & 'a mut Option < mod_api :: ItemStack >,
+}
+#[doc(hidden)] pub fn dispatch_menu_quick_move_v2(host: &mut dyn ServerHost, pos: [i32 ; 3], entity: & mut ModBlockEntity, container_slots: usize, slot: usize, stack: & mut Option < mod_api :: ItemStack >, handled: & mut bool) { 
+if *handled { return; } 
+if !super::has_part_hook(HookId::MenuQuickMoveV2) { return; } let part_table = super::parts(HookId::MenuQuickMoveV2, "menu_quick_move_v2"); let parts = part_table.for_hook(HookId::MenuQuickMoveV2).map_or(&[][..], |table| table.block_entity_kind(|| Some(entity.id()))); if parts.is_empty() { return; } let __asked_entity = entity.snapshot(); let __asked_stack = stack.clone();  for part in super::entered_parts(parts, "menu_quick_move_v2") { if super::taken_alone(&mut *host, |host| { let mut event = MenuQuickMoveV2Event { pos, entity: ModBlockEntityView::new(&mut *entity), container_slots, slot, stack: &mut *stack }; part.menu_quick_move_v2(&mut *host, &mut event) }) { *handled = true; break; } entity.apply_snapshot(__asked_entity.clone()); stack.clone_from(&__asked_stack);  }  }
 /// What [`MenuPart::menu_screen`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 // no wire: borrowed event crosses as call arguments.
@@ -22440,6 +23304,16 @@ pub dry_run: bool,
 
 if result.is_some() { return; } 
 if !super::has_part_hook(HookId::MenuTransfer) { return; } let part_table = super::parts(HookId::MenuTransfer, "menu_transfer"); let parts = part_table.for_hook(HookId::MenuTransfer).map_or(&[][..], |table| table.menu(|| Some(menu))); if parts.is_empty() { return; } let mut event = MenuTransferEvent { player, menu, pos, recipe, max, dry_run }; for part in super::entered_parts(parts, "menu_transfer") { if let Some(replacement) = part.menu_transfer(&mut *host, &mut event) { *result = Some(replacement);  break; }  }  }
+/// What [`Hooks::merchant_offers_rolled`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+// no wire: borrowed event crosses as call arguments.
+pub struct MerchantOffersRolledEvent<'a> {
+pub merchant: mod_api :: MerchantRef,
+pub level: i32,
+pub offers: & 'a mut Vec < MerchantOffer >,
+}
+#[doc(hidden)] pub fn dispatch_merchant_offers_rolled(host: &mut dyn ServerHost, merchant: mod_api :: MerchantRef, level: i32, offers: & mut Vec < MerchantOffer >) { if !super::listened(HookId::MerchantOffersRolled) { return; }
+ let mut event = MerchantOffersRolledEvent { merchant, level, offers }; for mod_hook in super::entered(HookId::MerchantOffersRolled, "merchant_offers_rolled") { if super::contain_listener_refusal(|| { mod_hook.merchant_offers_rolled(&mut *host, &mut event);  false }) { break; } }  }
 /// What [`BlockPart::minecart_pass`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 #[derive(horizon_mod_api_macros::Wire)]
@@ -22702,6 +23576,24 @@ pub sprint: bool,
 #[doc(hidden)] pub fn dispatch_movement_input(host: &dyn ClientHost, call: calls::MovementInputCall<'_>) { let calls::MovementInputCall { forward, strafe, jump, sneak, forward_key, backward_key, left_key, right_key, sprint } = call;
 if !super::listened(HookId::MovementInput) { return; }
  let mut event = MovementInputEvent { forward: *forward, strafe: *strafe, jump: *jump, sneak: *sneak, forward_key: *forward_key, backward_key: *backward_key, left_key: *left_key, right_key: *right_key, sprint: *sprint }; for mod_hook in super::entered(HookId::MovementInput, "movement_input") { if super::contain_listener_refusal(|| { mod_hook.movement_input(host, &mut event);  false }) { break; } } *forward = event.forward;*strafe = event.strafe;*jump = event.jump;*sneak = event.sneak;*forward_key = event.forward_key;*backward_key = event.backward_key;*left_key = event.left_key;*right_key = event.right_key;*sprint = event.sprint; }
+/// What [`Hooks::movement_input_v2`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+#[derive(horizon_mod_api_macros::Wire)]
+pub struct MovementInputV2Event {
+pub forward: f32,
+pub strafe: f32,
+pub jump: bool,
+pub sneak: bool,
+pub forward_key: bool,
+pub backward_key: bool,
+pub left_key: bool,
+pub right_key: bool,
+pub sprint: bool,
+pub hold_sprint_off: bool,
+}
+#[doc(hidden)] pub fn dispatch_movement_input_v2(host: &dyn ClientHost, call: calls::MovementInputV2Call<'_>) { let calls::MovementInputV2Call { forward, strafe, jump, sneak, forward_key, backward_key, left_key, right_key, sprint, hold_sprint_off } = call;
+if !super::listened(HookId::MovementInputV2) { return; }
+ let mut event = MovementInputV2Event { forward: *forward, strafe: *strafe, jump: *jump, sneak: *sneak, forward_key: *forward_key, backward_key: *backward_key, left_key: *left_key, right_key: *right_key, sprint: *sprint, hold_sprint_off: *hold_sprint_off }; for mod_hook in super::entered(HookId::MovementInputV2, "movement_input_v2") { if super::contain_listener_refusal(|| { mod_hook.movement_input_v2(host, &mut event);  false }) { break; } } *forward = event.forward;*strafe = event.strafe;*jump = event.jump;*sneak = event.sneak;*forward_key = event.forward_key;*backward_key = event.backward_key;*left_key = event.left_key;*right_key = event.right_key;*sprint = event.sprint;*hold_sprint_off = event.hold_sprint_off; }
 /// What [`Hooks::note_block_change`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 // no wire: borrowed event crosses as call arguments.
@@ -23085,6 +23977,19 @@ pub face: Direction,
 
 if *cancel { return; } 
 if !super::has_part_hook(HookId::PlayHitSound) { return; } let part_table = super::parts(HookId::PlayHitSound, "play_hit_sound"); let parts = part_table.for_hook(HookId::PlayHitSound).map_or(&[][..], |table| table.block_value(state)); if parts.is_empty() { return; } let mut event = PlayHitSoundEvent { state, pos, face }; for part in super::entered_parts(parts, "play_hit_sound") { if matches!(part.play_hit_sound(&mut *host, &mut event), Flow::Cancel) { *cancel = true;  break; }  }  }
+/// What [`Hooks::player_advancement_effects`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+// no wire: borrowed event crosses as call arguments.
+pub struct PlayerAdvancementEffectsEvent<'a> {
+pub player: PlayerRef,
+pub advancement: & 'a Identifier,
+/// Whether the event is cancelled: by the game or an earlier listener, or by this one
+/// setting it. Only a listener that receives cancelled events (`#[listener(receive_cancelled)]`)
+/// sees `true`, and setting it back to `false` lets the game's behaviour run.
+pub cancelled: bool,
+}
+#[doc(hidden)] pub fn dispatch_player_advancement_effects(host: &mut dyn ServerHost, player: PlayerRef, advancement: & Identifier, canceled: & mut bool) { if !super::listened(HookId::PlayerAdvancementEffects) { return; }
+if *canceled && !super::receives_cancelled(HookId::PlayerAdvancementEffects) { return; } let mut event = PlayerAdvancementEffectsEvent { player, advancement, cancelled: *canceled }; { let mut _entered = super::runtime::ListenerScope::new(); for (receives_cancelled, mod_entry) in super::listening(HookId::PlayerAdvancementEffects) { if event.cancelled && !receives_cancelled { continue; } let mod_hook = _entered.enter(mod_entry, "player_advancement_effects"); if matches!(mod_hook.player_advancement_effects(&mut *host, &mut event), Flow::Cancel) { event.cancelled = true; } } } *canceled = event.cancelled;  }
 /// What [`Hooks::player_air_right_click`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 // no wire: borrowed event crosses as call arguments.
@@ -23361,6 +24266,21 @@ pub displayname: & 'a mut Text,
 }
 #[doc(hidden)] pub fn dispatch_player_name_format(context: &dyn LoopContext, username: & Text, displayname: & mut Text) { if !super::listened(HookId::PlayerNameFormat) { return; }
  let mut event = PlayerNameFormatEvent { username, displayname }; for mod_hook in super::entered(HookId::PlayerNameFormat, "player_name_format") { if super::contain_listener_refusal(|| { mod_hook.player_name_format(context, &mut event);  false }) { break; } }  }
+/// What [`Hooks::player_open_sign_pre`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+#[derive(horizon_mod_api_macros::Wire)]
+pub struct PlayerOpenSignPreEvent {
+pub player: PlayerRef,
+pub sign: BlockEntityRef,
+pub front: bool,
+pub placed: bool,
+/// Whether the event is cancelled: by the game or an earlier listener, or by this one
+/// setting it. Only a listener that receives cancelled events (`#[listener(receive_cancelled)]`)
+/// sees `true`, and setting it back to `false` lets the game's behaviour run.
+pub cancelled: bool,
+}
+#[doc(hidden)] pub fn dispatch_player_open_sign_pre(host: &mut dyn ServerHost, player: PlayerRef, sign: BlockEntityRef, front: bool, placed: bool, canceled: & mut bool) { if !super::listened(HookId::PlayerOpenSignPre) { return; }
+if *canceled && !super::receives_cancelled(HookId::PlayerOpenSignPre) { return; } let mut event = PlayerOpenSignPreEvent { player, sign, front, placed, cancelled: *canceled }; { let mut _entered = super::runtime::ListenerScope::new(); for (receives_cancelled, mod_entry) in super::listening(HookId::PlayerOpenSignPre) { if event.cancelled && !receives_cancelled { continue; } let mod_hook = _entered.enter(mod_entry, "player_open_sign_pre"); if matches!(mod_hook.player_open_sign_pre(&mut *host, &mut event), Flow::Cancel) { event.cancelled = true; } } } *canceled = event.cancelled;  }
 /// What [`Hooks::player_passage_cross`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 #[derive(horizon_mod_api_macros::Wire)]
@@ -23471,6 +24391,20 @@ pub display_name: & 'a mut Option < Text >,
 }
 #[doc(hidden)] pub fn dispatch_player_tab_list_name_format(context: &dyn LoopContext, player: u128, name: & str, display_name: & mut Option < Text >) { if !super::listened(HookId::PlayerTabListNameFormat) { return; }
  let mut event = PlayerTabListNameFormatEvent { player, name, display_name }; for mod_hook in super::entered(HookId::PlayerTabListNameFormat, "player_tab_list_name_format") { if super::contain_listener_refusal(|| { mod_hook.player_tab_list_name_format(context, &mut event);  false }) { break; } }  }
+/// What [`Hooks::player_take_lectern_book_pre`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+// no wire: borrowed event crosses as call arguments.
+pub struct PlayerTakeLecternBookPreEvent<'a> {
+pub player: PlayerRef,
+pub lectern: BlockEntityRef,
+pub book: & 'a ItemStack,
+/// Whether the event is cancelled: by the game or an earlier listener, or by this one
+/// setting it. Only a listener that receives cancelled events (`#[listener(receive_cancelled)]`)
+/// sees `true`, and setting it back to `false` lets the game's behaviour run.
+pub cancelled: bool,
+}
+#[doc(hidden)] pub fn dispatch_player_take_lectern_book_pre(host: &mut dyn ServerHost, player: PlayerRef, lectern: BlockEntityRef, book: & ItemStack, canceled: & mut bool) { if !super::listened(HookId::PlayerTakeLecternBookPre) { return; }
+if *canceled && !super::receives_cancelled(HookId::PlayerTakeLecternBookPre) { return; } let mut event = PlayerTakeLecternBookPreEvent { player, lectern, book, cancelled: *canceled }; { let mut _entered = super::runtime::ListenerScope::new(); for (receives_cancelled, mod_entry) in super::listening(HookId::PlayerTakeLecternBookPre) { if event.cancelled && !receives_cancelled { continue; } let mod_hook = _entered.enter(mod_entry, "player_take_lectern_book_pre"); if matches!(mod_hook.player_take_lectern_book_pre(&mut *host, &mut event), Flow::Cancel) { event.cancelled = true; } } } *canceled = event.cancelled;  }
 /// What [`Hooks::player_teleport_cause`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 // no wire: borrowed event crosses as call arguments.
@@ -24071,6 +25005,16 @@ pub cancelled: bool,
 }
 #[doc(hidden)] pub fn dispatch_reload_overlay(host: &dyn ClientHost, progress: f32, stage: mod_api :: ReloadOverlayStage, line: & str, draw: & mut dyn DrawContext, canceled: & mut bool) { if !super::listened(HookId::ReloadOverlay) { return; }
 if *canceled && !super::receives_cancelled(HookId::ReloadOverlay) { return; } let mut event = ReloadOverlayEvent { progress, stage, line, draw, cancelled: *canceled }; { let mut _entered = super::runtime::ListenerScope::new(); for (receives_cancelled, mod_entry) in super::listening(HookId::ReloadOverlay) { if event.cancelled && !receives_cancelled { continue; } let mod_hook = _entered.enter(mod_entry, "reload_overlay"); if matches!(mod_hook.reload_overlay(host, &mut event), Flow::Cancel) { event.cancelled = true; } } } *canceled = event.cancelled;  }
+/// What [`Hooks::reload_overlay_v2`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+// no wire: borrowed event crosses as call arguments.
+pub struct ReloadOverlayV2Event<'a> {
+pub state: mod_api :: ReloadOverlayState,
+pub line: & 'a str,
+pub draw: & 'a mut dyn DrawContext,
+}
+#[doc(hidden)] pub fn dispatch_reload_overlay_v2(host: &dyn ClientHost, state: mod_api :: ReloadOverlayState, line: & str, draw: & mut dyn DrawContext, replacement: & mut Option < mod_api :: ReloadOverlayReplacement >) { if !super::listened(HookId::ReloadOverlayV2) { return; }
+if replacement.is_some() { return; }  let mut event = ReloadOverlayV2Event { state, line, draw }; for mod_hook in super::entered(HookId::ReloadOverlayV2, "reload_overlay_v2") { if super::contain_listener_refusal(|| { if let Some(replacement_) = mod_hook.reload_overlay_v2(host, &mut event) { *replacement = Some(replacement_);  return true; }  false }) { break; } }  }
 /// What [`BlockPart::remove_block`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 #[derive(horizon_mod_api_macros::Wire)]
@@ -24099,6 +25043,32 @@ pub cancelled: bool,
 }
 #[doc(hidden)] pub fn dispatch_render_arm(host: &dyn ClientHost, player: u128, player_entity_id: i32, left: bool, draw: & mut dyn BlockEntityDrawContext, canceled: & mut bool) { if !super::listened(HookId::RenderArm) { return; }
 if *canceled && !super::receives_cancelled(HookId::RenderArm) { return; } let mut event = RenderArmEvent { player, player_entity_id, left, draw, cancelled: *canceled }; { let mut _entered = super::runtime::ListenerScope::new(); for (receives_cancelled, mod_entry) in super::listening(HookId::RenderArm) { if event.cancelled && !receives_cancelled { continue; } let mod_hook = _entered.enter(mod_entry, "render_arm"); if matches!(mod_hook.render_arm(host, &mut event), Flow::Cancel) { event.cancelled = true; } } } *canceled = event.cancelled;  }
+/// What [`BlockEntityPart::render_block_entity_post`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+// no wire: borrowed event crosses as call arguments.
+pub struct RenderBlockEntityPostEvent<'a> {
+pub block: & 'a str,
+pub pos: [i32 ; 3],
+pub state: BlockState,
+pub entity: Option < BlockEntityRef >,
+pub draw: & 'a mut dyn BlockEntityDrawContext,
+}
+#[doc(hidden)] pub fn dispatch_render_block_entity_post(host: &dyn ClientHost, block: & str, pos: [i32 ; 3], state: BlockState, entity: Option < BlockEntityRef >, draw: & mut dyn BlockEntityDrawContext) { 
+
+if !super::has_part_hook(HookId::RenderBlockEntityPost) { return; } let part_table = super::parts(HookId::RenderBlockEntityPost, "render_block_entity_post"); let parts = part_table.for_hook(HookId::RenderBlockEntityPost).map_or(&[][..], |table| table.block_entity(|| Some(block))); if parts.is_empty() { return; } let mut event = RenderBlockEntityPostEvent { block, pos, state, entity, draw }; for part in super::entered_parts(parts, "render_block_entity_post") { part.render_block_entity_post(host, &mut event);  }  }
+/// What [`BlockEntityPart::render_block_entity_pre`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+// no wire: borrowed event crosses as call arguments.
+pub struct RenderBlockEntityPreEvent<'a> {
+pub block: & 'a str,
+pub pos: [i32 ; 3],
+pub state: BlockState,
+pub entity: Option < BlockEntityRef >,
+pub draw: & 'a mut dyn BlockEntityDrawContext,
+}
+#[doc(hidden)] pub fn dispatch_render_block_entity_pre(host: &dyn ClientHost, block: & str, pos: [i32 ; 3], state: BlockState, entity: Option < BlockEntityRef >, draw: & mut dyn BlockEntityDrawContext, canceled: & mut bool) { 
+if *canceled { return; } 
+if !super::has_part_hook(HookId::RenderBlockEntityPre) { return; } let part_table = super::parts(HookId::RenderBlockEntityPre, "render_block_entity_pre"); let parts = part_table.for_hook(HookId::RenderBlockEntityPre).map_or(&[][..], |table| table.block_entity(|| Some(block))); if parts.is_empty() { return; } let mut event = RenderBlockEntityPreEvent { block, pos, state, entity, draw }; for part in super::entered_parts(parts, "render_block_entity_pre") { if matches!(part.render_block_entity_pre(host, &mut event), Flow::Cancel) { *canceled = true;  break; }  }  }
 /// What [`Hooks::render_entity_flames_pre`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 // no wire: borrowed event crosses as call arguments.
@@ -24373,6 +25343,23 @@ pub border_bottom: u32,
 }
 #[doc(hidden)] pub fn dispatch_render_tooltip_texture(host: &dyn ClientHost, stack: Option < & ItemStack >, texture: & mut Option < Identifier >, background: & mut u32, border_top: & mut u32, border_bottom: & mut u32) { if !super::listened(HookId::RenderTooltipTexture) { return; }
  let mut event = RenderTooltipTextureEvent { stack, texture, background: *background, border_top: *border_top, border_bottom: *border_bottom }; for mod_hook in super::entered(HookId::RenderTooltipTexture, "render_tooltip_texture") { if super::contain_listener_refusal(|| { mod_hook.render_tooltip_texture(host, &mut event);  false }) { break; } } *background = event.background;*border_top = event.border_top;*border_bottom = event.border_bottom; }
+/// What [`Hooks::render_tooltip_transform`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+// no wire: borrowed event crosses as call arguments.
+pub struct RenderTooltipTransformEvent<'a> {
+pub stack: Option < & 'a ItemStack >,
+pub screen_width: i32,
+pub screen_height: i32,
+pub x: i32,
+pub y: i32,
+pub width: i32,
+pub height: i32,
+pub scale: f32,
+pub offset: & 'a mut [f32 ; 2],
+}
+#[doc(hidden)] pub fn dispatch_render_tooltip_transform(host: &dyn ClientHost, call: calls::RenderTooltipTransformCall<'_>) { let calls::RenderTooltipTransformCall { stack, screen_width, screen_height, x, y, width, height, scale, offset } = call;
+if !super::listened(HookId::RenderTooltipTransform) { return; }
+ let mut event = RenderTooltipTransformEvent { stack, screen_width, screen_height, x, y, width, height, scale: *scale, offset }; for mod_hook in super::entered(HookId::RenderTooltipTransform, "render_tooltip_transform") { if super::contain_listener_refusal(|| { mod_hook.render_tooltip_transform(host, &mut event);  false }) { break; } } *scale = event.scale; }
 /// What [`Hooks::render_weather`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 // no wire: borrowed event crosses as call arguments.
@@ -24388,6 +25375,15 @@ pub cancelled: bool,
 }
 #[doc(hidden)] pub fn dispatch_render_weather(host: &mut dyn ClientHost, dimension: & str, camera: [f64 ; 3], partial: f32, rain: f32, canceled: & mut bool) { if !super::listened(HookId::RenderWeather) { return; }
 if *canceled && !super::receives_cancelled(HookId::RenderWeather) { return; } let mut event = RenderWeatherEvent { dimension, camera, partial, rain, cancelled: *canceled }; { let mut _entered = super::runtime::ListenerScope::new(); for (receives_cancelled, mod_entry) in super::listening(HookId::RenderWeather) { if event.cancelled && !receives_cancelled { continue; } let mod_hook = _entered.enter(mod_entry, "render_weather"); if matches!(mod_hook.render_weather(&mut *host, &mut event), Flow::Cancel) { event.cancelled = true; } } } *canceled = event.cancelled;  }
+/// What [`Hooks::render_worn_appearance`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+// no wire: borrowed event crosses as call arguments.
+pub struct RenderWornAppearanceEvent<'a> {
+pub entity: & 'a MobRender < 'a >,
+pub appearance: & 'a mut mod_api :: WornAppearance,
+}
+#[doc(hidden)] pub fn dispatch_render_worn_appearance(host: &dyn ClientHost, entity: & MobRender < '_ >, appearance: & mut mod_api :: WornAppearance) { if !super::listened(HookId::RenderWornAppearance) { return; }
+ let mut event = RenderWornAppearanceEvent { entity, appearance }; for mod_hook in super::entered(HookId::RenderWornAppearance, "render_worn_appearance") { if super::contain_listener_refusal(|| { mod_hook.render_worn_appearance(host, &mut event);  false }) { break; } }  }
 /// What [`Hooks::render_worn_equipment`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 // no wire: borrowed event crosses as call arguments.
@@ -24527,6 +25523,16 @@ pub screen: & 'a ScreenView < 'a >,
 }
 #[doc(hidden)] pub fn dispatch_screen_closing(host: &dyn ClientHost, screen: & ScreenView < '_ >) { if !super::listened(HookId::ScreenClosing) { return; }
  let mut event = ScreenClosingEvent { screen }; for mod_hook in super::entered(HookId::ScreenClosing, "screen_closing") { if super::contain_listener_refusal(|| { mod_hook.screen_closing(host, &mut event);  false }) { break; } }  }
+/// What [`Hooks::screen_controls`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+// no wire: borrowed event crosses as call arguments.
+pub struct ScreenControlsEvent<'a> {
+pub screen: & 'a ScreenView < 'a >,
+pub controls: & 'a [ScreenControl],
+pub presentation: & 'a mut Vec < ControlPresentation >,
+}
+#[doc(hidden)] pub fn dispatch_screen_controls(host: &dyn ClientHost, screen: & ScreenView < '_ >, controls: & [ScreenControl], presentation: & mut Vec < ControlPresentation >) { if !super::listened(HookId::ScreenControls) { return; }
+ let mut event = ScreenControlsEvent { screen, controls, presentation }; for mod_hook in super::entered(HookId::ScreenControls, "screen_controls") { if super::contain_listener_refusal(|| { mod_hook.screen_controls(host, &mut event);  false }) { break; } }  }
 /// What [`BlockEntityPart::screen_draw_v2`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 // no wire: borrowed event crosses as call arguments.
@@ -24743,6 +25749,20 @@ pub cancelled: bool,
 }
 #[doc(hidden)] pub fn dispatch_screen_render_inventory_mob_effects(host: &dyn ClientHost, screen: & ScreenView < '_ >, available_space: i32, compact: & mut bool, horizontal_offset: & mut i32, canceled: & mut bool) { if !super::listened(HookId::ScreenRenderInventoryMobEffects) { return; }
 if *canceled && !super::receives_cancelled(HookId::ScreenRenderInventoryMobEffects) { return; } let mut event = ScreenRenderInventoryMobEffectsEvent { screen, available_space, compact: *compact, horizontal_offset: *horizontal_offset, cancelled: *canceled }; { let mut _entered = super::runtime::ListenerScope::new(); for (receives_cancelled, mod_entry) in super::listening(HookId::ScreenRenderInventoryMobEffects) { if event.cancelled && !receives_cancelled { continue; } let mod_hook = _entered.enter(mod_entry, "screen_render_inventory_mob_effects"); if matches!(mod_hook.screen_render_inventory_mob_effects(host, &mut event), Flow::Cancel) { event.cancelled = true; } } } *canceled = event.cancelled; *compact = event.compact;*horizontal_offset = event.horizontal_offset; }
+/// What [`Hooks::screen_recipe_book_button_pre`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+// no wire: borrowed event crosses as call arguments.
+pub struct ScreenRecipeBookButtonPreEvent<'a> {
+pub draw: & 'a mut dyn DrawContext,
+pub screen: & 'a ScreenView < 'a >,
+pub rect: [f32 ; 4],
+/// Whether the event is cancelled: by the game or an earlier listener, or by this one
+/// setting it. Only a listener that receives cancelled events (`#[listener(receive_cancelled)]`)
+/// sees `true`, and setting it back to `false` lets the game's behaviour run.
+pub cancelled: bool,
+}
+#[doc(hidden)] pub fn dispatch_screen_recipe_book_button_pre(host: &dyn ClientHost, draw: & mut dyn DrawContext, screen: & ScreenView < '_ >, rect: [f32 ; 4], canceled: & mut bool) { if !super::listened(HookId::ScreenRecipeBookButtonPre) { return; }
+if *canceled && !super::receives_cancelled(HookId::ScreenRecipeBookButtonPre) { return; } let mut event = ScreenRecipeBookButtonPreEvent { draw, screen, rect, cancelled: *canceled }; { let mut _entered = super::runtime::ListenerScope::new(); for (receives_cancelled, mod_entry) in super::listening(HookId::ScreenRecipeBookButtonPre) { if event.cancelled && !receives_cancelled { continue; } let mod_hook = _entered.enter(mod_entry, "screen_recipe_book_button_pre"); if matches!(mod_hook.screen_recipe_book_button_pre(host, &mut event), Flow::Cancel) { event.cancelled = true; } } } *canceled = event.cancelled;  }
 /// What [`Hooks::screen_render_pre`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 // no wire: borrowed event crosses as call arguments.
@@ -24908,6 +25928,30 @@ pub cancelled: bool,
 }
 #[doc(hidden)] pub fn dispatch_server_packet(host: &mut dyn ServerHost, player: u128, packet_id: i32, packet: & ClientPacket, from_mod: bool, body: & mut Vec < u8 >, canceled: & mut bool) { if !super::listened(HookId::ServerPacket) { return; }
 if *canceled && !super::receives_cancelled(HookId::ServerPacket) { return; } let mut event = ServerPacketEvent { player, packet_id, packet, from_mod, body, cancelled: *canceled }; { let mut _entered = super::runtime::ListenerScope::new(); for (receives_cancelled, mod_entry) in super::listening(HookId::ServerPacket) { if event.cancelled && !receives_cancelled { continue; } let mod_hook = _entered.enter(mod_entry, "server_packet"); if matches!(mod_hook.server_packet(&mut *host, &mut event), Flow::Cancel) { event.cancelled = true; } } } *canceled = event.cancelled;  }
+/// What [`Hooks::server_resource_pack_pop`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+#[derive(horizon_mod_api_macros::Wire)]
+pub struct ServerResourcePackPopEvent {
+pub pack: Option < u128 >,
+/// Whether the event is cancelled: by the game or an earlier listener, or by this one
+/// setting it. Only a listener that receives cancelled events (`#[listener(receive_cancelled)]`)
+/// sees `true`, and setting it back to `false` lets the game's behaviour run.
+pub cancelled: bool,
+}
+#[doc(hidden)] pub fn dispatch_server_resource_pack_pop(host: &mut dyn ClientHost, pack: Option < u128 >, cancel: & mut bool) { if !super::listened(HookId::ServerResourcePackPop) { return; }
+if *cancel && !super::receives_cancelled(HookId::ServerResourcePackPop) { return; } let mut event = ServerResourcePackPopEvent { pack, cancelled: *cancel }; { let mut _entered = super::runtime::ListenerScope::new(); for (receives_cancelled, mod_entry) in super::listening(HookId::ServerResourcePackPop) { if event.cancelled && !receives_cancelled { continue; } let mod_hook = _entered.enter(mod_entry, "server_resource_pack_pop"); if matches!(mod_hook.server_resource_pack_pop(&mut *host, &mut event), Flow::Cancel) { event.cancelled = true; } } } *cancel = event.cancelled;  }
+/// What [`Hooks::server_resource_pack_push`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+// no wire: borrowed event crosses as call arguments.
+pub struct ServerResourcePackPushEvent<'a> {
+pub pack: u128,
+pub url: & 'a str,
+pub hash: & 'a str,
+pub required: bool,
+pub prompt: Option < & 'a str >,
+}
+#[doc(hidden)] pub fn dispatch_server_resource_pack_push(host: &mut dyn ClientHost, pack: u128, url: & str, hash: & str, required: bool, prompt: Option < & str >, choice: & mut Option < mod_api :: ServerPackChoice >) { if !super::listened(HookId::ServerResourcePackPush) { return; }
+if choice.is_some() { return; }  let mut event = ServerResourcePackPushEvent { pack, url, hash, required, prompt }; for mod_hook in super::entered(HookId::ServerResourcePackPush, "server_resource_pack_push") { if super::contain_listener_refusal(|| { if let Some(replacement) = mod_hook.server_resource_pack_push(&mut *host, &mut event) { *choice = Some(replacement);  return true; }  false }) { break; } }  }
 /// What [`Hooks::server_tick_rate_changed`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 #[derive(horizon_mod_api_macros::Wire)]
@@ -25251,6 +26295,48 @@ pub inputs: & 'a mut Vec < Option < ItemStack > >,
 }
 #[doc(hidden)] pub fn dispatch_station_closing(host: &mut dyn ServerHost, player: u128, window: i32, menu: & str, inputs: & mut Vec < Option < ItemStack > >, __validate_inputs: &mut dyn FnMut(&Vec < Option < ItemStack > >) -> Result<(), StackWriteError>) { if !super::listened(HookId::StationClosing) { return; }
  let mut __previous_inputs = inputs.clone();let mut event = StationClosingEvent { player, window, menu, inputs }; for mod_hook in super::entered(HookId::StationClosing, "station_closing") { if super::contain_listener_refusal(|| { mod_hook.station_closing(&mut *host, &mut event); if *event.inputs != __previous_inputs { match __validate_inputs(event.inputs) { Ok(()) => __previous_inputs = event.inputs.clone(), Err(error) => { *event.inputs = __previous_inputs.clone(); log::warn!("mod {} hook station_closing output inputs refused: {error:?}", super::content::crash::current_native_mod().unwrap_or("unknown")); } } } false }) { break; } }  }
+/// What [`BlockPart::step_on`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+// no wire: borrowed event crosses as call arguments.
+pub struct StepOnEvent<'a> {
+pub dimension: & 'a str,
+pub client_side: bool,
+pub entity: EntityRef,
+pub kind: & 'a str,
+pub state: BlockState,
+pub pos: BlockPos,
+pub body: SweptEntity,
+pub stuck: & 'a mut [f64 ; 3],
+pub damage: f32,
+pub velocity: & 'a mut [f64 ; 3],
+}
+#[doc(hidden)] pub fn dispatch_step_on(call: calls::StepOnCall<'_>) { let calls::StepOnCall { dimension, client_side, entity, kind, state, pos, body, velocity, stuck, damage } = call;
+
+
+if !super::has_part_hook(HookId::StepOn) { return; } let part_table = super::parts(HookId::StepOn, "step_on"); let parts = part_table.for_hook(HookId::StepOn).map_or(&[][..], |table| table.block_value(state)); if parts.is_empty() { return; } let mut event = StepOnEvent { dimension, client_side, entity, kind, state, pos, body, stuck, damage: *damage, velocity }; for part in super::entered_parts(parts, "step_on") { 
+                    let mut velocity = *event.velocity;
+                    let mut stuck = *event.stuck;
+                    let mut candidate = StepOnEvent {
+                        velocity: &mut velocity, stuck: &mut stuck, damage: 0.0, ..event
+                    };
+                    let answer = super::content::crash::catch_in_recovery_scope(|| {
+                        super::contain_listener_refusal(|| {
+                            part.step_on(&mut candidate);
+                            true
+                        })
+                    });
+                    let total = event.damage + candidate.damage;
+                    if matches!(answer, Ok(true)) && candidate.damage >= 0.0 && total.is_finite()
+                        && candidate.velocity.iter().all(|v| v.is_finite())
+                        && candidate.stuck.iter().all(|v| v.is_finite() && *v >= 0.0)
+                    {
+                        *event.velocity = *candidate.velocity;
+                        *event.stuck = *candidate.stuck;
+                        event.damage = total;
+                    } else {
+                        log::warn!("refused step_on outputs from {}", super::content::crash::current_native_mod().unwrap_or("unknown"));
+                    }
+                      } *damage = event.damage; }
 /// What [`Hooks::structure_block_size_limit`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 #[derive(horizon_mod_api_macros::Wire)]
@@ -25488,6 +26574,19 @@ pub play_at: & 'a mut Option < [f64 ; 3] >,
 #[doc(hidden)] pub fn dispatch_viewed_level_sound(host: &mut dyn ClientHost, call: calls::ViewedLevelSoundCall<'_>) { let calls::ViewedLevelSoundCall { level, sound, source, position, volume, pitch, seed, play_at } = call;
 if !super::listened(HookId::ViewedLevelSound) { return; }
  let mut event = ViewedLevelSoundEvent { level, sound, source, position, volume: *volume, pitch: *pitch, seed, play_at }; for mod_hook in super::entered(HookId::ViewedLevelSound, "viewed_level_sound") { if super::contain_listener_refusal(|| { mod_hook.viewed_level_sound(&mut *host, &mut event);  false }) { break; } } *volume = event.volume;*pitch = event.pitch; }
+/// What [`Hooks::villager_restock`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+#[derive(horizon_mod_api_macros::Wire)]
+pub struct VillagerRestockEvent {
+pub merchant: mod_api :: MerchantRef,
+pub restocks_today: i32,
+/// Whether the event is cancelled: by the game or an earlier listener, or by this one
+/// setting it. Only a listener that receives cancelled events (`#[listener(receive_cancelled)]`)
+/// sees `true`, and setting it back to `false` lets the game's behaviour run.
+pub cancelled: bool,
+}
+#[doc(hidden)] pub fn dispatch_villager_restock(host: &mut dyn ServerHost, merchant: mod_api :: MerchantRef, restocks_today: i32, canceled: & mut bool) { if !super::listened(HookId::VillagerRestock) { return; }
+if *canceled && !super::receives_cancelled(HookId::VillagerRestock) { return; } let mut event = VillagerRestockEvent { merchant, restocks_today, cancelled: *canceled }; { let mut _entered = super::runtime::ListenerScope::new(); for (receives_cancelled, mod_entry) in super::listening(HookId::VillagerRestock) { if event.cancelled && !receives_cancelled { continue; } let mod_hook = _entered.enter(mod_entry, "villager_restock"); if matches!(mod_hook.villager_restock(&mut *host, &mut event), Flow::Cancel) { event.cancelled = true; } } } *canceled = event.cancelled;  }
 /// What [`BlockPart::weak_changes`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 #[derive(horizon_mod_api_macros::Wire)]
@@ -25598,6 +26697,22 @@ pub layout: & 'a mut HudStatusLayout,
 #[doc(hidden)] pub fn dispatch_hud_status_layout(host: &mut dyn ClientHost, call: calls::HudStatusLayoutCall<'_>) { let calls::HudStatusLayoutCall { facts, layout } = call;
 if !super::listened(HookId::HudStatusLayout) { return; }
  let mut event = HudStatusLayoutEvent { facts, layout }; for mod_hook in super::entered(HookId::HudStatusLayout, "hud_status_layout") { if super::contain_listener_refusal(|| { mod_hook.hud_status_layout(&mut *host, &mut event);  false }) { break; } }  }
+/// What [`Hooks::item_entity_merge`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+// no wire: borrowed event crosses as call arguments.
+pub struct ItemEntityMergeEvent<'a> {
+pub dimension: & 'a str,
+pub into: u32,
+pub into_stack: & 'a ItemStack,
+pub from: u32,
+pub from_stack: & 'a ItemStack,
+/// Whether the event is cancelled: by the game or an earlier listener, or by this one
+/// setting it. Only a listener that receives cancelled events (`#[listener(receive_cancelled)]`)
+/// sees `true`, and setting it back to `false` lets the game's behaviour run.
+pub cancelled: bool,
+}
+#[doc(hidden)] pub fn dispatch_item_entity_merge(host: &mut dyn ServerHost, dimension: & str, into: u32, into_stack: & ItemStack, from: u32, from_stack: & ItemStack, canceled: & mut bool) { if !super::listened(HookId::ItemEntityMerge) { return; }
+if *canceled && !super::receives_cancelled(HookId::ItemEntityMerge) { return; } let mut event = ItemEntityMergeEvent { dimension, into, into_stack, from, from_stack, cancelled: *canceled }; { let mut _entered = super::runtime::ListenerScope::new(); for (receives_cancelled, mod_entry) in super::listening(HookId::ItemEntityMerge) { if event.cancelled && !receives_cancelled { continue; } let mod_hook = _entered.enter(mod_entry, "item_entity_merge"); if matches!(mod_hook.item_entity_merge(&mut *host, &mut event), Flow::Cancel) { event.cancelled = true; } } } *canceled = event.cancelled;  }
 /// What [`Hooks::register_hud_elements`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 // no wire: borrowed event crosses as call arguments.
@@ -25606,6 +26721,19 @@ pub elements: & 'a mut Vec < mod_api :: HudElement >,
 }
 #[doc(hidden)] pub fn dispatch_register_hud_elements(context: &RegistrationContext, elements: & mut Vec < mod_api :: HudElement >) { if !super::listened(HookId::RegisterHudElements) { return; }
  let mut event = RegisterHudElementsEvent { elements }; for mod_hook in super::entered(HookId::RegisterHudElements, "register_hud_elements") { if super::contain_listener_refusal(|| { mod_hook.register_hud_elements(context, &mut event);  false }) { break; } }  }
+/// What [`Hooks::ridden_travel`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
+#[allow(missing_docs)]
+// no wire: borrowed event crosses as call arguments.
+pub struct RiddenTravelEvent<'a> {
+pub mount: u32,
+pub kind: & 'a str,
+pub rider: u32,
+pub previous_rotation: [f32 ; 2],
+pub input: & 'a mut [f32 ; 3],
+pub rotation: & 'a mut [f32 ; 2],
+}
+#[doc(hidden)] pub fn dispatch_ridden_travel(context: &dyn LoopContext, mount: u32, kind: & str, rider: u32, previous_rotation: [f32 ; 2], input: & mut [f32 ; 3], rotation: & mut [f32 ; 2]) { if !super::listened(HookId::RiddenTravel) { return; }
+ let mut event = RiddenTravelEvent { mount, kind, rider, previous_rotation, input, rotation }; for mod_hook in super::entered(HookId::RiddenTravel, "ridden_travel") { if super::contain_listener_refusal(|| { mod_hook.ridden_travel(context, &mut event);  false }) { break; } }  }
 /// What [`Hooks::minimap_markers`] is told. Each field is that hook's argument of the same name, described in the hook's doc.
 #[allow(missing_docs)]
 // no wire: borrowed event crosses as call arguments.
@@ -25932,6 +27060,20 @@ pub drops: & 'a mut Vec < ItemDrop >,
 pub experience: & 'a mut u32,
 pub cancel: & 'a mut bool,
 }
+/// What the game passes `dispatch_block_entity_event`: the hook's declared parameters.
+#[doc(hidden)]
+#[allow(missing_docs)]
+// no wire: internal call carrier, not an owned boundary value.
+pub struct BlockEntityEventCall<'a> {
+pub id: BlockEntityTypeKey,
+pub entity: BlockEntityRef,
+pub level: LevelRef,
+pub pos: [i32 ; 3],
+pub state: BlockState,
+pub a: i32,
+pub b: i32,
+pub handled: & 'a mut Option < bool >,
+}
 /// What the game passes `dispatch_block_entity_on_load`: the hook's declared parameters.
 #[doc(hidden)]
 #[allow(missing_docs)]
@@ -25941,6 +27083,18 @@ pub id: BlockEntityTypeKey,
 pub entity: BlockEntityRef,
 pub pos: [i32 ; 3],
 pub level: LevelRef,
+}
+/// What the game passes `dispatch_block_event`: the hook's declared parameters.
+#[doc(hidden)]
+#[allow(missing_docs)]
+// no wire: internal call carrier, not an owned boundary value.
+pub struct BlockEventCall<'a> {
+pub level: LevelRef,
+pub pos: [i32 ; 3],
+pub state: BlockState,
+pub a: i32,
+pub b: i32,
+pub handled: & 'a mut Option < bool >,
 }
 /// What the game passes `dispatch_fall_on`: the hook's declared parameters.
 #[doc(hidden)]
@@ -26022,6 +27176,19 @@ pub direction: Direction,
 pub face_solid: bool,
 pub answer: & 'a mut Option < bool >,
 }
+/// What the game passes `dispatch_can_be_replaced`: the hook's declared parameters.
+#[doc(hidden)]
+#[allow(missing_docs)]
+// no wire: internal call carrier, not an owned boundary value.
+pub struct CanBeReplacedCall<'a> {
+pub dimension: LevelDimension,
+pub pos: BlockPos,
+pub state: BlockState,
+pub block_entity: Option < BlockEntityRef >,
+pub context: & 'a PlacementContext,
+pub stack: Option < & 'a ItemStack >,
+pub replaceable: & 'a mut Option < bool >,
+}
 /// What the game passes `dispatch_client_chat_clear`: the hook's declared parameters.
 #[doc(hidden)]
 #[allow(missing_docs)]
@@ -26029,6 +27196,16 @@ pub answer: & 'a mut Option < bool >,
 pub struct ClientChatClearCall<'a> {
 pub clear_sent: bool,
 pub cancel: & 'a mut bool,
+}
+/// What the game passes `dispatch_client_chat_display`: the hook's declared parameters.
+#[doc(hidden)]
+#[allow(missing_docs)]
+// no wire: internal call carrier, not an owned boundary value.
+pub struct ClientChatDisplayCall<'a> {
+pub id: u64,
+pub added: u64,
+pub text: & 'a Text,
+pub display: & 'a mut ChatDisplay,
 }
 /// What the game passes `dispatch_client_chat_received`: the hook's declared parameters.
 #[doc(hidden)]
@@ -26276,6 +27453,17 @@ pub mob: UnspawnedMobRef,
 pub edits: & 'a dyn UnspawnedMobEdits,
 pub group: & 'a mut Option < SpawnGroup >,
 pub cancel: & 'a mut bool,
+}
+/// What the game passes `dispatch_fishing_medium`: the hook's declared parameters.
+#[doc(hidden)]
+#[allow(missing_docs)]
+// no wire: internal call carrier, not an owned boundary value.
+pub struct FishingMediumCall<'a> {
+pub entity: EntityRef,
+pub dimension: & 'a str,
+pub position: Vec3,
+pub owner: Option < Vec3 >,
+pub medium: & 'a mut Option < FishingMedium >,
 }
 /// What the game passes `dispatch_fluid_rules`: the hook's declared parameters.
 #[doc(hidden)]
@@ -26588,6 +27776,22 @@ pub left_key: & 'a mut bool,
 pub right_key: & 'a mut bool,
 pub sprint: & 'a mut bool,
 }
+/// What the game passes `dispatch_movement_input_v2`: the hook's declared parameters.
+#[doc(hidden)]
+#[allow(missing_docs)]
+// no wire: internal call carrier, not an owned boundary value.
+pub struct MovementInputV2Call<'a> {
+pub forward: & 'a mut f32,
+pub strafe: & 'a mut f32,
+pub jump: & 'a mut bool,
+pub sneak: & 'a mut bool,
+pub forward_key: & 'a mut bool,
+pub backward_key: & 'a mut bool,
+pub left_key: & 'a mut bool,
+pub right_key: & 'a mut bool,
+pub sprint: & 'a mut bool,
+pub hold_sprint_off: & 'a mut bool,
+}
 /// What the game passes `dispatch_nausea_distortion_pre`: the hook's declared parameters.
 #[doc(hidden)]
 #[allow(missing_docs)]
@@ -26770,6 +27974,21 @@ pub elements: & 'a [TooltipElement],
 pub place: & 'a mut TooltipPlace,
 pub cancel: & 'a mut bool,
 }
+/// What the game passes `dispatch_render_tooltip_transform`: the hook's declared parameters.
+#[doc(hidden)]
+#[allow(missing_docs)]
+// no wire: internal call carrier, not an owned boundary value.
+pub struct RenderTooltipTransformCall<'a> {
+pub stack: Option < & 'a ItemStack >,
+pub screen_width: i32,
+pub screen_height: i32,
+pub x: i32,
+pub y: i32,
+pub width: i32,
+pub height: i32,
+pub scale: & 'a mut f32,
+pub offset: & 'a mut [f32 ; 2],
+}
 /// What the game passes `dispatch_server_chat`: the hook's declared parameters.
 #[doc(hidden)]
 #[allow(missing_docs)]
@@ -26836,6 +28055,22 @@ pub needed: i64,
 pub skipping: bool,
 pub line: & 'a mut Text,
 pub canceled: & 'a mut bool,
+}
+/// What the game passes `dispatch_step_on`: the hook's declared parameters.
+#[doc(hidden)]
+#[allow(missing_docs)]
+// no wire: internal call carrier, not an owned boundary value.
+pub struct StepOnCall<'a> {
+pub dimension: & 'a str,
+pub client_side: bool,
+pub entity: EntityRef,
+pub kind: & 'a str,
+pub state: BlockState,
+pub pos: BlockPos,
+pub body: SweptEntity,
+pub velocity: & 'a mut [f64 ; 3],
+pub stuck: & 'a mut [f64 ; 3],
+pub damage: & 'a mut f32,
 }
 /// What the game passes `dispatch_viewed_level_sound`: the hook's declared parameters.
 #[doc(hidden)]

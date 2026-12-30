@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "build": {
-    "commit": "0ee5716f88bfaa425dfff7755b64244b5e99f17d",
+    "commit": "66610a21ef0f07dd79a9c333f58d96a10c3b4186",
     "game": "26.4.1",
-    "date": "2026-12-27"
+    "date": "2026-12-30"
   },
   "package_format": 6,
   "toolchain": {
@@ -11,9 +11,845 @@
   },
   "content_api": "0.2",
   "surface": {
-    "hash": "69a0f45a6fc8640755b186ac8fa984d2",
-    "previous": "32847fd831fbc510add5a2596e3350a8df2d0790",
-    "source": "identical"
+    "hash": "6577414c0198cad234a408684a58c1c0",
+    "previous": "fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6",
+    "source": "breaking",
+    "changes": [
+      "core:wire",
+      "type:DisplaySlot",
+      "type:PackageDependency",
+      "type:PackageInfo",
+      "type:Side",
+      "type:client::widgets::Outcome",
+      "call:Backend::entity_attachment_point",
+      "call:Backend::level_carrier_mass",
+      "call:Backend::level_end_gateway_target",
+      "call:Backend::level_is_valid_bonemeal_target",
+      "call:Backend::mob_current_path",
+      "call:Backend::mob_find_path",
+      "call:Backend::objective_settings",
+      "call:Backend::player_fishing_hook",
+      "call:Backend::team_collision_rule",
+      "call:Backend::team_name_tag_visibility",
+      "call:Backend::team_prefix",
+      "call:Backend::team_suffix",
+      "call:BackendMut::commit_block_item_transfer",
+      "call:BackendMut::living_post_attack_effects",
+      "call:BackendMut::objective_remove",
+      "call:BackendMut::objective_set_display_auto_update",
+      "call:BackendMut::objective_set_display_name",
+      "call:BackendMut::objective_set_render_type",
+      "call:BackendMut::player_play_sound_at",
+      "call:BackendMut::player_set_fake_presence",
+      "call:BackendMut::player_set_list_name_for",
+      "call:ClientBackendMut::menu_middle_click",
+      "call:ClientHost::add_saved_server",
+      "call:ClientHost::camera_placement",
+      "call:ClientHost::client_scoreboard",
+      "call:ClientHost::debug_chart_visible",
+      "call:ClientHost::debug_entry_status",
+      "call:ClientHost::keep_model_parts",
+      "call:ClientHost::local_head_pitch",
+      "call:ClientHost::local_head_yaw",
+      "call:ClientHost::ping_server",
+      "call:ClientHost::refresh_chat_display",
+      "call:ClientHost::remove_saved_server",
+      "call:ClientHost::resource_packs",
+      "call:ClientHost::saved_servers",
+      "call:ClientHost::server_ping",
+      "call:ClientHost::set_debug_chart_visible",
+      "call:ClientHost::set_debug_entry_status",
+      "call:ClientHost::set_hand_follows_camera",
+      "call:ClientHost::set_local_head_pitch",
+      "call:ClientHost::set_local_head_pitch_previous",
+      "call:ServerHost::add_objective",
+      "call:ServerHost::change_score",
+      "call:ServerHost::closed_menu_contents",
+      "call:ServerHost::display_objective",
+      "call:ServerHost::objective",
+      "call:ServerHost::objectives",
+      "call:ServerHost::reset_score",
+      "call:ServerHost::score_value",
+      "call:ServerHost::scoreboard_scores",
+      "call:ServerHost::set_display_objective",
+      "call:ServerHost::set_score",
+      "call:ServerHost::team_set_collision_rule",
+      "call:ServerHost::team_set_name_tag_visibility",
+      "call:ServerHost::team_set_prefix",
+      "call:ServerHost::team_set_suffix",
+      "fn:client::widgets::inscribed_sprite",
+      "fn:transfer_block_items",
+      "handle:BakedModelAlternative::key",
+      "handle:BakedModelAlternative::new",
+      "handle:BlockSlotChange::new",
+      "handle:CameraPlacement::new",
+      "handle:CarrierMass::new",
+      "handle:CarrierSelection::MAX_CELLS",
+      "handle:CarrierSelection::mass_for",
+      "handle:CarrierSelection::new",
+      "handle:CarrierSelection::positions",
+      "handle:ChatDisplay::new",
+      "handle:ClientChatMessage::new",
+      "handle:ClientObjective::new",
+      "handle:ClientObjective::score",
+      "handle:ClientPlayerInfo::new",
+      "handle:ClientScoreboard::display_objective",
+      "handle:ClientScoreboard::new",
+      "handle:ClientScoreboard::objective",
+      "handle:ClientSentMovement::new",
+      "handle:ControlPresentation::new",
+      "handle:EntityRef::attachment_point",
+      "handle:FishingMedium::new",
+      "handle:KeptModelPart::from_tree",
+      "handle:KeptModelPart::new",
+      "handle:LevelRef::carrier_mass",
+      "handle:LevelRef::end_gateway_target",
+      "handle:LevelRef::is_valid_bonemeal_target",
+      "handle:LivingPose::aged",
+      "handle:LivingPose::facing",
+      "handle:LivingPose::is_drawable",
+      "handle:LivingPose::looking",
+      "handle:LivingPose::walking",
+      "handle:LivingRef::post_attack_effects",
+      "handle:MenuRef::middle_click",
+      "handle:MobPath::new",
+      "handle:MobRef::current_path",
+      "handle:MobRef::find_path",
+      "handle:ModelPart::get_part",
+      "handle:ModelPart::get_part_mut",
+      "handle:ObjectiveRef::remove",
+      "handle:ObjectiveRef::set_display_auto_update",
+      "handle:ObjectiveRef::set_display_name",
+      "handle:ObjectiveRef::set_render_type",
+      "handle:ObjectiveRef::settings",
+      "handle:ObjectiveSettings::new",
+      "handle:PlayerPreviewEquipment::new",
+      "handle:PlayerPreviewEquipment::with_chest",
+      "handle:PlayerPreviewEquipment::with_feet",
+      "handle:PlayerPreviewEquipment::with_head",
+      "handle:PlayerPreviewEquipment::with_legs",
+      "handle:PlayerPreviewEquipment::with_main_hand",
+      "handle:PlayerPreviewEquipment::with_off_hand",
+      "handle:PlayerRef::fishing_hook",
+      "handle:PlayerRef::gaze_hits",
+      "handle:PlayerRef::play_sound_at",
+      "handle:PlayerRef::set_fake_presence",
+      "handle:PlayerRef::set_list_name_for",
+      "handle:ReloadOverlayReplacement::opaque_curtain",
+      "handle:ReloadOverlayReplacement::passthrough",
+      "handle:ReloadOverlayReplacement::with_keep_alive",
+      "handle:ReloadOverlayState::new",
+      "handle:ReloadOverlayState::with_stage",
+      "handle:ReloadOverlayState::with_timing",
+      "handle:ResourcePackInfo::new",
+      "handle:SavedServer::new",
+      "handle:ScoreEntry::new",
+      "handle:ScoreRow::new",
+      "handle:ScreenControl::new",
+      "handle:ServerPlayerCount::new",
+      "handle:ServerStatus::new",
+      "handle:SlotAppearance::is_empty",
+      "handle:SlotAppearance::new",
+      "handle:TeamRef::collision_rule",
+      "handle:TeamRef::name_tag_visibility",
+      "handle:TeamRef::prefix",
+      "handle:TeamRef::suffix",
+      "handle:TrimAppearance::new",
+      "handle:WidgetState::new",
+      "handle:WorldLiving::lit",
+      "handle:WorldLiving::new",
+      "handle:WorldLiving::posed",
+      "handle:WorldLiving::scaled",
+      "handle:WornAppearance::is_empty",
+      "handle:WornAppearance::new",
+      "handle:WornAppearance::set_dye",
+      "handle:WornAppearance::set_item",
+      "handle:WornAppearance::set_trim",
+      "handle:WornAppearance::slot",
+      "handle:client::widgets::Checkbox::new",
+      "handle:client::widgets::CycleButton::index",
+      "handle:client::widgets::CycleButton::new",
+      "handle:client::widgets::CycleButton::set_index",
+      "handle:client::widgets::Icon::new",
+      "handle:client::widgets::Image::new",
+      "handle:client::widgets::Label::new",
+      "handle:client::widgets::ScrollPanel::max_scroll",
+      "handle:client::widgets::ScrollPanel::new",
+      "handle:client::widgets::ScrollPanel::scroll",
+      "handle:client::widgets::ScrollPanel::set_scroll",
+      "handle:client::widgets::SelectionList::new",
+      "handle:client::widgets::SelectionList::scroll",
+      "handle:client::widgets::SelectionList::select",
+      "handle:client::widgets::SelectionList::selected",
+      "handle:client::widgets::SelectionList::set_active",
+      "handle:client::widgets::SelectionList::set_rect",
+      "handle:client::widgets::Slider::new",
+      "handle:client::widgets::Slider::set_value",
+      "handle:client::widgets::Slider::value",
+      "handle:client::widgets::Widgets::add_checkbox",
+      "handle:client::widgets::Widgets::add_cycle_button",
+      "handle:client::widgets::Widgets::add_icon",
+      "handle:client::widgets::Widgets::add_image",
+      "handle:client::widgets::Widgets::add_label",
+      "handle:client::widgets::Widgets::add_scroll_panel",
+      "handle:client::widgets::Widgets::add_selection_list",
+      "handle:client::widgets::Widgets::add_slider",
+      "handle:client::widgets::Widgets::checkbox",
+      "handle:client::widgets::Widgets::checkbox_mut",
+      "handle:client::widgets::Widgets::cycle_button",
+      "handle:client::widgets::Widgets::cycle_button_mut",
+      "handle:client::widgets::Widgets::icon",
+      "handle:client::widgets::Widgets::icon_mut",
+      "handle:client::widgets::Widgets::image",
+      "handle:client::widgets::Widgets::image_mut",
+      "handle:client::widgets::Widgets::in_panel",
+      "handle:client::widgets::Widgets::label",
+      "handle:client::widgets::Widgets::label_mut",
+      "handle:client::widgets::Widgets::mouse_scrolled",
+      "handle:client::widgets::Widgets::scroll_panel",
+      "handle:client::widgets::Widgets::scroll_panel_mut",
+      "handle:client::widgets::Widgets::selection_list",
+      "handle:client::widgets::Widgets::selection_list_mut",
+      "handle:client::widgets::Widgets::slider",
+      "handle:client::widgets::Widgets::slider_mut",
+      "handle:client::widgets::Widgets::visible_bounds",
+      "hook:block_entity_event",
+      "hook:block_event",
+      "hook:client_chat_display",
+      "hook:client_crosshair",
+      "hook:client_entity_leave",
+      "hook:command_suggestions",
+      "hook:entity_gravity",
+      "hook:first_person_swing_duration",
+      "hook:fishing_medium",
+      "hook:fluid_gravity",
+      "hook:item_despawn_pre",
+      "hook:level_loading_screen",
+      "hook:merchant_offers_rolled",
+      "hook:movement_input_v2",
+      "hook:player_advancement_effects",
+      "hook:player_open_sign_pre",
+      "hook:player_take_lectern_book_pre",
+      "hook:reload_overlay_v2",
+      "hook:render_block_entity_post",
+      "hook:render_block_entity_pre",
+      "hook:render_worn_appearance",
+      "hook:ridden_travel",
+      "hook:screen_controls",
+      "hook:server_resource_pack_pop",
+      "hook:server_resource_pack_push",
+      "hook:villager_restock",
+      "method:BlockEntityDrawContext::draw_living",
+      "method:BlockEntityDrawContext::kept_model_with_hurt_overlay",
+      "method:BlockEntityDrawContext::model_part_with_hurt_overlay",
+      "method:BlockEntityPart::block_entity_event",
+      "method:BlockEntityPart::render_block_entity_post",
+      "method:BlockEntityPart::render_block_entity_pre",
+      "method:BlockPart::block_event",
+      "method:ClientSession::client_chat_messages",
+      "method:ClientSession::client_player_info",
+      "method:ClientSession::client_player_infos",
+      "method:ClientSession::client_sent_movement",
+      "method:ClientSession::should_hide_messages_from",
+      "method:DrawContext::player_profile_equipped",
+      "method:DrawContext::player_skin_equipped",
+      "method:DrawContext::widget_button_with_state",
+      "method:DrawContext::widget_control",
+      "method:DrawContext::widget_label",
+      "method:DrawContext::widget_text_field_with_state",
+      "method:Hooks::client_chat_display",
+      "method:Hooks::client_crosshair",
+      "method:Hooks::client_entity_leave",
+      "method:Hooks::command_suggestions",
+      "method:Hooks::entity_gravity",
+      "method:Hooks::first_person_swing_duration",
+      "method:Hooks::fishing_medium",
+      "method:Hooks::fluid_gravity",
+      "method:Hooks::item_despawn_pre",
+      "method:Hooks::level_loading_screen",
+      "method:Hooks::merchant_offers_rolled",
+      "method:Hooks::movement_input_v2",
+      "method:Hooks::player_advancement_effects",
+      "method:Hooks::player_open_sign_pre",
+      "method:Hooks::player_take_lectern_book_pre",
+      "method:Hooks::reload_overlay_v2",
+      "method:Hooks::render_worn_appearance",
+      "method:Hooks::ridden_travel",
+      "method:Hooks::screen_controls",
+      "method:Hooks::server_resource_pack_pop",
+      "method:Hooks::server_resource_pack_push",
+      "method:Hooks::villager_restock",
+      "method:RenderAssets::block_state_model_keys",
+      "method:WorldDrawContext::draw_living",
+      "method:prelude::ClientOptionsClientHost::resource_packs",
+      "method:prelude::ClientViewClientHost::camera_placement",
+      "method:prelude::ClientViewClientHost::debug_chart_visible",
+      "method:prelude::ClientViewClientHost::debug_entry_status",
+      "method:prelude::ClientViewClientHost::local_head_pitch",
+      "method:prelude::ClientViewClientHost::local_head_yaw",
+      "method:prelude::ClientViewClientHost::set_debug_chart_visible",
+      "method:prelude::ClientViewClientHost::set_debug_entry_status",
+      "method:prelude::ClientViewClientHost::set_hand_follows_camera",
+      "method:prelude::DrawClientHost::keep_model_parts",
+      "method:prelude::MenusServerHost::closed_menu_contents",
+      "method:prelude::NetworkClientHost::ping_server",
+      "method:prelude::NetworkClientHost::refresh_chat_display",
+      "method:prelude::NetworkClientHost::server_ping",
+      "method:prelude::PlayersClientHost::set_local_head_pitch",
+      "method:prelude::PlayersClientHost::set_local_head_pitch_previous",
+      "method:prelude::ScoreboardClientHost::client_scoreboard",
+      "method:prelude::ScoreboardServerHost::add_objective",
+      "method:prelude::ScoreboardServerHost::change_score",
+      "method:prelude::ScoreboardServerHost::display_objective",
+      "method:prelude::ScoreboardServerHost::objective",
+      "method:prelude::ScoreboardServerHost::objectives",
+      "method:prelude::ScoreboardServerHost::reset_score",
+      "method:prelude::ScoreboardServerHost::score_value",
+      "method:prelude::ScoreboardServerHost::scoreboard_scores",
+      "method:prelude::ScoreboardServerHost::set_display_objective",
+      "method:prelude::ScoreboardServerHost::set_score",
+      "method:prelude::ScoreboardServerHost::team_set_collision_rule",
+      "method:prelude::ScoreboardServerHost::team_set_name_tag_visibility",
+      "method:prelude::ScoreboardServerHost::team_set_prefix",
+      "method:prelude::ScoreboardServerHost::team_set_suffix",
+      "trait:ClientHost",
+      "trait:prelude::SavedServersClientHost",
+      "type:BakedModelAlternative",
+      "type:BlockEntityEventEvent",
+      "type:BlockEventEvent",
+      "type:BlockSlotChange",
+      "type:BlockTransferError",
+      "type:CameraPlacement",
+      "type:CarrierMass",
+      "type:CarrierMassError",
+      "type:CarrierSelection",
+      "type:ChatDisplay",
+      "type:ClientChatDisplayEvent",
+      "type:ClientChatMessage",
+      "type:ClientCrosshairEvent",
+      "type:ClientEntityLeaveEvent",
+      "type:ClientEntityLeaveReason",
+      "type:ClientObjective",
+      "type:ClientPlayerInfo",
+      "type:ClientScoreboard",
+      "type:ClientSentMovement",
+      "type:CommandSuggestionsEvent",
+      "type:ControlPresentation",
+      "type:DebugChart",
+      "type:DebugEntryStatus",
+      "type:EndGatewayTarget",
+      "type:EntityAttachment",
+      "type:EntityGravityEvent",
+      "type:FakePlayerPresence",
+      "type:FirstPersonSwingDurationEvent",
+      "type:FishingMedium",
+      "type:FishingMediumEvent",
+      "type:FluidGravityEvent",
+      "type:ItemDespawnPreEvent",
+      "type:KeptModelPart",
+      "type:KeptModelPartsError",
+      "type:LabelLayout",
+      "type:LevelLoadingScreenEvent",
+      "type:LivingDrawError",
+      "type:LivingPose",
+      "type:MenuMiddleClickError",
+      "type:MerchantOffersRolledEvent",
+      "type:MobPath",
+      "type:MovementInputV2Event",
+      "type:ObjectiveRef",
+      "type:ObjectiveRenderType",
+      "type:ObjectiveSettings",
+      "type:PathQueryError",
+      "type:PlayerAdvancementEffectsEvent",
+      "type:PlayerEquippedPreviewError",
+      "type:PlayerOpenSignPreEvent",
+      "type:PlayerPreviewEquipment",
+      "type:PlayerSoundRefusal",
+      "type:PlayerTakeLecternBookPreEvent",
+      "type:ReloadOverlayCause",
+      "type:ReloadOverlayReplacement",
+      "type:ReloadOverlayState",
+      "type:ReloadOverlayV2Event",
+      "type:RenderBlockEntityPostEvent",
+      "type:RenderBlockEntityPreEvent",
+      "type:RenderWornAppearanceEvent",
+      "type:ResourcePackInfo",
+      "type:RiddenTravelEvent",
+      "type:SavedServer",
+      "type:SavedServersError",
+      "type:ScoreEntry",
+      "type:ScoreRow",
+      "type:ScoreboardError",
+      "type:ScreenControl",
+      "type:ScreenControlKind",
+      "type:ScreenControlsEvent",
+      "type:ServerPackChoice",
+      "type:ServerPing",
+      "type:ServerPingFailure",
+      "type:ServerPingRefusal",
+      "type:ServerPlayerCount",
+      "type:ServerResourcePackPopEvent",
+      "type:ServerResourcePackPushEvent",
+      "type:ServerStatus",
+      "type:Side.BothOptional",
+      "type:SlotAppearance",
+      "type:TabListNameRefusal",
+      "type:TeamCollisionRule",
+      "type:TeamNameTagVisibility",
+      "type:TrimAppearance",
+      "type:VillagerRestockEvent",
+      "type:WidgetFace",
+      "type:WidgetState",
+      "type:WorldLiving",
+      "type:WornAppearance",
+      "type:WornAppearanceError",
+      "type:client::widgets::Checkbox",
+      "type:client::widgets::CycleButton",
+      "type:client::widgets::Icon",
+      "type:client::widgets::Image",
+      "type:client::widgets::Label",
+      "type:client::widgets::Outcome.Settled",
+      "type:client::widgets::ScrollPanel",
+      "type:client::widgets::SelectionList",
+      "type:client::widgets::Slider",
+      "type:client::widgets::Widget.Checkbox",
+      "type:client::widgets::Widget.CycleButton",
+      "type:client::widgets::Widget.Icon",
+      "type:client::widgets::Widget.Image",
+      "type:client::widgets::Widget.Label",
+      "type:client::widgets::Widget.ScrollPanel",
+      "type:client::widgets::Widget.SelectionList",
+      "type:client::widgets::Widget.Slider"
+    ],
+    "notes": [
+      {
+        "ids": [
+          "core:wire",
+          "type:Side"
+        ],
+        "why": "A package manifest can now say side = \"both_optional\" for a mod that runs on both installations but needs no other half at join time: Side::BothOptional loads on both installations, including the server's data load, but is never in the join list. It is refused at load by name when it declares registry content, vanilla block shapes or a required payload in either direction; client hooks are allowed. BothOptional is appended after Server at ordinal 3 with `#[wire(since = 9)]`, so existing variants keep their wire discriminants and older revisions keep the old Side and PackageInfo layouts and core layout. The new variant changes the revision 9 layout and core hash.",
+        "migrate": "Existing Client, Both and Server mods need no manifest or code changes. Wasm mods built with the published SDKs (revision 8 and earlier) still load and are spoken to in their revision; rebuild to name Side::BothOptional, which is only in wire revision 9 and later."
+      },
+      {
+        "ids": [
+          "type:client::widgets::Outcome",
+          "handle:client::widgets::Widgets::mouse_scrolled",
+          "hook:screen_controls",
+          "method:Hooks::screen_controls",
+          "type:ControlPresentation",
+          "type:LabelLayout",
+          "type:ScreenControl",
+          "type:ScreenControlKind",
+          "type:ScreenControlsEvent",
+          "type:WidgetFace",
+          "type:WidgetState",
+          "type:client::widgets::Widget.Slider"
+        ],
+        "why": "Inspect the current screen's registered controls and decorate them without changing their actions. Retained mod screens gain labels, images, icon buttons, checkboxes, cycle buttons, sliders, selection lists and scrolling panels. Slider release is distinct from a change (#30483).",
+        "migrate": "Existing hooks and draw calls keep their signatures. Use screen_controls for a read-only snapshot, pass wheel input to Widgets::mouse_scrolled, and handle Outcome::Settled to commit a slider drag once. DrawContext adds widget_label, widget_control, widget_button_with_state and widget_text_field_with_state. These calls require a client with these additions."
+      },
+      {
+        "ids": [
+          "handle:EntityRef::attachment_point",
+          "type:EntityAttachment"
+        ],
+        "why": "A mod can read an entity's EntityAttachments (#31545): where a rider sits, its own point on a vehicle, where the name tag hangs and a warden's chest. They differ by type, pose and age, so its width and height don't give them. Reads on either side, relative to the entity and turned with it.",
+        "migrate": "Additive."
+      },
+      {
+        "ids": [
+          "handle:LevelRef::end_gateway_target",
+          "type:EndGatewayTarget"
+        ],
+        "why": "A border mod can check a gateway's saved exit or initial search point before deciding whether to cancel travel, without loading destination chunks (#21861)."
+      },
+      {
+        "ids": [
+          "handle:LevelRef::is_valid_bonemeal_target"
+        ],
+        "why": "Machines, mobs and crosshairs need to know whether bone meal would work on a block now, as vanilla's BonemealableBlock.isValidBonemealTarget says. is_bonemealable only tells the kind of block, and bone_meal grows it.",
+        "migrate": "Additive. Call `level.is_valid_bonemeal_target(host, pos)` on either side; None means the block can't be read."
+      },
+      {
+        "ids": [
+          "handle:LivingRef::post_attack_effects"
+        ],
+        "why": "A mod that deals damage itself could not run what vanilla runs after a hit (EnchantmentHelper.doPostAttackEffects): Thorns, Fire Aspect, Bane of Arthropods and data packs' post_attack effects. player.attack and mob.do_hurt_target do, but also deal their own damage and knockback.",
+        "migrate": "Additive. Call `victim.post_attack_effects(host, damage_type, direct, causing, weapon)` after a hurt call that answered true. Mob victims only."
+      },
+      {
+        "ids": [
+          "handle:MenuRef::middle_click",
+          "type:MenuMiddleClickError"
+        ],
+        "why": "A client mod can send a middle click on a menu slot outside creative mode, which server menus read as a third button.",
+        "migrate": "Additive. MenuClick::Clone is unchanged and stays creative-only."
+      },
+      {
+        "ids": [
+          "handle:PlayerRef::fishing_hook"
+        ],
+        "why": "A claim mod can inspect what the angler would pull in during player_fish before deciding whether to cancel the retrieval (#21861)."
+      },
+      {
+        "ids": [
+          "handle:PlayerRef::play_sound_at",
+          "type:PlayerSoundRefusal"
+        ],
+        "why": "Native and Wasm server mods can play a private sound at a chosen position for one player, including a cue whose origin is away from the listener."
+      },
+      {
+        "ids": [
+          "handle:PlayerRef::set_list_name_for",
+          "type:TabListNameRefusal"
+        ],
+        "why": "A team mod can show a styled role next to a teammate in one viewer's Tab list without changing the player's profile or revealing the role to opposing players (#21861)."
+      },
+      {
+        "ids": [
+          "handle:TeamRef::collision_rule",
+          "handle:TeamRef::name_tag_visibility",
+          "handle:TeamRef::prefix",
+          "handle:TeamRef::suffix",
+          "method:prelude::ScoreboardClientHost::client_scoreboard",
+          "method:prelude::ScoreboardServerHost::add_objective",
+          "method:prelude::ScoreboardServerHost::change_score",
+          "method:prelude::ScoreboardServerHost::display_objective",
+          "method:prelude::ScoreboardServerHost::objective",
+          "method:prelude::ScoreboardServerHost::objectives",
+          "method:prelude::ScoreboardServerHost::reset_score",
+          "method:prelude::ScoreboardServerHost::score_value",
+          "method:prelude::ScoreboardServerHost::scoreboard_scores",
+          "method:prelude::ScoreboardServerHost::set_display_objective",
+          "method:prelude::ScoreboardServerHost::set_score",
+          "method:prelude::ScoreboardServerHost::team_set_collision_rule",
+          "method:prelude::ScoreboardServerHost::team_set_name_tag_visibility",
+          "method:prelude::ScoreboardServerHost::team_set_prefix",
+          "method:prelude::ScoreboardServerHost::team_set_suffix",
+          "type:ClientObjective",
+          "type:ClientScoreboard",
+          "type:ObjectiveRef",
+          "type:ObjectiveRenderType",
+          "type:ObjectiveSettings",
+          "type:ScoreEntry",
+          "type:ScoreRow",
+          "type:ScoreboardError",
+          "type:TeamCollisionRule",
+          "type:TeamNameTagVisibility"
+        ],
+        "why": "Server mods can manage saved objectives, display slots, scores, team prefixes and suffixes, name tag visibility and collision rules without running commands. Client mods can read a snapshot of the objectives, slots and scores their connection received, separate from temporary sidebars.",
+        "migrate": "Additive. scoreboard_score and per-player displays are unchanged. Look up a fresh ObjectiveRef after removing an objective or reopening the world."
+      },
+      {
+        "ids": [
+          "hook:block_entity_event",
+          "hook:block_event",
+          "method:BlockEntityPart::block_entity_event",
+          "method:BlockPart::block_event",
+          "type:BlockEntityEventEvent",
+          "type:BlockEventEvent"
+        ],
+        "why": "A mod can queue a block event but could not handle it or start an animation on nearby clients. A chest can now send an opening event through the existing queue and packet.",
+        "migrate": "Additive. Implement block_event on a BlockPart or block_entity_event on the BlockEntityPart registered for the type. Return Some(true) to broadcast from the server. Match HostSide::Client to play the effect."
+      },
+      {
+        "ids": [
+          "hook:client_chat_display",
+          "method:ClientSession::client_chat_messages",
+          "method:Hooks::client_chat_display",
+          "method:prelude::NetworkClientHost::refresh_chat_display",
+          "type:ChatDisplay",
+          "type:ClientChatDisplayEvent",
+          "type:ClientChatMessage"
+        ],
+        "why": "A client mod can read the retained chat messages and decide how each is shown (hidden, repeat count, replaced text, background tint), without changing the history.",
+        "migrate": "Additive. Implement client_chat_display to use it."
+      },
+      {
+        "ids": [
+          "hook:client_crosshair",
+          "type:ClientCrosshairEvent"
+        ],
+        "why": "A client mod can change what the crosshair aims at (#31549): attacks, mining, item use, placing and the outline follow it. Until now a mod could only read the pick, or change who a melee click hits and what the middle click picks.",
+        "migrate": "Additive hook with no effect when no mod listens."
+      },
+      {
+        "ids": [
+          "hook:client_entity_leave",
+          "type:ClientEntityLeaveEvent",
+          "type:ClientEntityLeaveReason"
+        ],
+        "why": "A client mod hears when an entity leaves the client's level (#31548), on any server, while its handle and attachments still answer: entity_leave_level and player_stop_tracking are server-side only, so it had to compare the whole list of entities every tick. ClientEntityLeaveReason tells a server's removal, a reused id and a closing level apart.",
+        "migrate": "Additive hook with no effect when no mod listens."
+      },
+      {
+        "ids": [
+          "hook:command_suggestions"
+        ],
+        "why": "A client mod can add to the completion list of a command being typed, the server's commands included, and give the listed completions tooltips: warp or kit names for a server's command, or what each of a server's completions means. Nothing extra is sent to the server.",
+        "migrate": "Nothing: a command's list is as before until a mod subscribes."
+      },
+      {
+        "ids": [
+          "hook:entity_gravity",
+          "type:EntityGravityEvent"
+        ],
+        "why": "A mod can redirect or fade the acceleration of individual players and mobs in ordinary air travel, dropped items, falling blocks and arrows at their gravity step (#27588).",
+        "migrate": "Additive. In a both-side mod, use entity_gravity and edit the three components of event.gravity. Existing mods keep the original motion."
+      },
+      {
+        "ids": [
+          "hook:fishing_medium",
+          "type:FishingMedium"
+        ],
+        "why": "A mod can float a fishing bobber outside water (lava, the void under an island), with its own loot table and wait, on the server and in the client's prediction.",
+        "migrate": "Additive. Implement fishing_medium and answer FishingMedium::new(surface) where the bobber floats; answer the same on both sides."
+      },
+      {
+        "ids": [
+          "hook:fluid_gravity",
+          "type:FluidGravityEvent"
+        ],
+        "why": "Mods can redirect scheduled fluid spreading onto a wall or ceiling at a given position (#27588).",
+        "migrate": "Additive. Set event.down in fluid_gravity on the server. Existing mods keep downward flow."
+      },
+      {
+        "ids": [
+          "hook:item_despawn_pre",
+          "type:ItemDespawnPreEvent"
+        ],
+        "why": "A claim mod can keep drops inside a protected region for another five minutes. item_expire lacks the position of the ticking item, and item_despawn cannot cancel its removal."
+      },
+      {
+        "ids": [
+          "hook:level_loading_screen"
+        ],
+        "why": "A client mod can leave the loading screen of a dimension change undrawn, so the new level and the HUD show while it loads. Only the drawing changes: input, the load and the packets sent are as before.",
+        "migrate": "Nothing: the screen shows as before until a mod cancels it."
+      },
+      {
+        "ids": [
+          "hook:merchant_offers_rolled",
+          "hook:villager_restock",
+          "type:MerchantOffersRolledEvent",
+          "type:VillagerRestockEvent"
+        ],
+        "why": "A server mod hears when a villager or wandering trader rolls new offers (#31546) and can change them before a player sees them, and is asked before a villager restocks. Until now it had to look at every trader again and again.",
+        "migrate": "Additive hooks with no effect when no mod listens."
+      },
+      {
+        "ids": [
+          "hook:movement_input_v2",
+          "type:MovementInputV2Event"
+        ],
+        "why": "A movement_input listener holds sprint off unless it asks for it. movement_input_v2 lets a mod read or change movement and leave sprint to the game, double tap included.",
+        "migrate": "movement_input is unchanged. To leave sprint to the game, implement movement_input_v2: sprint is the sprint key, and hold_sprint_off holds sprint off. A mod with both hooks hears only movement_input_v2."
+      },
+      {
+        "ids": [
+          "hook:player_advancement_effects",
+          "type:PlayerAdvancementEffectsEvent"
+        ],
+        "why": "A challenge mod can record a completion while replacing the default rewards and celebratory messages. player_advancement_done only reports the completion, and revoking it loses progress."
+      },
+      {
+        "ids": [
+          "hook:player_open_sign_pre",
+          "type:PlayerOpenSignPreEvent"
+        ],
+        "why": "A town mod can allow the first edit when placing a sign and restrict later edits to staff. The existing player_open_sign notice comes after the server has granted write access."
+      },
+      {
+        "ids": [
+          "hook:player_take_lectern_book_pre",
+          "type:PlayerTakeLecternBookPreEvent"
+        ],
+        "why": "A library mod can let readers turn the pages of a protected book while refusing Take Book. The existing player_take_lectern_book notice is too late to prevent removal."
+      },
+      {
+        "ids": [
+          "hook:reload_overlay_v2",
+          "method:Hooks::reload_overlay_v2",
+          "type:ReloadOverlayCause",
+          "type:ReloadOverlayReplacement",
+          "type:ReloadOverlayState",
+          "type:ReloadOverlayV2Event"
+        ],
+        "why": "Adds an additive client reload_overlay_v2 hook (native and Wasm) covering resource reloads, shader compiles, and previews with elapsed/delta/finishing timing, resolved LoadingOverlayStyle, and independent opaque, block_input, and bounded keep_alive controls.",
+        "migrate": "Additive. Existing reload_overlay v1 listeners (such as horizon-rrls) keep running on resource reloads whenever no reload_overlay_v2 listener claims the frame; shader compiles and previews fall through directly to the stock painter."
+      },
+      {
+        "ids": [
+          "hook:render_block_entity_post",
+          "hook:render_block_entity_pre",
+          "type:RenderBlockEntityPostEvent",
+          "type:RenderBlockEntityPreEvent"
+        ],
+        "why": "A client can add to, hide or replace the world drawing of an individual vanilla block entity, such as the text on one sign, without changing the block state or other signs.",
+        "migrate": "Additive. Attach a BlockEntityPart with block_entity_part_on_block for each block of interest. Return Flow::Cancel in render_block_entity_pre to skip the default draw and render_block_entity_post. Geometry the pre hook submitted stays visible."
+      },
+      {
+        "ids": [
+          "hook:render_worn_appearance",
+          "method:Hooks::render_worn_appearance",
+          "type:RenderWornAppearanceEvent",
+          "type:SlotAppearance",
+          "type:TrimAppearance",
+          "type:WornAppearance",
+          "type:WornAppearanceError"
+        ],
+        "why": "A client mod can replace the dye colour, the trim and the drawn item of each worn armour slot, for drawing only.",
+        "migrate": "Additive. Implement render_worn_appearance to use it."
+      },
+      {
+        "ids": [
+          "hook:ridden_travel",
+          "method:Hooks::ridden_travel",
+          "type:RiddenTravelEvent"
+        ],
+        "why": "Mods can change how a ridden mount steers: the input it travels on and the way it faces.",
+        "migrate": "Nothing to change. A new hook."
+      },
+      {
+        "ids": [
+          "hook:server_resource_pack_pop",
+          "hook:server_resource_pack_push",
+          "type:ServerPackChoice"
+        ],
+        "why": "A client mod can decide what happens with a server's resource pack: skip an optional one (the server is told declined), keep one the server drops, or load one without its shaders. client_packet never hears these pushes and pops.",
+        "migrate": "Nothing: a server's packs are handled as before until a mod subscribes."
+      },
+      {
+        "ids": [
+          "method:BlockEntityDrawContext::draw_living",
+          "method:WorldDrawContext::draw_living",
+          "type:LivingDrawError",
+          "type:LivingPose",
+          "type:WorldLiving"
+        ],
+        "why": "A mod can draw a living entity in the world posed by the mod (#30479), the mob in a display cage or a statue: BlockEntityDrawContext::draw_living under the draw's pose stack and light, WorldDrawContext::draw_living at a place with a scale and light of its own. The entity is the GuiEntity a screen takes. LivingPose is its body and head turn, walk and age; without one an entity of the level stands as it does this frame. The type's renderer (a mod's too), its equipment and its layers draw it, as SpawnerRenderer draws a spawner's mob. LivingDrawError names each refusal, and a refused call draws nothing.",
+        "migrate": "Additive: both calls have a default that refuses, so another implementation of either context keeps compiling."
+      },
+      {
+        "ids": [
+          "method:BlockEntityDrawContext::kept_model_with_hurt_overlay",
+          "method:BlockEntityDrawContext::model_part_with_hurt_overlay"
+        ],
+        "why": "Custom entity renderers can use vanilla's red hurt flash even on dark textures (#30984).",
+        "migrate": "Optional. Pass LivingRenderState.has_red_overlay as the last argument to either new draw method. Existing model_part and kept_model calls are unchanged."
+      },
+      {
+        "ids": [
+          "method:ClientSession::client_player_info",
+          "method:ClientSession::client_player_infos",
+          "type:ClientPlayerInfo"
+        ],
+        "why": "A client mod can read every player-info entry at any time, listed or not and past the 80 the Tab overlay draws, and look one up by UUID.",
+        "migrate": "Additive. No change needed."
+      },
+      {
+        "ids": [
+          "method:ClientSession::client_sent_movement",
+          "type:ClientSentMovement"
+        ],
+        "why": "A client mod reads the position, look, on-ground flag and sneak key it last told the server, to predict what the server will do with them, without decoding its own movement packets.",
+        "migrate": "Additive. Read it on the client; it is None outside a logged-in client world and until the first position has been sent."
+      },
+      {
+        "ids": [
+          "method:ClientSession::should_hide_messages_from"
+        ],
+        "why": "A client mod can respect the player's hidden or blocked senders without keeping its own list.",
+        "migrate": "Additive. Pass one sender UUID and check for Some(true). Outside a logged-in client world the result is None."
+      },
+      {
+        "ids": [
+          "method:DrawContext::player_profile_equipped",
+          "method:DrawContext::player_skin_equipped",
+          "type:PlayerEquippedPreviewError",
+          "type:PlayerPreviewEquipment"
+        ],
+        "why": "A screen can preview a player, from the mod's own skin texture or a Minecraft profile, wearing and holding stacks the mod chooses, without touching anyone's inventory: an outfit or skin chooser, a kit or loadout preview, a shop page showing a piece of armor on the player.",
+        "migrate": "Nothing: player_skin and player_profile draw the bare player as before."
+      },
+      {
+        "ids": [
+          "method:Hooks::first_person_swing_duration"
+        ],
+        "why": "A viewmodel mod can draw the first-person swing slower or faster, or without Mining Fatigue's slowing, while the swing, what the server sees and hit and dig timing stay vanilla (#31680).",
+        "migrate": "Additive. Implement Hooks::first_person_swing_duration and set event.ticks; without a listener nothing changes."
+      },
+      {
+        "ids": [
+          "method:RenderAssets::block_state_model_keys",
+          "type:BakedModelAlternative"
+        ],
+        "why": "Native and Wasm clients can use a BlockState to list the published model keys, transforms and weights of every matching part without picking a random variant or drawing the model."
+      },
+      {
+        "ids": [
+          "method:prelude::ClientOptionsClientHost::resource_packs",
+          "type:ResourcePackInfo"
+        ],
+        "why": "A client mod can add packs with add_pack_finders but could not see which resource packs the player has, which are on, or in what order (PackRepository.getAvailablePacks and getSelectedPacks).",
+        "migrate": "Additive. Call `ClientHost::resource_packs()` when a screen opens or resources reload; it reads the packs from disk each time."
+      },
+      {
+        "ids": [
+          "method:prelude::ClientViewClientHost::camera_placement",
+          "method:prelude::ClientViewClientHost::set_hand_follows_camera",
+          "type:CameraPlacement"
+        ],
+        "why": "A mod that eases the view in camera_pose can now keep the first-person hand with it (set_hand_follows_camera) and place a third-person camera from vanilla's eyes and pulled-back distance (camera_placement) (#31675).",
+        "migrate": "Additive. In camera_pose, call set_hand_follows_camera(true) each frame and read camera_placement(); without the calls nothing changes."
+      },
+      {
+        "ids": [
+          "method:prelude::ClientViewClientHost::local_head_pitch",
+          "method:prelude::ClientViewClientHost::local_head_yaw",
+          "method:prelude::PlayersClientHost::set_local_head_pitch",
+          "method:prelude::PlayersClientHost::set_local_head_pitch_previous"
+        ],
+        "why": "A client mod can set the pitch the local player model's head is drawn with, apart from the look, and read the head's yaw and pitch.",
+        "migrate": "Additive. No change needed."
+      },
+      {
+        "ids": [
+          "method:prelude::DrawClientHost::keep_model_parts",
+          "type:KeptModelPart",
+          "type:KeptModelPartsError"
+        ],
+        "why": "Additive client call keep_model_parts(id, &[KeptModelPart]): a kept model given as a flat list of parts naming their parents, so a rig with more joints than a ModelPart's JSON depth allows can still be kept and drawn by handle (#31203). keep_model, ModelPart and KeptModelError are unchanged.",
+        "migrate": "Additive. Where keep_model fails for a deeply jointed tree, call keep_model_parts(id, &KeptModelPart::from_tree(&tree)); PartOverride indices stay ModelPart::part_index."
+      },
+      {
+        "ids": [
+          "method:prelude::MenusServerHost::closed_menu_contents"
+        ],
+        "why": "A trade preview can read the native menu's final contents during menu_closed, including same-tick edits and closures when a player disconnects (#21861)."
+      },
+      {
+        "ids": [
+          "method:prelude::NetworkClientHost::ping_server",
+          "method:prelude::NetworkClientHost::server_ping",
+          "type:ServerPing",
+          "type:ServerPingFailure",
+          "type:ServerPingRefusal",
+          "type:ServerPlayerCount",
+          "type:ServerStatus"
+        ],
+        "why": "A client mod can ask a server in the player's list, or the one they are on, for its description, players, version and ping (#31547), which only the Multiplayer screen could.",
+        "migrate": "Additive host methods; nothing is sent unless a mod asks."
+      },
+      {
+        "ids": [
+          "trait:prelude::SavedServersClientHost",
+          "type:SavedServer",
+          "type:SavedServersError"
+        ],
+        "why": "Lets a client mod read the player's saved servers (name and address), add one and take one off, as vanilla's ServerList does for Java mods: a modpack that brings its own server, a join button for a favourite server, folders or a search. Off unless the mod's own manifest declares [native] saved_servers, because the addresses are private player data."
+      }
+    ]
   },
   "mixins": {
     "rev": "4b21053b491513f3991272cca1898e39889de06c",
@@ -21,170 +857,170 @@
   },
   "assets": {
     "api-aarch64-apple-darwin.tar.xz": {
-      "sha256": "edd34204d10e37cbd4154ac1a2e8dbad798d79fd724f2eb9c36818fd9cb52add",
-      "size": 25202984,
+      "sha256": "07d9d5c714327b6aa47bc23e0783fc5339fad6227d53eda76a8fd652ba7f8876",
+      "size": 26020868,
       "kind": "api",
       "codec": "xz",
       "target": "aarch64-apple-darwin",
       "side": "client"
     },
     "api-source.tar.xz": {
-      "sha256": "326c4c16fd97ecb22c100141206a34b4be82fcd2eac21d6c9f65e9362264b23b",
-      "size": 2359616,
+      "sha256": "bb3b48e5fe2d9bc7259ee7d73cdd72be736315ab6f0a4f903bfe0df40986fbce",
+      "size": 2479536,
       "kind": "api-source",
       "codec": "xz"
     },
     "api-x86_64-apple-darwin.tar.xz": {
-      "sha256": "bb5ac2a4056125db009552bdf408c6875c4c6cd79cf2609fbf728f3bdbb29013",
-      "size": 25338664,
+      "sha256": "c10e37ba800440f7a83a9a51be2be36d02817d1bfdf4fb3ebdc410bd95bb8ead",
+      "size": 26206456,
       "kind": "api",
       "codec": "xz",
       "target": "x86_64-apple-darwin",
       "side": "client"
     },
     "api-x86_64-pc-windows-gnu-server.tar.xz": {
-      "sha256": "dc7c9aef9f26c011d331b57d0ae6b1accf131d06e4d608d9de4d8ba5bcf6a3b0",
-      "size": 28481876,
+      "sha256": "ea7d44bfadb9b683b96fad03b7a25153d54115fe298348ca8f3e5bdc4a33b274",
+      "size": 30342000,
       "kind": "api",
       "codec": "xz",
       "target": "x86_64-pc-windows-gnu",
       "side": "server"
     },
     "api-x86_64-pc-windows-gnu.tar.xz": {
-      "sha256": "417b6b8ea79e077d636f5f261a5815949b12fd2439f6f0157ef46f5ea64af232",
-      "size": 28954092,
+      "sha256": "888606a8ddb03c861e0afc6dbde85b45803ed9a61cb10e73a44eacaa8bfffe2d",
+      "size": 30924640,
       "kind": "api",
       "codec": "xz",
       "target": "x86_64-pc-windows-gnu",
       "side": "client"
     },
     "api-x86_64-unknown-linux-gnu-server.tar.xz": {
-      "sha256": "473f0cf02d6429f99a2e764df3e910852cb3f65504deebbffb8646645ee31f2c",
-      "size": 28513948,
+      "sha256": "30a4adad7af22d2ba27cdb94c1cb1ffa910e6814629179e34abbd2b6f08fbdb0",
+      "size": 29366380,
       "kind": "api",
       "codec": "xz",
       "target": "x86_64-unknown-linux-gnu",
       "side": "server"
     },
     "api-x86_64-unknown-linux-gnu.tar.xz": {
-      "sha256": "8d1d695ab493cfdceb555be7bdfde8ada732c64b76d3328ba19cefd08dbe3a43",
-      "size": 28595376,
+      "sha256": "735064544dae9c30f37819d50c6b36dce2fb9e56560f3476d58c5cedc5bc66a6",
+      "size": 29399112,
       "kind": "api",
       "codec": "xz",
       "target": "x86_64-unknown-linux-gnu",
       "side": "client"
     },
     "build-data.tar.xz": {
-      "sha256": "35fd312aff7184f20a8c0b9b6627bb180ff21827aa28770e94354c56fa632198",
-      "size": 2796408,
+      "sha256": "47bec1dbafdd14f9476ec92d1e1358030a795ddaf39e676f8a6238bdd49ed42b",
+      "size": 2922016,
       "kind": "build-data",
       "codec": "xz"
     },
     "calls.json": {
-      "sha256": "d223e20738d6ccd9c405711f6ce29c5557b5a0b7d4df413dcdae2aa8d6512eb6",
-      "size": 1248547,
+      "sha256": "961ffa15e786cd2a8f1e49a41d85ec10ed8c7b6982eb01c71eedc7dcd7a947e3",
+      "size": 1311311,
       "kind": "calls",
       "codec": "none"
     },
     "engine-aarch64-apple-darwin.tar.xz": {
-      "sha256": "f16a37db1771c42c2bc17f2ff6e892fbd553bd0b8fcefaf7d569e35db74797e7",
-      "size": 180810988,
+      "sha256": "09b4d7b881f46b325af0813ceef46597bec1e57d764a1b0c5ba7908a35cbc29e",
+      "size": 183406048,
       "kind": "engine",
       "codec": "xz",
       "target": "aarch64-apple-darwin",
       "side": "client"
     },
     "engine-x86_64-apple-darwin.tar.xz": {
-      "sha256": "b971e263366b599b6e85a980ba2b34535bc984fd9c19d9b5c3f393da5d9e5585",
-      "size": 184228464,
+      "sha256": "9d6e4b073a3a9702758a859da14d6cc20a5c0d5a194ce527df3a954a3e9dd43e",
+      "size": 186860880,
       "kind": "engine",
       "codec": "xz",
       "target": "x86_64-apple-darwin",
       "side": "client"
     },
     "engine-x86_64-pc-windows-gnu-server.tar.xz": {
-      "sha256": "d8e96564f3edc312b8971e812664592ba38ca8715b5c2cfd47583b641f30ee64",
-      "size": 198512948,
+      "sha256": "68374791021a95c00cf2a0bb141bcb1035010fe6cc1e43e487a39e53026bc99a",
+      "size": 201326004,
       "kind": "engine",
       "codec": "xz",
       "target": "x86_64-pc-windows-gnu",
       "side": "server"
     },
     "engine-x86_64-pc-windows-gnu.tar.xz": {
-      "sha256": "dd918a38e363d98aae0aea009c2cb3fd1d6860fab0933671a94bb66f3ea0a423",
-      "size": 212576972,
+      "sha256": "41e15eca004f91ca9ee57843ff4a96d80fc2fd68fce06b2cdf85c15126bcc82f",
+      "size": 214948128,
       "kind": "engine",
       "codec": "xz",
       "target": "x86_64-pc-windows-gnu",
       "side": "client"
     },
     "engine-x86_64-unknown-linux-gnu-server.tar.xz": {
-      "sha256": "1d736c7c0d57b56b28fbb1f0f9ba78dbec80d3f4b12f5ca5f5937cc53cb3d3ce",
-      "size": 192431788,
+      "sha256": "439358f51de80f3cb27e5e3deff8a4b4a6961601b363815e0f4bdd51b20fb973",
+      "size": 194877228,
       "kind": "engine",
       "codec": "xz",
       "target": "x86_64-unknown-linux-gnu",
       "side": "server"
     },
     "engine-x86_64-unknown-linux-gnu.tar.xz": {
-      "sha256": "da218e7aa40a618b358ec5f37ebbeb3e5249aa0c6ca74af95f5e66867fb9ddf0",
-      "size": 197953988,
+      "sha256": "655f82da3430ee6b63ceeb5a3c31ecbcb081699d30d3b74e5fb4a41e32dd13e5",
+      "size": 200757968,
       "kind": "engine",
       "codec": "xz",
       "target": "x86_64-unknown-linux-gnu",
       "side": "client"
     },
     "runtime-aarch64-apple-darwin.tar.xz": {
-      "sha256": "747dbb17cdafdd2d7552d0fb90d8fb318abce4daa3df7b2a779e4684b2e8a1d5",
-      "size": 65122072,
+      "sha256": "24a21d6dc9a2fa7315884875d72c556192a4930fa52b4c7e09b5ffe0ae677232",
+      "size": 67393568,
       "kind": "runtime",
       "codec": "xz",
       "target": "aarch64-apple-darwin",
       "side": "client"
     },
     "runtime-x86_64-apple-darwin.tar.xz": {
-      "sha256": "b99fb91c95fb47304482bc183abcde4a882d5399e63b5476d47b419264c298d7",
-      "size": 71899344,
+      "sha256": "aebcd02f3dcd74ca91006328139be6a5ae89c1dc957f2204d516d63d799c9277",
+      "size": 74264624,
       "kind": "runtime",
       "codec": "xz",
       "target": "x86_64-apple-darwin",
       "side": "client"
     },
     "runtime-x86_64-pc-windows-gnu-server.tar.xz": {
-      "sha256": "218f37e9d60a5e8ed0a766e28379805e00b57f250075fc422e6e4570264c1af7",
-      "size": 74095284,
+      "sha256": "db23adcebc77b3f7d06447f1ddb4b668584d7b778b155bcaa930e7b7056e6a8e",
+      "size": 76541172,
       "kind": "runtime",
       "codec": "xz",
       "target": "x86_64-pc-windows-gnu",
       "side": "server"
     },
     "runtime-x86_64-pc-windows-gnu.tar.xz": {
-      "sha256": "78b47a3d81a9570852112ac444e24675c0fd6e4e2eea5fd367bfd468be89e0b4",
-      "size": 77095656,
+      "sha256": "10252b0a8351cf5c442a9d166ea6ed94a7947a2758ea2c037e45ae3c10237207",
+      "size": 79569988,
       "kind": "runtime",
       "codec": "xz",
       "target": "x86_64-pc-windows-gnu",
       "side": "client"
     },
     "runtime-x86_64-unknown-linux-gnu-server.tar.xz": {
-      "sha256": "19da7e6e6f0f83d1df9a5d4c804644086039d12395c73c0a90da52d9f7a23821",
-      "size": 75769208,
+      "sha256": "94246ac808e8bce8f5cb2213f24240ea8e45744e312d76c180e04e7814219993",
+      "size": 78173292,
       "kind": "runtime",
       "codec": "xz",
       "target": "x86_64-unknown-linux-gnu",
       "side": "server"
     },
     "runtime-x86_64-unknown-linux-gnu.tar.xz": {
-      "sha256": "4d9614a58470f6bb4343489a9bd9d4fbc7806178c7099166f99a38475f92d31a",
-      "size": 77763396,
+      "sha256": "8bb4a211f2e79648be1135232597b143aa1382f12ac0fe21bd1bdcaf2d7974b4",
+      "size": 80177280,
       "kind": "runtime",
       "codec": "xz",
       "target": "x86_64-unknown-linux-gnu",
       "side": "client"
     },
     "surface.json": {
-      "sha256": "61fc6eb0cc56684afb9c1ad522ff0011c9e3d977efa5f14b13563cd45130c4f0",
-      "size": 9894731,
+      "sha256": "f8f368bc457342d3c5b03f8f71dfe29f78598768d206d60754086155aa1b5368",
+      "size": 10448066,
       "kind": "surface",
       "codec": "none"
     }

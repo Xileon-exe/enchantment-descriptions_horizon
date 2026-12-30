@@ -10,11 +10,11 @@ pub trait Host: crate::host::block_entities::BlockEntitiesHost + crate::host::bl
 #[doc(hidden)] fn capability_providers(&self) -> &'static dyn CapabilityProviders { &InstalledProviders }
 }
 /// What only the server's hooks are given: writes to the world.
-pub trait ServerHost: Host + crate::host::advancements::AdvancementsServerHost + crate::host::block_entities::BlockEntitiesServerHost + crate::host::block_states::BlockStatesServerHost + crate::host::boss_bars::BossBarsServerHost + crate::host::config::ConfigServerHost + crate::host::diagnostics::DiagnosticsServerHost + crate::host::displays::DisplaysServerHost + crate::host::entities::EntitiesServerHost + crate::host::http::HttpServerHost + crate::host::items::ItemsServerHost + crate::host::menus::MenusServerHost + crate::host::merchants::MerchantsServerHost + crate::host::minecarts::MinecartsServerHost + crate::host::mobs::MobsServerHost + crate::host::mod_enchantments::ModEnchantmentsServerHost + crate::host::mod_slots::ModSlotsServerHost + crate::host::mod_state::ModStateServerHost + crate::host::network::NetworkServerHost + crate::host::payloads::PayloadsServerHost + crate::host::players::PlayersServerHost + crate::host::projectiles::ProjectilesServerHost + crate::host::scoreboard::ScoreboardServerHost + crate::host::services::ServicesServerHost + crate::host::text::TextServerHost + crate::host::world_edit::WorldEditServerHost {
+pub trait ServerHost: Host + crate::host::advancements::AdvancementsServerHost + crate::host::block_entities::BlockEntitiesServerHost + crate::host::block_states::BlockStatesServerHost + crate::host::boss_bars::BossBarsServerHost + crate::host::config::ConfigServerHost + crate::host::diagnostics::DiagnosticsServerHost + crate::host::displays::DisplaysServerHost + crate::host::entities::EntitiesServerHost + crate::host::http::HttpServerHost + crate::host::items::ItemsServerHost + crate::host::menus::MenusServerHost + crate::host::merchants::MerchantsServerHost + crate::host::minecarts::MinecartsServerHost + crate::host::mobs::MobsServerHost + crate::host::mod_enchantments::ModEnchantmentsServerHost + crate::host::mod_services::ModServicesServerHost + crate::host::mod_slots::ModSlotsServerHost + crate::host::mod_state::ModStateServerHost + crate::host::network::NetworkServerHost + crate::host::payloads::PayloadsServerHost + crate::host::players::PlayersServerHost + crate::host::projectiles::ProjectilesServerHost + crate::host::scoreboard::ScoreboardServerHost + crate::host::services::ServicesServerHost + crate::host::text::TextServerHost + crate::host::world_edit::WorldEditServerHost {
 #[doc(hidden)] fn backend_mut(&mut self) -> Option<BackendMutRef<'_>> { None }
 }
 /// What only the client's hooks are given: the client's own services.
-pub trait ClientHost: Host + crate::host::audio::AudioClientHost + crate::host::client_blocks::ClientBlocksClientHost + crate::host::client_input::ClientInputClientHost + crate::host::client_motion::ClientMotionClientHost + crate::host::client_narrator::ClientNarratorClientHost + crate::host::client_options::ClientOptionsClientHost + crate::host::client_render::ClientRenderClientHost + crate::host::client_text::ClientTextClientHost + crate::host::client_view::ClientViewClientHost + crate::host::config::ConfigClientHost + crate::host::draw::DrawClientHost + crate::host::effects::EffectsClientHost + crate::host::export::ExportClientHost + crate::host::http::HttpClientHost + crate::host::hud_layers::HudLayersClientHost + crate::host::item_particles::ItemParticlesClientHost + crate::host::items::ItemsClientHost + crate::host::menus::MenusClientHost + crate::host::merchants::MerchantsClientHost + crate::host::network::NetworkClientHost + crate::host::payloads::PayloadsClientHost + crate::host::players::PlayersClientHost + crate::host::recipes::RecipesClientHost + crate::host::recording::RecordingClientHost + crate::host::recordings::RecordingsClientHost + crate::host::replay::ReplayClientHost + crate::host::scoreboard::ScoreboardClientHost + crate::host::screens::ScreensClientHost + crate::host::services::ServicesClientHost + crate::host::title_request::TitleRequestClientHost + crate::host::toasts::ToastsClientHost + crate::host::websocket::WebsocketClientHost + crate::host::window_icon::WindowIconClientHost + crate::host::world_request::WorldRequestClientHost {
+pub trait ClientHost: Host + crate::host::audio::AudioClientHost + crate::host::client_blocks::ClientBlocksClientHost + crate::host::client_input::ClientInputClientHost + crate::host::client_motion::ClientMotionClientHost + crate::host::client_narrator::ClientNarratorClientHost + crate::host::client_options::ClientOptionsClientHost + crate::host::client_render::ClientRenderClientHost + crate::host::client_text::ClientTextClientHost + crate::host::client_view::ClientViewClientHost + crate::host::config::ConfigClientHost + crate::host::draw::DrawClientHost + crate::host::effects::EffectsClientHost + crate::host::export::ExportClientHost + crate::host::http::HttpClientHost + crate::host::hud_layers::HudLayersClientHost + crate::host::item_particles::ItemParticlesClientHost + crate::host::items::ItemsClientHost + crate::host::menus::MenusClientHost + crate::host::merchants::MerchantsClientHost + crate::host::network::NetworkClientHost + crate::host::payloads::PayloadsClientHost + crate::host::players::PlayersClientHost + crate::host::recipes::RecipesClientHost + crate::host::recording::RecordingClientHost + crate::host::recordings::RecordingsClientHost + crate::host::replay::ReplayClientHost + crate::host::saved_servers::SavedServersClientHost + crate::host::scoreboard::ScoreboardClientHost + crate::host::screens::ScreensClientHost + crate::host::services::ServicesClientHost + crate::host::title_request::TitleRequestClientHost + crate::host::toasts::ToastsClientHost + crate::host::websocket::WebsocketClientHost + crate::host::window_icon::WindowIconClientHost + crate::host::world_request::WorldRequestClientHost {
 #[doc(hidden)] fn client_backend_mut(&mut self) -> Option<ClientBackendMutRef<'_>> { None }
 }
 /// The logical side of a hook's host.
@@ -32,7 +32,7 @@ Server(&'a dyn LevelHost),
 /// The hook fired on the client.
 Client(&'a dyn LevelHost) }
 #[doc(hidden)] pub trait Backend: crate::host::block_entities::BlockEntitiesBackend + crate::host::block_states::BlockStatesBackend + crate::host::boss_bars::BossBarsBackend + crate::host::data_maps::DataMapsBackend + crate::host::displays::DisplaysBackend + crate::host::effects::EffectsClientBackend + crate::host::entities::EntitiesBackend + crate::host::fluids_energy::FluidsEnergyBackend + crate::host::item_entities::ItemEntitiesBackend + crate::host::items::ItemsBackend + crate::host::keys::KeysBackend + crate::host::levels::LevelsBackend + crate::host::levels::LevelsClientBackend + crate::host::living::LivingBackend + crate::host::living::LivingClientBackend + crate::host::menus::MenusBackend + crate::host::menus::MenusClientBackend + crate::host::merchants::MerchantsBackend + crate::host::minecarts::MinecartsBackend + crate::host::mobs::MobsBackend + crate::host::payloads::PayloadsBackend + crate::host::players::PlayersBackend + crate::host::players::PlayersClientBackend + crate::host::projectiles::ProjectilesBackend + crate::host::raids::RaidsBackend + crate::host::recipes::RecipesBackend + crate::host::scoreboard::ScoreboardBackend {}
-#[doc(hidden)] pub trait BackendMut: crate::host::block_entities::BlockEntitiesBackendMut + crate::host::boss_bars::BossBarsBackendMut + crate::host::displays::DisplaysBackendMut + crate::host::entities::EntitiesBackendMut + crate::host::fluids_energy::FluidsEnergyBackendMut + crate::host::item_entities::ItemEntitiesBackendMut + crate::host::items::ItemsBackendMut + crate::host::level_features::LevelFeaturesBackendMut + crate::host::levels::LevelsBackendMut + crate::host::living::LivingBackendMut + crate::host::menus::MenusBackendMut + crate::host::merchants::MerchantsBackendMut + crate::host::minecarts::MinecartsBackendMut + crate::host::mobs::MobsBackendMut + crate::host::payloads::PayloadsBackendMut + crate::host::players::PlayersBackendMut + crate::host::projectiles::ProjectilesBackendMut + crate::host::raids::RaidsBackendMut {}
+#[doc(hidden)] pub trait BackendMut: crate::host::block_entities::BlockEntitiesBackendMut + crate::host::boss_bars::BossBarsBackendMut + crate::host::displays::DisplaysBackendMut + crate::host::entities::EntitiesBackendMut + crate::host::fluids_energy::FluidsEnergyBackendMut + crate::host::item_entities::ItemEntitiesBackendMut + crate::host::items::ItemsBackendMut + crate::host::level_features::LevelFeaturesBackendMut + crate::host::levels::LevelsBackendMut + crate::host::living::LivingBackendMut + crate::host::menus::MenusBackendMut + crate::host::merchants::MerchantsBackendMut + crate::host::minecarts::MinecartsBackendMut + crate::host::mobs::MobsBackendMut + crate::host::payloads::PayloadsBackendMut + crate::host::players::PlayersBackendMut + crate::host::projectiles::ProjectilesBackendMut + crate::host::raids::RaidsBackendMut + crate::host::scoreboard::ScoreboardBackendMut {}
 #[doc(hidden)] pub trait ClientBackendMut: crate::host::entities::EntitiesClientBackendMut + crate::host::levels::LevelsClientBackendMut + crate::host::menus::MenusClientBackendMut + crate::host::players::PlayersClientBackendMut {}
 impl BlockEntityRef {
 /// Side: both.
@@ -829,6 +829,16 @@ pub fn velocity (self , host : & dyn Host) -> Option < [f64 ; 3] > { backend_of(
 /// the active mob or a disjoint live mob when available; player reads use the
 /// game host. Other unsupported reads retain their typed refusal.
 pub fn on_ground (self , host : & dyn Host) -> Option < bool > { backend_of(host)?.entity_on_ground(self) }
+/// Side: both.
+/// How far the creeper `entity` has swollen toward its blast (`Creeper.getSwelling`),
+/// `partial` of the way from its last tick to this one: 0 while calm, 1 two ticks before
+/// the end of its fuse, and a little over 1 in those two ticks, as in vanilla. None for a
+/// stale handle or any other entity. API @API:creeper_swelling@.
+///
+/// In a mob's goal tick ([`GoalContext::host`](crate::GoalContext::host)) this reads
+/// the active mob or a disjoint live mob when available; player reads use the
+/// game host. Other unsupported reads retain their typed refusal.
+pub fn creeper_swelling (self , host : & dyn Host , partial : f32) -> Option < f32 > { backend_of(host)?.entity_creeper_swelling(self, partial) }
 /// Side: server.
 /// Whether the living entity collided horizontally on its last move
 /// (`Entity.horizontalCollision`): a mob's last move, or a server player's
@@ -903,6 +913,22 @@ pub fn eye_height (self , host : & dyn Host) -> Option < f64 > { backend_of(host
 /// the active mob or a disjoint live mob when available; player reads use the
 /// game host. Other unsupported reads retain their typed refusal.
 pub fn eye_position (self , host : & dyn Host) -> Option < [f64 ; 3] > { backend_of(host)?.entity_eye_position(self) }
+/// Side: both.
+/// Where one of the entity's named points is (`Entity.getAttachments`), relative to its
+/// position and turned with its yaw: add
+/// [`position`](crate::EntityRef::position) for a place in the world. The points follow the
+/// type, pose, age and scale. `index` picks the seat of a type with several, a happy ghast's
+/// four; every other point is at 0. `None` past the last point, for a stale handle and for a
+/// player another region of the server ticks.
+///
+/// These are the size's own points. What a type adds as it seats a rider, a rearing
+/// horse's slide or a camel's two places, isn't in them. On a client, reads its own copy of a
+/// tracked entity, or the local player's predicted body.
+///
+/// In a mob's goal tick ([`GoalContext::host`](crate::GoalContext::host)) this reads
+/// the active mob or a disjoint live mob when available; player reads use the
+/// game host. Other unsupported reads retain their typed refusal.
+pub fn attachment_point (self , host : & dyn Host , attachment : EntityAttachment , index : u32) -> Option < [f64 ; 3] > { backend_of(host)?.entity_attachment_point(self, attachment, index) }
 /// Side: server.
 /// The unit vector the entity looks along (`Entity.getViewVector`, from
 /// its pitch and yaw). API 379.
@@ -1017,9 +1043,11 @@ pub fn body_yaw (self , host : & dyn Host) -> Option < f32 > { backend_of(host)?
 /// the active mob or a disjoint live mob when available; player reads use the
 /// game host. Other unsupported reads retain their typed refusal.
 pub fn direction (self , host : & dyn Host) -> Option < & 'static str > { backend_of(host)?.entity_direction(self) }
-/// Side: server.
+/// Side: both.
 /// The entity's width and height (`Entity.getBbWidth`, `getBbHeight`):
-/// its box's, so a baby's or a scaled entity's own.
+/// its box's, so a baby's or a scaled entity's own. They are a difference of
+/// the box's corners, so far from the origin even `as f32` can differ from
+/// the dimension the box was built from.
 ///
 /// In a mob's goal tick ([`GoalContext::host`](crate::GoalContext::host)) this reads
 /// the active mob or a disjoint live mob when available; player reads use the
@@ -2276,10 +2304,37 @@ pub fn place_feature (self , host : & mut dyn ServerHost , feature : & str , pos
 /// written before an inner refusal with no rollback).
 pub fn place_placed_feature (self , host : & mut dyn ServerHost , feature : & str , pos : [i32 ; 3]) -> Result < bool , PlaceFeatureRefusal > { backend_mut_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.level_place_placed_feature(self, feature, pos)) }
 /// Side: server.
+/// Preview a moving structure's mass, local center and inertia from its
+/// selected cells in one read of an active or parked level. Loads no
+/// chunks, reserves nothing and leaves the world unchanged. This does
+/// not check whether the blocks can later be assembled.
+///
+/// Select at most 4,096 non-air cells in at most 64 chunks. Each axis
+/// spans at most 127 blocks from the minimum corner. Only the selected
+/// cells count. Each is a uniform unit cube with the supplied mass of
+/// its block type, including a fluid block if selected. Properties,
+/// waterlogging and inventory contents add no separate mass.
+pub fn carrier_mass (self , host : & dyn Host , selection : & CarrierSelection) -> Result < CarrierMass , CarrierMassError > { backend_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.level_carrier_mass(self, selection)) }
+/// Side: server.
+/// Whether a resident entity or player intersects the box from `origin` (inclusive)
+/// to `origin + size` (exclusive) in this level, in place or parked. Includes spectators.
+/// Call from `server_tick` or a global `scheduled_task`. Loads nothing. An incomplete view
+/// returns an error, never a false empty answer. Uses the same bounds and work limits
+/// as [`LevelRef::exchange_region`]. The answer reserves nothing.
+pub fn region_occupied (self , host : & dyn Host , origin : [i32 ; 3] , size : [i32 ; 3]) -> Result < bool , RegionExchangeError > { backend_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.level_region_occupied(self, origin, size)) }
+/// Side: server.
 /// Whether any watered-area ticket covers this block. Minimum bounds are inclusive and
 /// maximum bounds exclusive on all three axes. Reads active and parked levels, loads no
 /// chunks, and calls no mod predicates. False on clients or for a stale/unavailable level.
 pub fn has_water_ticket (self , host : & dyn Host , pos : [i32 ; 3]) -> bool { backend_of(host).map(|backend| backend.level_has_water_ticket(self, pos)).unwrap_or(false) }
+/// Side: server.
+/// Where this End gateway points before travel starts. Use the entrance from
+/// `player_teleport_end_gateway` to check the target before deciding to cancel.
+/// Reads only the loaded entrance, even for an exit in another chunk. Does
+/// not load chunks, start a search, place tickets or start a cooldown.
+/// A gateway without a saved exit outside the End returns [`PortalError::NoExit`].
+/// Use [`LevelRef::portal_destination`] for the landing once the exit is loaded.
+pub fn end_gateway_target (self , host : & dyn Host , gateway : [i32 ; 3]) -> Result < EndGatewayTarget , PortalError > { backend_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.level_end_gateway_target(self, gateway)) }
 /// Side: server.
 /// Where a non-player entity of box `size` (`[width, height]`), centred in the portal
 /// block at `portal_pos`, arrives. Reads loaded state only (in place or parked) without
@@ -2488,13 +2543,14 @@ pub fn forced_chunks (self , host : & dyn Host) -> Option < Vec < [i32 ; 2] > > 
 /// client, outside a mod's hook and for another mod's controller.
 pub fn mod_forced_chunks (self , host : & dyn Host , controller : TicketController) -> Option < Vec < (TicketOwner , [i32 ; 2] , bool) > > { backend_of(host)?.level_mod_forced_chunks(self, controller) }
 /// Side: server.
-/// When the saved chunk `pos` was last written to its region file, as the region header
-/// stores it: whole seconds since the Unix epoch, which is what a map or backup mod compares
-/// to know a chunk changed. A write still waiting for the region writer reads as the time of
+/// Last saved write in whole seconds since the Unix epoch. Anvil uses the chunk's header
+/// timestamp. Native storage checks the chunk index and reads the region file's modification
+/// time (or now if unavailable), so a neighbour's write can make the chunk look newer.
+/// A write still waiting for the region writer reads as the time of
 /// this call. None for a chunk the save does not hold (never saved, erased, or still being
 /// generated), a chunk outside the world, a stale handle and a client. Loaded chunks are
 /// answered from the file too, so a chunk edited since its last save reads as older than it
-/// is. A read of the header in memory; the disk is touched only to open a region file once.
+/// is. Anvil reads the header in memory after opening the region file once.
 /// Works for the level in place and for a parked one.
 pub fn saved_chunk_modified (self , host : & dyn Host , pos : [i32 ; 2]) -> Option < i64 > { backend_of(host)?.level_saved_chunk_modified(self, pos) }
 /// Side: server.
@@ -2582,6 +2638,14 @@ pub fn online_players (self , host : & dyn Host) -> Option < Vec < PlayerRef > >
 /// or in one the server opened for viewing (`host.level`): a viewed level reads its own
 /// world, never the player's, and never loads a column.
 pub fn block_state (self , host : & dyn Host , pos : [i32 ; 3]) -> Option < BlockState > { backend_of(host)?.level_block_state(self, pos) }
+/// Side: both.
+/// Whether bone meal would work on the block at `pos` now
+/// (`BonemealableBlock.isValidBonemealTarget`): young wheat yes, ripe wheat and stone no.
+/// Asks the mods' `is_valid_bonemeal_target` hook too, and changes nothing. As in vanilla, a
+/// client says no for a sapling, an azalea and a mushroom, which only a server can judge.
+/// None for a position that isn't loaded, a stale, parked or viewed level, and in a listener
+/// for a block change that a later one has already replaced.
+pub fn is_valid_bonemeal_target (self , host : & dyn Host , pos : [i32 ; 3]) -> Option < bool > { backend_of(host)?.level_is_valid_bonemeal_target(self, pos) }
 /// Side: server.
 /// Preview a held tool's transformation without changing the block or stack. The existing
 /// block-tool hook fires with `simulated` true; listeners must not mutate the level in a
@@ -2937,6 +3001,19 @@ pub fn line_of_sight (self , host : & dyn Host , from : [f64 ; 3] , to : [f64 ; 
 /// the world border are not counted. None as for `collision_boxes`.
 pub fn has_collisions (self , host : & dyn Host , aabb : [f64 ; 6]) -> Option < bool > { backend_of(host)?.level_has_collisions(self, aabb) }
 /// Side: both.
+/// Whether `aabb` is free for `entity` (`CollisionGetter.noCollision(entity, aabb)`).
+/// Before a teleport or change of pose, `level.no_collision(host, Some(entity), aabb)`
+/// checks blocks using the entity's current feet and equipment, as for scaffolding and
+/// powder snow. Boats and living shulkers can block the box unless they share the entity's
+/// root vehicle. Moving a boat or minecart also checks pushable entities. The border counts
+/// when the entity is close to it at its current position. With `None`, uses the empty
+/// block context, checks collidable entities and skips the border.
+///
+/// The box format, walk limits and missing-column rules are those of `has_collisions`.
+/// Returns `None` also for a stale or unavailable entity or one outside this level.
+/// A client can check a viewed level with `None` while the view is open.
+pub fn no_collision (self , host : & dyn Host , entity : Option < EntityRef > , aabb : [f64 ; 6]) -> Option < bool > { backend_of(host)?.level_no_collision(self, entity, aabb) }
+/// Side: both.
 /// The fluid's shape at `pos` (`FluidState.getShape`), as block-local boxes: none for no
 /// fluid, else one box from the floor to the fluid's height (`FluidState.getHeight`), a
 /// full block under the same fluid, else the fluid's own height (`amount / 9`). None as for
@@ -3057,6 +3134,21 @@ pub fn dragon_fight (self , host : & dyn Host) -> Option < DragonFightState > { 
 /// client without a level, and `Err(LevelReadError::Unavailable)` outside a readable phase.
 /// Callable from both `render_frame_pre` and `render_frame_post` as well as client ticks.
 pub fn tick_rate (self , host : & dyn ClientHost) -> Result < Option < f32 > , LevelReadError > { backend_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.level_tick_rate(self)) }
+/// Side: server.
+/// Exchange two boxes of `size` blocks, from `origin` here and `destination` in
+/// another loaded level. Each origin is the lowest included corner. Call directly
+/// from `server_tick` or a global `scheduled_task`, outside a transaction. Either level may
+/// be parked. Both boxes must be resident and fit in 32,768 blocks and 64 columns
+/// of chunks each. A busy or oversized scan refuses the entire exchange.
+///
+/// Moves block states, supported block entities with their inventories, pending
+/// block and fluid ticks with their deadlines, priorities and relative order, and
+/// supported occupants with their relative positions and passenger links.
+/// Players, split groups, open containers and unsupported state refuse the exchange.
+/// No drops, placement callbacks or neighbour updates. Each error leaves both
+/// regions unchanged. Success changes live server state immediately. Disk saves
+/// still write levels separately, so a crash between saves needs external recovery.
+pub fn exchange_region (self , host : & mut dyn ServerHost , origin : [i32 ; 3] , other : LevelRef , destination : [i32 ; 3] , size : [i32 ; 3]) -> Result < () , RegionExchangeError > { backend_mut_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.level_exchange_region(self, origin, other, destination, size)) }
 /// Side: server.
 /// Mark the half-open box `min <= pos < max` as watered (`FarmlandWaterManager.addAABBTicket`).
 /// For 5x1x5 farmland starting at [0, 64, 0], use min [0, 64, 0], max [5, 65, 5].
@@ -3319,6 +3411,19 @@ pub fn set_map_custom_data (self , host : & mut dyn ServerHost , id : i32 , key 
 /// over 4, another colour length, a stale handle and a client.
 pub fn new_map (self , host : & mut dyn ServerHost , center : [i32 ; 2] , scale : u8 , colors : & [u8]) -> Option < i32 > { backend_mut_of(host)?.level_new_map(self, center, scale, colors) }
 /// Side: server.
+/// Schedule `block` at `pos` in `delay` game ticks at normal priority
+/// (`Level.scheduleTick`). Even a zero delay waits for the scheduled tick pass.
+/// A duplicate keeps the original deadline and returns true. The block must still
+/// match when the tick runs. In a transaction the request waits for root commit.
+/// False for an unknown block, a stale or parked level, a client, a refused write
+/// or a position outside the build height or without a loaded tick queue.
+pub fn schedule_block_tick (self , host : & mut dyn ServerHost , pos : [i32 ; 3] , block : BlockKey , delay : i32) -> bool { backend_mut_of(host).map(|backend| backend.level_schedule_block_tick(self, pos, block, delay)).unwrap_or(false) }
+/// Side: server.
+/// Schedule `fluid` at `pos` in `delay` game ticks at normal priority, under the
+/// same rules as `schedule_block_tick`. Source and flowing forms share a tick.
+/// False for an unknown fluid or one with no world form.
+pub fn schedule_fluid_tick (self , host : & mut dyn ServerHost , pos : [i32 ; 3] , fluid : FluidKey , delay : i32) -> bool { backend_mut_of(host).map(|backend| backend.level_schedule_fluid_tick(self, pos, fluid, delay)).unwrap_or(false) }
+/// Side: server.
 /// Run the block at `pos`'s scheduled tick now (`ServerLevel.tickBlock`): the path a due
 /// tick from the queue takes, the block's part first, else `BlockState.tick`, with the same
 /// random draws and level events. The queue is not read or changed; `schedule_block_tick`
@@ -3503,6 +3608,23 @@ pub fn block_drops (self , host : & mut dyn ServerHost , pos : [i32 ; 3] , tool 
 /// stale `entity`.
 pub fn roll_loot (self , host : & mut dyn ServerHost , table : & str , origin : [f64 ; 3] , tool : Option < & ItemStack > , entity : Option < EntityRef >) -> Result < Option < Vec < ItemStack > > , StackWriteError > { backend_mut_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.level_roll_loot(self, table, origin, tool, entity)) }
 /// Side: server.
+/// Roll a named table with the supplied [`LootRoll`] parameters. As with `roll_loot`, the
+/// table's sequence or the level random advances and the split stacks are returned without
+/// spawning drops. An omitted block state or block entity stays absent even at a loaded origin.
+///
+/// Start with `LootRoll::new(origin)` or `LootRoll::default()` for no origin. Set
+/// `roll.luck = Some(2.5)` for a reward with bonus rolls. For a virtual block, use
+/// `roll.block_state = host.block_state_id("minecraft:oak_log[axis=x]")`. A `match_block`
+/// condition reads that state and the supplied [`LootBlockEntity`] when needed, while
+/// `location_check` reads the level at the origin. Set `roll.explosion_radius` to apply
+/// explosion survival and decay.
+///
+/// Returns `Ok(None)` before drawing for a missing table, an unavailable level, a stale handle,
+/// invalid state, excessive NBT depth, non-finite origin or radius, or luck outside vanilla's
+/// attribute range (-1024 through 1024). An invalid tool returns a stack error. An empty roll is
+/// `Ok(Some(Vec::new()))`.
+pub fn roll_loot_with (self , host : & mut dyn ServerHost , table : & str , roll : & LootRoll) -> Result < Option < Vec < ItemStack > > , StackWriteError > { backend_mut_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.level_roll_loot_with(self, table, roll)) }
+/// Side: server.
 /// Send `ServerLevel.destroyBlockProgress` in this level: stages 0..9 show a crack,
 /// any other stage removes it. A machine uses a stable negative breaker id.
 /// Inside a transaction, notices wait for the root commit in call order; abort publishes
@@ -3546,8 +3668,9 @@ pub fn relight_chunks (self , host : & mut dyn ServerHost , chunks : & [[i32 ; 2
 /// The ring around each chunk is generated for the features but not written. Returns how many
 /// chunks were replaced. Refusals are whole, checked before any chunk changes, and named by
 /// `RegenRefusal`: `Stale`, `Client`, `NotInPlace`, `NotLoaded` (a chunk is not loaded),
-/// `NoGenerator` (the level has no generator of the engine's own) and `TooManyChunks` (over 64
-/// a call; the generation runs on the server thread).
+/// `NoGenerator` (the level has no engine generator or it could not generate a requested
+/// chunk or a required neighbour) and `TooManyChunks` (over 64 distinct stored chunks per
+/// call, since generation runs on the server thread).
 pub fn regenerate_chunks (self , host : & mut dyn ServerHost , chunks : & [[i32 ; 2]]) -> Result < u32 , RegenRefusal > { backend_mut_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.level_regenerate_chunks(self, chunks)) }
 /// Side: server.
 /// Plays sound event `sound` at `at` for the players in this level
@@ -3654,6 +3777,11 @@ pub fn game_event (self , host : & mut dyn ServerHost , event : & str , at : [f6
 /// that isn't ticking waits for it. True means queued, not handled. False for a block
 /// key no block has, a position outside the level's build height, a parked level, a stale
 /// handle or a client.
+///
+/// Receive the event in `BlockPart::block_event` or, if the block passes
+/// it on, in `BlockEntityPart::block_entity_event`. The server receives
+/// both integers in full. Return `Some(true)` there to send the low byte of
+/// each to the same hooks on nearby clients.
 pub fn block_event (self , host : & mut dyn ServerHost , pos : [i32 ; 3] , block : BlockKey , a : i32 , b : i32) -> bool { backend_mut_of(host).map(|backend| backend.level_block_event(self, pos, block, a, b)).unwrap_or(false) }
 /// Side: server.
 /// Explodes at `center` as vanilla's full `Level.explode(source,
@@ -3969,11 +4097,11 @@ pub fn is_sleeping (self , host : & dyn Host) -> Option < bool > { backend_of(ho
 /// game host. Other unsupported reads retain their typed refusal.
 pub fn sleeping_pos (self , host : & dyn Host) -> Option < [i32 ; 3] > { backend_of(host)?.living_sleeping_pos(self) }
 /// Side: both.
-/// Whether the entity jumps (`LivingEntity.isJumping`; Paper's
-/// `LivingEntity#isJumping`): the player in place answers from their
-/// own jump state. The guests' jump is their client's, and a mob has no
-/// jump controller in the game's own AI, so both read false. None for
-/// an armor stand or the dragon.
+/// The current jump flag (`LivingEntity.isJumping`, Paper's
+/// `LivingEntity#isJumping`) of the player in place or a server mob.
+/// A mob's jump request takes effect when its jump control ticks.
+/// Guests outside their turn read false. None for an armor stand or
+/// the dragon.
 ///
 /// In a mob's goal tick ([`GoalContext::host`](crate::GoalContext::host)) this reads
 /// the active mob or a disjoint live mob when available; player reads use the
@@ -4515,6 +4643,25 @@ pub fn set_equipment (self , host : & mut dyn ServerHost , slot : EquipmentSlot 
 /// empties the hand. False means unsupported or stale.
 pub fn set_hand_item (self , host : & mut dyn ServerHost , hand : Hand , stack : Option < ItemStack >) -> Result < bool , StackWriteError > { backend_mut_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.living_set_hand_item(self, hand, stack)) }
 /// Side: server.
+/// Runs the enchantment effects that follow a hit on `victim`, after damage the mod dealt
+/// itself (`EnchantmentHelper.doPostAttackEffects`): Thorns on what the victim wears, then
+/// the weapon's (Fire Aspect, Bane of Arthropods and a data pack's `post_attack`). It deals
+/// no damage or knockback of its own. Call it when `entity_hurt` answered true, with the
+/// same `damage_type`, `direct` and `causing`.
+///
+/// With `weapon` None the weapon is what `causing` holds in its main hand; with a stack it
+/// is that one (`doPostAttackEffectsWithItemSource`). With no `causing` only the victim's
+/// own effects run. Stale `direct` and `causing` handles count as absent. A mod's own effect
+/// kinds (`enchant_effect_v2`) are asked only when `causing` is a player.
+///
+/// The hit is direct when `direct` and `causing` are the same entity (`DamageSource.isDirect`);
+/// vanilla's Fire Aspect asks for that.
+///
+/// The victim must be a mob: false for a player, an armor stand and the dragon, whose
+/// effects run only with a real hit, and for a stale handle or an unknown damage type. False
+/// too when `causing` is an armor stand or a player in another level.
+pub fn post_attack_effects (self , host : & mut dyn ServerHost , damage_type : & str , direct : Option < EntityRef > , causing : Option < EntityRef > , weapon : Option < ItemStack >) -> Result < bool , StackWriteError > { backend_mut_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.living_post_attack_effects(self, damage_type, direct, causing, weapon)) }
+/// Side: server.
 /// Damage an equipped stack without an equip/unequip notification.
 pub fn hurt_and_break (self , host : & mut dyn ServerHost , slot : EquipmentSlot , amount : i32) -> Option < ItemStack > { backend_mut_of(host)?.living_hurt_and_break(self, slot, amount) }
 /// Side: server.
@@ -4814,6 +4961,15 @@ pub fn click (self , host : & mut dyn ClientHost , clicks : & [MenuClick]) -> bo
 /// can still be kept by a `screen_opening` `Cancel`.
 pub fn close (self , host : & mut dyn ClientHost) -> bool { client_backend_mut_of(host).map(|backend| backend.menu_close(self)).unwrap_or(false) }
 /// Side: client.
+/// Middle-click slot `slot` of the local player's live menu, in every game mode but spectator,
+/// as a screen that sends the click does: a `ContainerClick` of the clone type with button 2.
+/// Vanilla's own screens send it in creative only, but server menus read it as a third button.
+/// [`MenuClick::Clone`] stays creative-only. The client predicts what vanilla's menu would do:
+/// in creative with nothing carried, a full stack of the slot's item is carried; otherwise no
+/// stack changes. `slot` is in the menu order of `MenuRef::slot`. The server's corrections win.
+/// Sends nothing when it refuses.
+pub fn middle_click (self , host : & mut dyn ClientHost , slot : usize) -> Result < () , MenuMiddleClickError > { client_backend_mut_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.menu_middle_click(self, slot)) }
+/// Side: client.
 /// Press button `button` of the local player's open menu as a click on
 /// one of its buttons does (`MultiPlayerGameMode.handleInventoryButtonClick`,
 /// `ContainerButtonClick`): the server's menu decides what it does
@@ -5045,6 +5201,33 @@ pub fn goals (self , host : & dyn Host) -> Option < Vec < MobGoalEntry > > { bac
 /// the active mob or a disjoint live mob when available; player reads use the
 /// game host. Other unsupported reads retain their typed refusal.
 pub fn target_goals (self , host : & dyn Host) -> Option < Vec < MobGoalEntry > > { backend_of(host)?.mob_target_goals(self) }
+/// Side: server.
+/// Search for a fresh path to a block without starting movement. Uses
+/// the mob's navigation, including its surface adjustment, door flags,
+/// maluses and follow range. `reach` is the accepted Manhattan distance
+/// from the adjusted target. The mob's path, timers and random stream
+/// stay unchanged. No chunks are loaded.
+///
+/// `Ok(None)` means navigation could not produce a path. A partial path
+/// has `can_reach == false`. Use `move_to_path` with the returned nodes
+/// to follow your choice. Each server tick allows 16 searches shared
+/// across mods and regions, each with at most 4,096 visited nodes.
+/// See [`PathQueryError`] for invalid targets, stale handles and limits.
+///
+/// In a mob's goal tick ([`GoalContext::host`](crate::GoalContext::host)) this reads
+/// the active mob or a disjoint live mob when available; player reads use the
+/// game host. Other unsupported reads retain their typed refusal.
+pub fn find_path (self , host : & dyn Host , target : [i32 ; 3] , reach : i32) -> Result < Option < MobPath > , PathQueryError > { backend_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.mob_find_path(self, target, reach)) }
+/// Side: server.
+/// `PathNavigation.getPath`. Copy the current path with its next-node
+/// index, even if the path has finished. `Ok(None)` after a stop or
+/// before the first path. Reads do not spend the search allowance.
+/// A client, stale handle or mob without navigation is unavailable.
+///
+/// In a mob's goal tick ([`GoalContext::host`](crate::GoalContext::host)) this reads
+/// the active mob or a disjoint live mob when available; player reads use the
+/// game host. Other unsupported reads retain their typed refusal.
+pub fn current_path (self , host : & dyn Host) -> Result < Option < MobPath > , PathQueryError > { backend_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.mob_current_path(self)) }
 /// Side: server.
 /// `PathNavigation.isDone`; None for a stale or unavailable mob, or on a
 /// client, and for the dragon (no navigation).
@@ -5508,6 +5691,23 @@ pub fn set_no_action_time (self , host : & mut dyn ServerHost , ticks : i32) -> 
 /// unavailable mob, the dragon, or on a client.
 pub fn set_brain_target (self , host : & mut dyn ServerHost , target : Option < LivingRef >) -> bool { backend_mut_of(host).map(|backend| backend.mob_set_brain_target(self, target)).unwrap_or(false) }
 }
+impl ObjectiveRef {
+/// Side: server.
+/// Current settings of this saved objective. Refuses a stale handle or a client.
+pub fn settings (self , host : & dyn Host) -> Result < ObjectiveSettings , ScoreboardError > { backend_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.objective_settings(self)) }
+/// Side: server.
+/// Changes the title clients see. Refuses text that cannot be saved and sent.
+pub fn set_display_name (self , host : & mut dyn ServerHost , name : Text) -> Result < () , ScoreboardError > { backend_mut_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.objective_set_display_name(self, name)) }
+/// Side: server.
+/// Chooses integer or heart rendering, as `/scoreboard objectives modify ... rendertype`.
+pub fn set_render_type (self , host : & mut dyn ServerHost , render : ObjectiveRenderType) -> Result < () , ScoreboardError > { backend_mut_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.objective_set_render_type(self, render)) }
+/// Side: server.
+/// Whether future score writes copy a live holder's display name into the score.
+pub fn set_display_auto_update (self , host : & mut dyn ServerHost , enabled : bool) -> Result < () , ScoreboardError > { backend_mut_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.objective_set_display_auto_update(self, enabled)) }
+/// Side: server.
+/// Removes this objective, all its scores and all its slot assignments. Invalidates the handle.
+pub fn remove (self , host : & mut dyn ServerHost) -> Result < () , ScoreboardError > { backend_mut_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.objective_remove(self)) }
+}
 impl OriginalPlayerRef {
 /// Side: server.
 /// Original UUID while its clone hook is active, otherwise None.
@@ -5623,6 +5823,13 @@ pub fn address (self , host : & dyn Host) -> Option < String > { backend_of(host
 /// data. None for a stale or unavailable player, a player with no connection of their own
 /// (a fake player, the single-player owner) and a client that typed nothing.
 pub fn connect_address (self , host : & dyn Host) -> Option < ConnectAddress > { backend_of(host)?.player_connect_address(self) }
+/// Side: server.
+/// The network protocol number of the release the player's client is on: 769 for a 1.21.4
+/// client on a server that accepts older ones, `game_protocol_version` for a client on this
+/// build's own release and for the player running the server. Behind a Horizon proxy that
+/// translates, it is still the client's own number, where `player_handshake` hears the
+/// proxy's. None for a stale or unavailable player and one with no client (a fake player).
+pub fn protocol_version (self , host : & dyn Host) -> Option < i32 > { backend_of(host)?.player_protocol_version(self) }
 /// Side: server.
 /// The stable name of a connected or acting player. None for a stale or
 /// unavailable player; displaced online players retain their identity.
@@ -5788,6 +5995,11 @@ pub fn respawn_config (self , host : & dyn Host) -> Option < Option < PlayerResp
 /// server and for an acting player with no connection, as for a client that sent none. None
 /// for a stale or unavailable player.
 pub fn text_filtering (self , host : & dyn Host) -> Option < bool > { backend_of(host)?.player_text_filtering(self) }
+/// Side: server.
+/// The connected player's latest language code from `ClientInformation.language`,
+/// such as `en_us`. The client supplies this string. None for a stale or unavailable
+/// player or one without a client, including a fake player.
+pub fn locale (self , host : & dyn Host) -> Option < String > { backend_of(host)?.player_locale(self) }
 /// Side: server.
 /// Whether `player_set_sleep_ignored` left the player out of the night's sleep count. False
 /// for a player never ignored. None for a stale handle or a player who isn't online.
@@ -6172,6 +6384,13 @@ pub fn send_sidebar (self , host : & mut dyn ServerHost , sidebar : Option < Sid
 /// isn't online.
 pub fn set_list_name (self , host : & mut dyn ServerHost , name : Option < Text >) -> Result < bool , TextFormError > { backend_mut_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.player_set_list_name(self, name)) }
 /// Side: server.
+/// Give this viewer alone a styled Tab list name for `target`. The viewer must be
+/// in the current server region and allowed to see the target's existing entry.
+/// `Some` overrides global list names, nicknames and formatting until that entry
+/// is removed or this viewer disconnects. `None` restores its current formatted name.
+/// Profiles, name tags, chat and other viewers' lists are unchanged.
+pub fn set_list_name_for (self , host : & mut dyn ServerHost , target : PlayerRef , name : Option < Text >) -> Result < () , TabListNameRefusal > { backend_mut_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.player_set_list_name_for(self, target, name)) }
+/// Side: server.
 /// Shows `score` under the name of `target` in `viewer`'s client only: in the Tab list next to
 /// the name or under the name in the world, as `slot` says. Only that client holds the objective
 /// (`ClientboundSetObjectivePacket`, `SetDisplayObjective`, `SetScore`): the scoreboard,
@@ -6291,7 +6510,9 @@ pub fn open_station (self , host : & mut dyn ServerHost , menu : MenuKey , input
 /// `StackCopySlot` and `ResourceHandlerSlot`): `places[n]` is what slot `n` shows. From then
 /// on a click or shift-click on those slots, and an `ItemPlace::MenuSlot` write, go through
 /// that storage's own handler, journalled; the client sees ordinary synced slots, mirrored
-/// after each click and each write through an `ItemPlace` of that storage, never each tick.
+/// after each click and each write through an `ItemPlace` of that storage, never each tick;
+/// an entity's items also after each committed transaction, so what a hopper or another
+/// player moves through its handler shows too.
 /// A slot past `places` stays the mods' own (`native_menu_clicked`). [`MenuSlotPlace::Result`]
 /// marks a take-only result slot; input changes fire `MenuPart::menu_slot_changed`. The menu
 /// closes once a place stops resolving or a held/mod place's bound stack changes, checked
@@ -6434,6 +6655,32 @@ pub fn trigger_item_used_on_block (self , host : & mut dyn ServerHost , pos : [i
 /// `Ok(())` means reached, even if nothing matched. Refuses remote clients (`NotServer`)
 /// and stale/offline/displaced players (`PlayerUnavailable`).
 pub fn trigger_consume_item (self , host : & mut dyn ServerHost , stack : & ItemStack) -> Result < () , TriggerCriterionError > { backend_mut_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.player_trigger_consume_item(self, stack)) }
+/// Side: server. Fires only `minecraft:placed_block` after a mod places a block.
+/// Pass the placed position and the tool before it shrinks. The game tests the
+/// current block and block entity at that position, with the supplied tool.
+/// Returns `UnloadedChunk` for an unloaded position or `Stack` for an invalid tool.
+/// As with the other typed triggers, the game tests the player's criteria and
+/// grants rewards in their own level. `Ok(())` includes no matches. A remote
+/// client returns `NotServer`, an unavailable player `PlayerUnavailable`.
+pub fn trigger_placed_block (self , host : & mut dyn ServerHost , pos : [i32 ; 3] , tool : & ItemStack) -> Result < () , TriggerCriterionError > { backend_mut_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.player_trigger_placed_block(self, pos, tool)) }
+/// Side: server. Fires `minecraft:filled_bucket` with the resulting filled stack.
+/// Tests the supplied item and the player without reading or changing the hand.
+/// Returns `Stack` for an invalid stack and `Ok(())` even if nothing matched.
+pub fn trigger_filled_bucket (self , host : & mut dyn ServerHost , filled : & ItemStack) -> Result < () , TriggerCriterionError > { backend_mut_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.player_trigger_filled_bucket(self, filled)) }
+/// Side: server. Fires `minecraft:used_totem` with the item that protected the
+/// player, as it was before consumption. Does not consume it or prevent death.
+/// Returns `Stack` for an invalid stack and `Ok(())` even if nothing matched.
+pub fn trigger_used_totem (self , host : & mut dyn ServerHost , protector : & ItemStack) -> Result < () , TriggerCriterionError > { backend_mut_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.player_trigger_used_totem(self, protector)) }
+/// Side: server. Fires `minecraft:summoned_entity` for this player alone.
+/// Tests the live entity from the player's position. A stale entity or one
+/// outside the player's level returns `EntityUnavailable`. Does not spawn
+/// anything. `Ok(())` includes no matches.
+pub fn trigger_summoned_entity (self , host : & mut dyn ServerHost , entity : EntityRef) -> Result < () , TriggerCriterionError > { backend_mut_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.player_trigger_summoned_entity(self, entity)) }
+/// Side: server. Fires `minecraft:tame_animal` after a mod tames an animal.
+/// Tests the live animal from the player's position without changing its owner.
+/// A stale mob or one outside the player's level returns `EntityUnavailable`,
+/// a mob outside vanilla's `Animal` class `NotAnimal`. `Ok(())` includes no matches.
+pub fn trigger_tame_animal (self , host : & mut dyn ServerHost , animal : MobRef) -> Result < () , TriggerCriterionError > { backend_mut_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.player_trigger_tame_animal(self, animal)) }
 /// Side: server.
 /// `Player.setLastDeathLocation`: stores where the player died, or
 /// forgets it for None. The client hears of it with the player's next
@@ -6529,6 +6776,15 @@ pub fn drop_stack (self , host : & mut dyn ServerHost , stack : ItemStack , thro
 /// Remove a fake without treating it as a disconnect or saving it.
 pub fn remove_fake (self , host : & mut dyn ServerHost) -> bool { backend_mut_of(host).map(|backend| backend.player_remove_fake(self)).unwrap_or(false) }
 /// Side: server.
+/// Replace a fake player's participation in level simulation, returning the previous
+/// choices. A new fake starts with all four off. Retrieving it again keeps the choices.
+/// The server uses the change on its next simulation pass. Each region reads the
+/// latest published choices at the start of its tick. Use `FakePlayerPresence::default()` to
+/// opt out. Refuses real players (`NotFake`), stale, departing or out-of-level
+/// players (`Stale`) and calls during a guest turn, action or transaction (`Busy`).
+/// Call from `server_tick` after placing the fake.
+pub fn set_fake_presence (self , host : & mut dyn ServerHost , presence : FakePlayerPresence) -> Result < FakePlayerPresence , ActionRefused > { backend_mut_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.player_set_fake_presence(self, presence)) }
+/// Side: server.
 /// `Player.awardStat(stat, amount)`: adds `amount`, as the game does
 /// for its own counts, so `player_stat_award` hears it and may rewrite or cancel
 /// it, and scoreboard criteria follow. False for a player it can't
@@ -6573,6 +6829,14 @@ pub fn stop_sound (self , host : & mut dyn ServerHost , sound : Option < & str >
 /// level random's `nextLong`, drawn once per call. True means sent, not
 /// heard.
 pub fn play_sound (self , host : & mut dyn ServerHost , sound : & str , source : SoundSource , volume : f32 , pitch : f32) -> bool { backend_mut_of(host).map(|backend| backend.player_play_sound(self, sound, source, volume, pitch)).unwrap_or(false) }
+/// Side: server.
+/// Play a sound at a fixed position in this player's world for this player alone.
+/// The server sends it even at a distance. Client volume, range and resource packs
+/// still determine whether it can be heard. Coordinates must fit the sound packet's
+/// signed eighth-block units. Volume and pitch must be finite and nonnegative.
+/// Uses [`PlayerRef::play_sound`]'s event checks and seed draw. A transaction
+/// publishes the sound at root commit, provided the player is still available.
+pub fn play_sound_at (self , host : & mut dyn ServerHost , sound : & str , source : SoundSource , at : [f64 ; 3] , volume : f32 , pitch : f32) -> Result < () , PlayerSoundRefusal > { backend_mut_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.player_play_sound_at(self, sound, source, at, volume, pitch)) }
 /// Side: server.
 /// Applies the profile properties a mod set (`player_set_profile_property`) the way
 /// SkinsRestorer's `applySkin` does: the other players get the player again as
@@ -7017,6 +7281,12 @@ pub fn request_recipe_book_settings (self , host : & mut dyn ClientHost , book :
 /// world, or for a non-finite `yaw`, and `Err(LevelWriteError::Unavailable)`
 /// outside a writable phase.
 pub fn set_body_yaw (self , host : & mut dyn ClientHost , yaw : f32) -> Result < bool , LevelWriteError > { client_backend_mut_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.player_set_body_yaw(self, yaw)) }
+/// Side: server.
+/// The player's cast fishing hook in this level. During `player_fish` state 4,
+/// [`FishingHookRef::hooked_in`] identifies what the player would pull in.
+/// None before casting, after retrieval, while the hook is taken out for its
+/// tick or when the player or hook is unavailable.
+pub fn fishing_hook (self , host : & dyn Host) -> Option < FishingHookRef > { backend_of(host)?.player_fishing_hook(self) }
 }
 impl ProjectileRef {
 /// Side: server.
@@ -7155,6 +7425,18 @@ impl TeamRef {
 /// Side: both.
 /// The team's colour (`PlayerTeam.getColor`). None for a stale team.
 pub fn color (self , host : & dyn Host) -> Option < TeamColorSetting > { backend_of(host)?.team_color(self) }
+/// Side: both.
+/// The component before members' names (`PlayerTeam.getPlayerPrefix`). None for a stale team.
+pub fn prefix (self , host : & dyn Host) -> Result < Option < Text > , TextFormError > { backend_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.team_prefix(self)) }
+/// Side: both.
+/// The component after members' names (`PlayerTeam.getPlayerSuffix`). None for a stale team.
+pub fn suffix (self , host : & dyn Host) -> Result < Option < Text > , TextFormError > { backend_of(host).map_or_else(|| Err(crate::NoBackend::no_backend()), |backend| backend.team_suffix(self)) }
+/// Side: both.
+/// Who can see members' name tags (`PlayerTeam.getNameTagVisibility`). None for a stale team.
+pub fn name_tag_visibility (self , host : & dyn Host) -> Option < TeamNameTagVisibility > { backend_of(host)?.team_name_tag_visibility(self) }
+/// Side: both.
+/// The team's collision rule (`PlayerTeam.getCollisionRule`). None for a stale team.
+pub fn collision_rule (self , host : & dyn Host) -> Option < TeamCollisionRule > { backend_of(host)?.team_collision_rule(self) }
 /// Side: both.
 /// Whether members of the team may hurt each other (`PlayerTeam.isAllowFriendlyFire`), as
 /// `team_set_friendly_fire` sets it. None for a stale team.

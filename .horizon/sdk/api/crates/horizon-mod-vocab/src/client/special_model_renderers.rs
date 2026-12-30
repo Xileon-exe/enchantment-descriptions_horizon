@@ -114,6 +114,7 @@ pub enum SpecialPartContent {
 /// One resource model, nested item stack or list of quads a special model renderer draws.
 #[non_exhaustive]
 #[derive(Clone, Debug, PartialEq, horizon_mod_api_macros::Wire)]
+#[wire(before = 3, previous = crate::published_events::SpecialModelPart)]
 pub struct SpecialModelPart {
     /// What this part draws, unless it has `quads`: a resource model of the packs or a nested item
     /// stack.
@@ -131,7 +132,7 @@ pub struct SpecialModelPart {
     pub item_transform: Option<ItemModelTransform>,
     /// Geometry the renderer made itself, drawn instead of `content`: for an item whose shape or
     /// textures come from its stack ([`Self::from_quads`]).
-    #[wire(since = 6, absent = None)]
+    #[wire(since = 7, absent = None)]
     pub quads: Option<Vec<SpecialModelQuad>>,
 }
 

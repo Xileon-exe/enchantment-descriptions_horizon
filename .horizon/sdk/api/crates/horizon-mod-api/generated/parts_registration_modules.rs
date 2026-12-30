@@ -30,6 +30,12 @@
 #[allow(unused_imports)] pub(crate) use items::*;
 #[path = "{horizon-api-source-root}/crates/horizon-mod-api/src/parts/key_mappings.rs"] mod key_mappings;
 #[path = "{horizon-api-source-root}/crates/horizon-mod-api/src/parts/menus.rs"] mod menus;
+#[path = "{horizon-api-source-root}/crates/horizon-mod-api/src/parts/mod_hooks.rs"] mod mod_hooks;
+#[allow(unused_imports)] pub(crate) use mod_hooks::*;
+#[path = "{horizon-api-source-root}/crates/horizon-mod-api/src/parts/mod_parts.rs"] mod mod_parts;
+#[allow(unused_imports)] pub(crate) use mod_parts::*;
+#[path = "{horizon-api-source-root}/crates/horizon-mod-api/src/parts/mod_registries.rs"] mod mod_registries;
+#[allow(unused_imports)] pub(crate) use mod_registries::*;
 #[path = "{horizon-api-source-root}/crates/horizon-mod-api/src/parts/owned_namespaces.rs"] mod owned_namespaces;
 #[path = "{horizon-api-source-root}/crates/horizon-mod-api/src/parts/particles.rs"] mod particles;
 #[path = "{horizon-api-source-root}/crates/horizon-mod-api/src/parts/payloads.rs"] mod payloads;
@@ -50,6 +56,8 @@
 #[path = "{horizon-api-source-root}/crates/horizon-mod-api/src/parts/registration_particle_tests.rs"] mod registration_particle_tests;
 #[path = "{horizon-api-source-root}/crates/horizon-mod-api/src/parts/registration_refusal.rs"] mod registration_refusal;
 #[path = "{horizon-api-source-root}/crates/horizon-mod-api/src/parts/registration_value_tests.rs"] mod registration_value_tests;
+#[path = "{horizon-api-source-root}/crates/horizon-mod-api/src/parts/services.rs"] mod services;
+#[allow(unused_imports)] pub(crate) use services::*;
 #[path = "{horizon-api-source-root}/crates/horizon-mod-api/src/parts/settings.rs"] mod settings;
 #[path = "{horizon-api-source-root}/crates/horizon-mod-api/src/parts/shared.rs"] mod shared;
 #[allow(unused_imports)] pub use shared::*;

@@ -56,6 +56,12 @@
 #[allow(unused_imports)] pub use key_mappings::*;
 #[path = "{horizon-api-source-root}/crates/horizon-mod-vocab/src/parts/menus.rs"] mod menus;
 #[allow(unused_imports)] pub use menus::*;
+#[path = "{horizon-api-source-root}/crates/horizon-mod-vocab/src/parts/mod_hooks.rs"] mod mod_hooks;
+#[allow(unused_imports)] pub use mod_hooks::*;
+#[path = "{horizon-api-source-root}/crates/horizon-mod-vocab/src/parts/mod_parts.rs"] mod mod_parts;
+#[allow(unused_imports)] pub use mod_parts::*;
+#[path = "{horizon-api-source-root}/crates/horizon-mod-vocab/src/parts/mod_registries.rs"] mod mod_registries;
+#[allow(unused_imports)] pub use mod_registries::*;
 #[path = "{horizon-api-source-root}/crates/horizon-mod-vocab/src/parts/owned_namespaces.rs"] mod owned_namespaces;
 #[allow(unused_imports)] pub use owned_namespaces::*;
 #[path = "{horizon-api-source-root}/crates/horizon-mod-vocab/src/parts/particles.rs"] mod particles;
@@ -70,6 +76,10 @@
 #[allow(unused_imports)] pub use registration_access::*;
 #[path = "{horizon-api-source-root}/crates/horizon-mod-vocab/src/parts/registration_refusal.rs"] mod registration_refusal;
 #[allow(unused_imports)] pub use registration_refusal::*;
+#[path = "{horizon-api-source-root}/crates/horizon-mod-vocab/src/parts/scoped.rs"] mod scoped;
+#[allow(unused_imports)] pub use scoped::*;
+#[path = "{horizon-api-source-root}/crates/horizon-mod-vocab/src/parts/services.rs"] mod services;
+#[allow(unused_imports)] pub use services::*;
 #[path = "{horizon-api-source-root}/crates/horizon-mod-vocab/src/parts/settings.rs"] mod settings;
 #[allow(unused_imports)] pub use settings::*;
 #[path = "{horizon-api-source-root}/crates/horizon-mod-vocab/src/parts/shared.rs"] mod shared;
@@ -88,7 +98,7 @@
 ///
 /// Mods call the generic methods on `dyn Registrar` after requesting registry keys;
 /// they reach the trait's own methods, one implementation for native and wasm mods.
-pub trait Registrar: crate::parts::ArmPosesRegistrar + crate::parts::AttributesRegistrar + crate::parts::BiomeModifiersRegistrar + crate::parts::BiomeRegionsRegistrar + crate::parts::BlockEntitiesRegistrar + crate::parts::BlocksRegistrar + crate::parts::CapabilityRegistrationRegistrar + crate::parts::CommandArgumentsRegistrar + crate::parts::RecipeSerializersRegistrar + crate::parts::CrashSectionsRegistrar + crate::parts::CustomStatsRegistrar + crate::parts::DatapackRegistriesRegistrar + crate::parts::DefaultCapabilitiesRegistrar + crate::parts::DimensionsRegistrar + crate::parts::EffectsRegistrar + crate::parts::EntitiesRegistrar + crate::parts::EntityAttributesRegistrar + crate::parts::EntitySelectorsRegistrar + crate::parts::GeneralTypesRegistrar + crate::parts::FeaturesRegistrar + crate::parts::FluidsRegistrar + crate::parts::GameRulesRegistrar + crate::parts::HolderSetTypesRegistrar + crate::parts::ItemsRegistrar + crate::parts::KeyMappingsRegistrar + crate::parts::MenusRegistrar + crate::parts::ParticlesRegistrar + crate::parts::PayloadsRegistrar + crate::parts::RecipeBooksRegistrar + crate::parts::RegistrationRefusalRegistrar + crate::parts::SettingsRegistrar + crate::parts::SpawnPlacementsRegistrar + crate::parts::StructuresRegistrar + crate::parts::TicketsRegistrar + crate::parts::TouchButtonsRegistrar {}
+pub trait Registrar: crate::parts::ArmPosesRegistrar + crate::parts::AttributesRegistrar + crate::parts::BiomeModifiersRegistrar + crate::parts::BiomeRegionsRegistrar + crate::parts::BlockEntitiesRegistrar + crate::parts::BlocksRegistrar + crate::parts::CapabilityRegistrationRegistrar + crate::parts::CommandArgumentsRegistrar + crate::parts::RecipeSerializersRegistrar + crate::parts::CrashSectionsRegistrar + crate::parts::CustomStatsRegistrar + crate::parts::DatapackRegistriesRegistrar + crate::parts::DefaultCapabilitiesRegistrar + crate::parts::DimensionsRegistrar + crate::parts::EffectsRegistrar + crate::parts::EntitiesRegistrar + crate::parts::EntityAttributesRegistrar + crate::parts::EntitySelectorsRegistrar + crate::parts::GeneralTypesRegistrar + crate::parts::FeaturesRegistrar + crate::parts::FluidsRegistrar + crate::parts::GameRulesRegistrar + crate::parts::HolderSetTypesRegistrar + crate::parts::ItemsRegistrar + crate::parts::KeyMappingsRegistrar + crate::parts::MenusRegistrar + crate::parts::ModHooksRegistrar + crate::parts::ModPartsRegistrar + crate::parts::ModRegistriesRegistrar + crate::parts::ParticlesRegistrar + crate::parts::PayloadsRegistrar + crate::parts::RecipeBooksRegistrar + crate::parts::RegistrationRefusalRegistrar + crate::parts::ServerServicesRegistrar + crate::parts::SettingsRegistrar + crate::parts::SpawnPlacementsRegistrar + crate::parts::StructuresRegistrar + crate::parts::TicketsRegistrar + crate::parts::TouchButtonsRegistrar {}
 /// How a lookup reads the capability providers mods registered, in the order they are asked
 /// (those registered `before_game`, then the others, each in registration order): the game's
 /// table, which a wasm mod reads through the game.
@@ -427,6 +437,68 @@ pub mod installation {
     }
     ///No Wire: owned native registration metadata contains callbacks and mod identities.
     #[doc(hidden)]
+    #[derive(Clone)]
+    pub struct DeclaredScopedStateInput {
+        pub mod_id: &'static str,
+        pub mod_index: usize,
+        pub wasm: bool,
+        pub type_name: Box<str>,
+        pub factory: Arc<dyn crate::ScopedStateFactory>,
+    }
+    impl From<DeclaredScopedStateInput> for crate::parts::scoped::DeclaredScopedState {
+        fn from(input: DeclaredScopedStateInput) -> Self {
+            Self {
+                mod_id: input.mod_id,
+                mod_index: input.mod_index,
+                wasm: input.wasm,
+                type_name: input.type_name,
+                factory: input.factory,
+            }
+        }
+    }
+    impl From<&crate::parts::scoped::DeclaredScopedState> for DeclaredScopedStateInput
+    where
+        &'static str: Clone,
+        usize: Clone,
+        bool: Clone,
+        Box<str>: Clone,
+        Arc<dyn crate::ScopedStateFactory>: Clone,
+    {
+        fn from(input: &crate::parts::scoped::DeclaredScopedState) -> Self {
+            Self {
+                mod_id: input.mod_id,
+                mod_index: input.mod_index,
+                wasm: input.wasm,
+                type_name: input.type_name.clone(),
+                factory: input.factory.clone(),
+            }
+        }
+    }
+    ///No Wire: owned native registration metadata contains callbacks and mod identities.
+    #[doc(hidden)]
+    #[derive(Clone)]
+    pub struct DeclaredServiceInput {
+        pub mod_id: &'static str,
+        pub mod_index: usize,
+        pub interface: Box<str>,
+        pub identity: u64,
+        pub required_by: Option<&'static str>,
+        pub provider: Option<ServiceProviderInput>,
+    }
+    impl From<DeclaredServiceInput> for crate::parts::services::DeclaredService {
+        fn from(input: DeclaredServiceInput) -> Self {
+            Self {
+                mod_id: input.mod_id,
+                mod_index: input.mod_index,
+                interface: input.interface,
+                identity: input.identity,
+                required_by: input.required_by,
+                provider: (input.provider).map(|element| (element).into()),
+            }
+        }
+    }
+    ///No Wire: owned native registration metadata contains callbacks and mod identities.
+    #[doc(hidden)]
     pub struct DensityFunctionTypeInfoInput {
         pub id: Box<str>,
         /// The `[mod] id` of the mod that registered it, for a crash report to name.
@@ -598,6 +670,7 @@ pub mod installation {
         pub entity_tick_each: Vec<Option<Box<str>>>,
         pub biome_modifiers: Vec<BiomeModifierDeclaration>,
         pub biome_regions: Vec<BiomeRegionDeclaration>,
+        pub mod_registries: HashMap<String, horizon_mod_runtime::registry_keys::Names>,
         pub datapack_registries: Vec<
             crate::world::datapack_registry::DatapackRegistryDeclaration,
         >,
@@ -606,17 +679,20 @@ pub mod installation {
         pub resolved_block_entity_types: OnceLock<
             horizon_mod_runtime::registry_keys::Names,
         >,
-        pub fluids: OnceLock<horizon_mod_runtime::registry_keys::Names>,
+        pub fluids: OnceLock<horizon_mod_runtime::registry_keys::Fluids>,
         pub resolved_items: OnceLock<horizon_mod_runtime::registry_keys::Names>,
         pub resolved_game_events: OnceLock<horizon_mod_runtime::registry_keys::Names>,
         pub resolved_entity_types: OnceLock<horizon_mod_runtime::registry_keys::Names>,
         pub resolved_menus: std::sync::RwLock<
             Option<horizon_mod_runtime::registry_keys::Names>,
         >,
-        pub resolved_blocks: OnceLock<horizon_mod_runtime::block_definitions::Blocks>,
+        pub resolved_blocks: OnceLock<
+            Arc<horizon_mod_runtime::block_definitions::Blocks>,
+        >,
         pub particles: OnceLock<horizon_mod_runtime::registry_keys::Particles>,
         /// The ticket controllers the mods registered; a [`TicketController`]'s slot indexes it.
         pub controllers: Vec<ControllerInfoInput>,
+        pub mod_hooks: HashMap<&'static str, ModHookRouteInput>,
         pub arm_poses: Vec<PoseInfoInput>,
         pub structure_types: Vec<StructureTypeInfoInput>,
         pub structure_candidates: Vec<StructureCandidateInfoInput>,
@@ -666,6 +742,7 @@ pub mod installation {
                 entity_tick_each: input.entity_tick_each,
                 biome_modifiers: input.biome_modifiers,
                 biome_regions: input.biome_regions,
+                mod_registries: input.mod_registries,
                 datapack_registries: input.datapack_registries,
                 registry_keys: input.registry_keys,
                 effects: input.effects,
@@ -680,6 +757,10 @@ pub mod installation {
                 controllers: (input.controllers)
                     .into_iter()
                     .map(|element| (element).into())
+                    .collect(),
+                mod_hooks: (input.mod_hooks)
+                    .into_iter()
+                    .map(|(key, element)| (key, (element).into()))
                     .collect(),
                 arm_poses: (input.arm_poses)
                     .into_iter()
@@ -800,6 +881,76 @@ pub mod installation {
     }
     ///No Wire: owned native registration metadata contains callbacks and mod identities.
     #[doc(hidden)]
+    pub struct ModHookRouteInput {
+        pub signature: ModHookSignature,
+        pub owners: Vec<usize>,
+        pub dispatch: Arc<dyn crate::ModHookCall>,
+    }
+    impl From<ModHookRouteInput> for crate::parts::mod_hooks::ModHookRoute {
+        fn from(input: ModHookRouteInput) -> Self {
+            Self {
+                signature: input.signature,
+                owners: input.owners,
+                dispatch: input.dispatch,
+            }
+        }
+    }
+    impl From<&crate::parts::mod_hooks::ModHookRoute> for ModHookRouteInput
+    where
+        ModHookSignature: Clone,
+        Vec<usize>: Clone,
+        Arc<dyn crate::ModHookCall>: Clone,
+    {
+        fn from(input: &crate::parts::mod_hooks::ModHookRoute) -> Self {
+            Self {
+                signature: input.signature,
+                owners: input.owners.clone(),
+                dispatch: input.dispatch.clone(),
+            }
+        }
+    }
+    ///No Wire: owned native registration metadata contains callbacks and mod identities.
+    #[doc(hidden)]
+    #[derive(Clone)]
+    pub struct ModPartBindingsInput {
+        pub mod_id: &'static str,
+        pub mod_index: usize,
+        pub scope: PartScope,
+        pub identity: u64,
+        pub keys: HashMap<Box<str>, Vec<AttachedInput<dyn ExtensionHandler>>>,
+        pub tags: Vec<(Box<str>, AttachedInput<dyn ExtensionHandler>)>,
+        pub bound: HashMap<PartHolder, Vec<AttachedInput<dyn ExtensionHandler>>>,
+    }
+    impl From<ModPartBindingsInput> for crate::parts::mod_parts::ModPartBindings {
+        fn from(input: ModPartBindingsInput) -> Self {
+            Self {
+                mod_id: input.mod_id,
+                mod_index: input.mod_index,
+                scope: input.scope,
+                identity: input.identity,
+                keys: (input.keys)
+                    .into_iter()
+                    .map(|(key, element)| (
+                        key,
+                        (element).into_iter().map(|element| (element).into()).collect(),
+                    ))
+                    .collect(),
+                tags: (input.tags)
+                    .into_iter()
+                    .map(|element| ((element).0, ((element).1).into()))
+                    .collect(),
+                bound: (input.bound)
+                    .into_iter()
+                    .map(|(key, element)| (
+                        key,
+                        (element).into_iter().map(|element| (element).into()).collect(),
+                    ))
+                    .collect(),
+            }
+        }
+    }
+    ///No Wire: owned native registration metadata contains callbacks and mod identities.
+    #[doc(hidden)]
     #[derive(Clone, Default)]
     pub struct PartsInput {
         pub key_mappings: Vec<(&'static str, crate::KeyRegistration)>,
@@ -830,11 +981,17 @@ pub mod installation {
         pub items: HashMap<Box<str>, Vec<AttachedInput<dyn ItemPart>>>,
         pub menus: HashMap<Box<str>, Vec<AttachedInput<dyn MenuPart>>>,
         pub inventory_slots: Vec<InventorySlotPartInput>,
+        /// Library-defined Parts, by the declaring library's namespaced kind.
+        pub mod_part_kinds: HashMap<&'static str, ModPartBindingsInput>,
         pub fluids: HashMap<Box<str>, Vec<AttachedInput<dyn FluidPart>>>,
         /// Entity parts by entity type id (`minecraft:zombie`, `mymod:robot`), for the goal
         /// registration at every `Mob` construction and the scoped hooks the entity
         /// scope owns (`general_entity_tick`).
         pub entities: HashMap<Box<str>, Vec<AttachedInput<dyn EntityPart>>>,
+        /// Service declarations and optional providers, checked before any server starts.
+        pub services: HashMap<Box<str>, DeclaredServiceInput>,
+        /// Values kept on the library's own target, one per server.
+        pub scoped: HashMap<Box<str>, DeclaredScopedStateInput>,
         /// Capability providers by capability name, then by block entity type, in registration
         /// order.
         pub capabilities: CapabilitiesInput<BlockProviderOf>,
@@ -896,7 +1053,7 @@ pub mod installation {
         /// Separately declared mod recipe types.
         pub recipe_types: HashMap<Box<str>, usize>,
         /// Serializer IDs, their produced recipe types and retained owners.
-        pub recipe_serializers: HashMap<Box<str>, (usize, String, crate::RecipeOwner)>,
+        pub recipe_serializers: HashMap<Box<str>, RegisteredRecipeSerializerInput>,
         /// Entity selector tokens the mods registered, by name, in registration order.
         pub entity_selectors: Vec<EntitySelectorInfoInput>,
         /// Frozen raw payload declarations and their sole receiving owners.
@@ -950,6 +1107,10 @@ pub mod installation {
                     .into_iter()
                     .map(|element| (element).into())
                     .collect(),
+                mod_part_kinds: (input.mod_part_kinds)
+                    .into_iter()
+                    .map(|(key, element)| (key, (element).into()))
+                    .collect(),
                 fluids: (input.fluids)
                     .into_iter()
                     .map(|(key, element)| (
@@ -963,6 +1124,14 @@ pub mod installation {
                         key,
                         (element).into_iter().map(|element| (element).into()).collect(),
                     ))
+                    .collect(),
+                services: (input.services)
+                    .into_iter()
+                    .map(|(key, element)| (key, (element).into()))
+                    .collect(),
+                scoped: (input.scoped)
+                    .into_iter()
+                    .map(|(key, element)| (key, (element).into()))
                     .collect(),
                 capabilities: (input.capabilities)
                     .into_iter()
@@ -1087,7 +1256,10 @@ pub mod installation {
                     .map(|element| (element).into())
                     .collect(),
                 recipe_types: input.recipe_types,
-                recipe_serializers: input.recipe_serializers,
+                recipe_serializers: (input.recipe_serializers)
+                    .into_iter()
+                    .map(|(key, element)| (key, (element).into()))
+                    .collect(),
                 entity_selectors: (input.entity_selectors)
                     .into_iter()
                     .map(|element| (element).into())
@@ -1285,6 +1457,74 @@ pub mod installation {
                 client_thread: input.client_thread,
                 server_panicked: input.server_panicked.clone(),
                 client_panicked: input.client_panicked.clone(),
+            }
+        }
+    }
+    ///No Wire: owned native registration metadata contains callbacks and mod identities.
+    #[doc(hidden)]
+    #[derive(Clone)]
+    pub struct RegisteredRecipeSerializerInput {
+        pub owner: usize,
+        pub recipe_type: String,
+        pub handler: crate::RecipeOwner,
+        pub special: bool,
+    }
+    impl From<RegisteredRecipeSerializerInput>
+    for crate::parts::shared::RegisteredRecipeSerializer {
+        fn from(input: RegisteredRecipeSerializerInput) -> Self {
+            Self {
+                owner: input.owner,
+                recipe_type: input.recipe_type,
+                handler: input.handler,
+                special: input.special,
+            }
+        }
+    }
+    impl From<&crate::parts::shared::RegisteredRecipeSerializer>
+    for RegisteredRecipeSerializerInput
+    where
+        usize: Clone,
+        String: Clone,
+        crate::RecipeOwner: Clone,
+        bool: Clone,
+    {
+        fn from(input: &crate::parts::shared::RegisteredRecipeSerializer) -> Self {
+            Self {
+                owner: input.owner,
+                recipe_type: input.recipe_type.clone(),
+                handler: input.handler.clone(),
+                special: input.special,
+            }
+        }
+    }
+    ///No Wire: owned native registration metadata contains callbacks and mod identities.
+    #[doc(hidden)]
+    #[derive(Clone)]
+    pub struct ServiceProviderInput {
+        pub mod_id: &'static str,
+        pub mod_index: usize,
+        pub factory: Arc<dyn crate::ServerServiceFactory>,
+    }
+    impl From<ServiceProviderInput> for crate::parts::services::ServiceProvider {
+        fn from(input: ServiceProviderInput) -> Self {
+            Self {
+                mod_id: input.mod_id,
+                mod_index: input.mod_index,
+                factory: input.factory,
+            }
+        }
+    }
+    impl From<&crate::parts::services::ServiceProvider> for ServiceProviderInput
+    where
+        &'static str: Clone,
+        usize: Clone,
+        Arc<dyn crate::ServerServiceFactory>: Clone,
+    {
+        fn from(input: &crate::parts::services::ServiceProvider) -> Self {
+            Self {
+                mod_id: input.mod_id,
+                mod_index: input.mod_index,
+                factory: input.factory.clone(),
             }
         }
     }
@@ -1510,6 +1750,7 @@ pub mod installation {
     pub use token_crafting_recipes::crafting_recipe_kinds;
     pub use token_crafting_recipes::recipe_serializer;
     pub use token_crafting_recipes::recipe_serializers;
+    pub use token_crafting_recipes::recipe_special;
     pub use token_crafting_recipes::recipe_owner;
     #[path = "{horizon-api-source-root}/crates/horizon-mod-vocab/src/parts/installation_tokens/datapack_schema.rs"]
     mod token_datapack_schema;
@@ -1677,17 +1918,20 @@ macro_rules! __mod_parts_authoring_imports {
         CapabilityPart, ChunkGeneratorInfoInput as ChunkGeneratorInfo,
         CommandArgumentInfoInput as CommandArgumentInfo, ControllerInfoInput as
         ControllerInfo, CrashSectionPartInput as CrashSectionPart,
-        DensityFunctionTypeInfoInput as DensityFunctionTypeInfo, DimensionInfoInput as
-        DimensionInfo, EntitySelectorInfoInput as EntitySelectorInfo,
-        FeatureTypeInfoInput as FeatureTypeInfo, InstalledInput as Installed,
-        InventorySlotPartInput as InventorySlotPart, MenuBookDeclarationInput as
-        MenuBookDeclaration, PartsInput as Parts, PayloadsInput as Payloads,
+        DeclaredScopedStateInput as DeclaredScopedState, DeclaredServiceInput as
+        DeclaredService, DensityFunctionTypeInfoInput as DensityFunctionTypeInfo,
+        DimensionInfoInput as DimensionInfo, EntitySelectorInfoInput as
+        EntitySelectorInfo, FeatureTypeInfoInput as FeatureTypeInfo, InstalledInput as
+        Installed, InventorySlotPartInput as InventorySlotPart, MenuBookDeclarationInput
+        as MenuBookDeclaration, ModHookRouteInput as ModHookRoute, ModPartBindingsInput
+        as ModPartBindings, PartsInput as Parts, PayloadsInput as Payloads,
         PlaceProviderPartInput as PlaceProviderPart, PoseInfoInput as PoseInfo,
         RawRegisteredInput as RawRegistered, RegisteredInput as Registered,
-        StorageFacingInput as StorageFacing, StructureCandidateInfoInput as
-        StructureCandidateInfo, StructureTypeInfoInput as StructureTypeInfo,
-        TagPartsInput as TagParts, TooltipAppenderPartInput as TooltipAppenderPart,
-        TypedSlotInput as TypedSlot };
+        RegisteredRecipeSerializerInput as RegisteredRecipeSerializer,
+        ServiceProviderInput as ServiceProvider, StorageFacingInput as StorageFacing,
+        StructureCandidateInfoInput as StructureCandidateInfo, StructureTypeInfoInput as
+        StructureTypeInfo, TagPartsInput as TagParts, TooltipAppenderPartInput as
+        TooltipAppenderPart, TypedSlotInput as TypedSlot };
     };
 }
 /// Shared Parts fixtures for engine tests.

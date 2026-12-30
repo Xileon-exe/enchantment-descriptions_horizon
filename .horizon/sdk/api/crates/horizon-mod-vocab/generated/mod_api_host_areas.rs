@@ -36,6 +36,7 @@
 #[path = "{horizon-api-source-root}/crates/horizon-mod-vocab/src/host/minecarts.rs"] pub mod minecarts;
 #[path = "{horizon-api-source-root}/crates/horizon-mod-vocab/src/host/mobs.rs"] pub mod mobs;
 #[path = "{horizon-api-source-root}/crates/horizon-mod-vocab/src/host/mod_enchantments.rs"] pub mod mod_enchantments;
+#[path = "{horizon-api-source-root}/crates/horizon-mod-vocab/src/host/mod_services.rs"] pub mod mod_services;
 #[path = "{horizon-api-source-root}/crates/horizon-mod-vocab/src/host/mod_slots.rs"] pub mod mod_slots;
 #[path = "{horizon-api-source-root}/crates/horizon-mod-vocab/src/host/mod_state.rs"] pub mod mod_state;
 #[path = "{horizon-api-source-root}/crates/horizon-mod-vocab/src/host/network.rs"] pub mod network;
@@ -50,6 +51,7 @@
 #[path = "{horizon-api-source-root}/crates/horizon-mod-vocab/src/host/recordings.rs"] pub mod recordings;
 #[path = "{horizon-api-source-root}/crates/horizon-mod-vocab/src/host/replay.rs"] pub mod replay;
 #[path = "{horizon-api-source-root}/crates/horizon-mod-vocab/src/host/resources.rs"] pub mod resources;
+#[path = "{horizon-api-source-root}/crates/horizon-mod-vocab/src/host/saved_servers.rs"] pub mod saved_servers;
 #[path = "{horizon-api-source-root}/crates/horizon-mod-vocab/src/host/scoreboard.rs"] pub mod scoreboard;
 #[path = "{horizon-api-source-root}/crates/horizon-mod-vocab/src/host/screens.rs"] pub mod screens;
 #[path = "{horizon-api-source-root}/crates/horizon-mod-vocab/src/host/services.rs"] pub mod services;
@@ -101,6 +103,7 @@ pub use super::merchants::*;
 pub use super::minecarts::*;
 pub use super::mobs::*;
 pub use super::mod_enchantments::*;
+pub use super::mod_services::*;
 pub use super::mod_slots::*;
 pub use super::mod_state::*;
 pub use super::network::*;
@@ -115,6 +118,7 @@ pub use super::recording::*;
 pub use super::recordings::*;
 pub use super::replay::*;
 pub use super::resources::*;
+pub use super::saved_servers::*;
 pub use super::scoreboard::*;
 pub use super::screens::*;
 pub use super::services::*;
@@ -319,6 +323,11 @@ macro_rules! __mod_api_skip_mod_enchantments { ([] $body:item) => { $body }; ([m
 pub use __mod_api_skip_mod_enchantments as __skip_mod_enchantments;
 #[doc(hidden)]
 #[macro_export]
+macro_rules! __mod_api_skip_mod_services { ([] $body:item) => { $body }; ([mod_services $($rest:ident)*] $body:item) => {}; ([$other:ident $($rest:ident)*] $body:item) => { $crate::__skip_mod_services!([$($rest)*] $body); }; }
+#[doc(hidden)]
+pub use __mod_api_skip_mod_services as __skip_mod_services;
+#[doc(hidden)]
+#[macro_export]
 macro_rules! __mod_api_skip_mod_slots { ([] $body:item) => { $body }; ([mod_slots $($rest:ident)*] $body:item) => {}; ([$other:ident $($rest:ident)*] $body:item) => { $crate::__skip_mod_slots!([$($rest)*] $body); }; }
 #[doc(hidden)]
 pub use __mod_api_skip_mod_slots as __skip_mod_slots;
@@ -387,6 +396,11 @@ pub use __mod_api_skip_replay as __skip_replay;
 macro_rules! __mod_api_skip_resources { ([] $body:item) => { $body }; ([resources $($rest:ident)*] $body:item) => {}; ([$other:ident $($rest:ident)*] $body:item) => { $crate::__skip_resources!([$($rest)*] $body); }; }
 #[doc(hidden)]
 pub use __mod_api_skip_resources as __skip_resources;
+#[doc(hidden)]
+#[macro_export]
+macro_rules! __mod_api_skip_saved_servers { ([] $body:item) => { $body }; ([saved_servers $($rest:ident)*] $body:item) => {}; ([$other:ident $($rest:ident)*] $body:item) => { $crate::__skip_saved_servers!([$($rest)*] $body); }; }
+#[doc(hidden)]
+pub use __mod_api_skip_saved_servers as __skip_saved_servers;
 #[doc(hidden)]
 #[macro_export]
 macro_rules! __mod_api_skip_scoreboard { ([] $body:item) => { $body }; ([scoreboard $($rest:ident)*] $body:item) => {}; ([$other:ident $($rest:ident)*] $body:item) => { $crate::__skip_scoreboard!([$($rest)*] $body); }; }
@@ -489,6 +503,7 @@ $crate::__skip_merchants!([$($($skip)*)?] impl $crate::prelude::MerchantsServerH
 $crate::__skip_minecarts!([$($($skip)*)?] impl $crate::prelude::MinecartsServerHost for $host {});
 $crate::__skip_mobs!([$($($skip)*)?] impl $crate::prelude::MobsServerHost for $host {});
 $crate::__skip_mod_enchantments!([$($($skip)*)?] impl $crate::prelude::ModEnchantmentsServerHost for $host {});
+$crate::__skip_mod_services!([$($($skip)*)?] impl $crate::prelude::ModServicesServerHost for $host {});
 $crate::__skip_mod_slots!([$($($skip)*)?] impl $crate::prelude::ModSlotsServerHost for $host {});
 $crate::__skip_mod_state!([$($($skip)*)?] impl $crate::prelude::ModStateServerHost for $host {});
 $crate::__skip_network!([$($($skip)*)?] impl $crate::prelude::NetworkServerHost for $host {});
@@ -531,6 +546,7 @@ $crate::__skip_recipes!([$($($skip)*)?] impl $crate::prelude::RecipesClientHost 
 $crate::__skip_recording!([$($($skip)*)?] impl $crate::prelude::RecordingClientHost for $host {});
 $crate::__skip_recordings!([$($($skip)*)?] impl $crate::prelude::RecordingsClientHost for $host {});
 $crate::__skip_replay!([$($($skip)*)?] impl $crate::prelude::ReplayClientHost for $host {});
+$crate::__skip_saved_servers!([$($($skip)*)?] impl $crate::prelude::SavedServersClientHost for $host {});
 $crate::__skip_scoreboard!([$($($skip)*)?] impl $crate::prelude::ScoreboardClientHost for $host {});
 $crate::__skip_screens!([$($($skip)*)?] impl $crate::prelude::ScreensClientHost for $host {});
 $crate::__skip_services!([$($($skip)*)?] impl $crate::prelude::ServicesClientHost for $host {});
@@ -596,6 +612,7 @@ $crate::__skip_payloads!([$($($skip)*)?] impl $crate::prelude::PayloadsBackendMu
 $crate::__skip_players!([$($($skip)*)?] impl $crate::prelude::PlayersBackendMut for $host {});
 $crate::__skip_projectiles!([$($($skip)*)?] impl $crate::prelude::ProjectilesBackendMut for $host {});
 $crate::__skip_raids!([$($($skip)*)?] impl $crate::prelude::RaidsBackendMut for $host {});
+$crate::__skip_scoreboard!([$($($skip)*)?] impl $crate::prelude::ScoreboardBackendMut for $host {});
  }; }
 #[doc(hidden)]
 pub use __mod_api_impl_backend_mut_areas as impl_backend_mut_areas;
